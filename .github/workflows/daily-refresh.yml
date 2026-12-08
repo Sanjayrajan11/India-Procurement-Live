@@ -1,0 +1,50 @@
+# Save this file in the repo as:  .github/workflows/daily-refresh.yml
+#
+# Schedule: 01:30 UTC every day = 07:00 IST. Also runs on demand: Actions tab > Daily refresh > Run workflow.
+name: Daily refresh
+
+on:
+  schedule:
+    - cron: "30 1 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: daily-refresh
+  cancel-in-progress: false
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Ingest World Bank India procurement data
+        id: ingest
+        continue-on-error: true
+        run: python src/ingest.py
+
+      - name: Publish data (status file is written even when retrieval fails)
+        run: |
+          git config user.name  "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/
+          if git diff --cached --quiet; then
+            echo "No changes to publish."
+          else
+            git commit -m "data: daily refresh $(date -u +%Y-%m-%dT%H:%MZ)"
+            git push
+          fi
+
+      - name: Mark the run failed if retrieval failed
+        if: steps.ingest.outcome == 'failure'
+        run: |
+          echo "::error::Source retrieval failed. Previous data kept. See data/refresh_status.json."
+          exit 1
