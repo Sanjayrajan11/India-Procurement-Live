@@ -1,0 +1,37 @@
+// Create each in the wb_awards / wb_notices / wb_status table: Modeling > New measure > paste one.
+
+WB Contracts = DISTINCTCOUNT ( wb_awards[wb_contract_number] )          // joint ventures = 1 contract
+
+WB Value USD M = DIVIDE ( SUM ( wb_awards[supplier_contract_amount_usd] ), 1000000 )
+
+WB Value INR Cr = DIVIDE ( SUM ( wb_awards[supplier_contract_amount_usd] ) * MAX ( wb_status[usd_inr] ), 10000000 )
+
+WB Value INR Text =
+VAR n = ROUND ( [WB Value INR Cr], 0 )
+VAR r = INT ( n / 1000 ) VAR l = MOD ( n, 1000 )
+VAR rs = IF ( r >= 100, FORMAT ( INT ( r / 100 ), "0" ) & "," & FORMAT ( MOD ( r, 100 ), "00" ), FORMAT ( r, "0" ) )
+RETURN "≈ ₹" & IF ( r > 0, rs & "," & FORMAT ( l, "000" ), FORMAT ( l, "0" ) ) & " Cr"
+
+WB Value USD Text = "$" & FORMAT ( [WB Value USD M], "#,0.0" ) & " M"
+
+WB Direct Selection % =
+DIVIDE (
+    CALCULATE ( DISTINCTCOUNT ( wb_awards[wb_contract_number] ), wb_awards[procurement_method] = "Direct Selection" ),
+    [WB Contracts] )
+
+WB Notices = COUNTROWS ( wb_notices )
+
+WB Open Notices = CALCULATE ( COUNTROWS ( wb_notices ), wb_notices[deadline_date] >= TODAY () )
+
+WB Freshness =
+"Checked " & LEFT ( SUBSTITUTE ( MAX ( wb_status[last_check_utc] ), "T", " " ), 16 ) & " UTC  |  "
+    & "latest award " & FORMAT ( MAX ( wb_status[latest_contract_signing] ), "dd mmm yyyy" ) & "  |  "
+    & "latest notice " & FORMAT ( MAX ( wb_status[latest_notice_publication] ), "dd mmm yyyy" )
+    & IF ( MAX ( wb_status[status] ) <> "success", "  |  LAST CHECK FAILED - showing previous data", "" )
+
+WB Changes = 
+IF ( MAX ( wb_status[initial_load] ), "Initial load",
+    "Since previous run: +" & MAX ( wb_status[awards_added] ) & " awards, "
+        & MAX ( wb_status[awards_changed] ) & " corrected; +" & MAX ( wb_status[notices_added] ) & " notices" )
+
+WB FX Note = "INR ≈ USD × " & FORMAT ( MAX ( wb_status[usd_inr] ), "0.00" ) & " (" & MAX ( wb_status[fx_source] ) & ", " & MAX ( wb_status[fx_date] ) & ")"
