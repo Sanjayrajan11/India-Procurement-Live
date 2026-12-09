@@ -128,7 +128,7 @@ def build(src, spec):
         ov.alpha_composite(sc, (20, top + 6))
         for i, t in enumerate(cap):
             d.text((26, top + 218 + i * 20), t, font=font("Medium", 14), fill=(226, 232, 240, 255))
-    d.text((26, top + 292), "Illustration only, not data", font=font("Regular", 12), fill=(100, 116, 139, 255))
+    d.text((26, top + 292), "Illustration only, not data", font=font("Regular", 12), fill=(148, 163, 184, 255))
     im = Image.alpha_composite(im, ov)
     for (box, lines, size) in PATCH.get(src, []):       # correct outdated baked text
         d = ImageDraw.Draw(im)

@@ -4,6 +4,6 @@ Method: static check of the report definition plus contrast arithmetic. No scree
 |---|---|
 | Alt text on data/image visuals | Was 0/101; added generated alt text to all 101 (cards, tables, charts, slicers, navigators, images) by `tools/premium/add_alt_text.py`. Opening in Power BI Desktop to confirm the files load: PENDING |
 | Text contrast on card/background | body 14.2:1, muted 6.1:1, cyan 8.6:1, amber 9.3:1 (all >= 4.5:1) |
-| Small print | Footer/source text in page background images uses #64748B on #0B1426 = 3.9:1, below 4.5:1. KNOWN LIMITATION (text is baked into the background image) |
+| Small print | "Illustration only, not data" caption in the page background images was #64748B on #111C36 (about 3.7:1). Changed to #94A3B8 (about 6:1) in tools/premium/bgdark.py and all 8 backgrounds regenerated; only those caption pixels changed (pixel diff checked on 2 pages). Visual confirmation in Desktop: PENDING |
 | Colour not the only signal | Health status uses text ("Updated", "Healthy") as well as colour |
 | Keyboard / tab order, screen reader | NOT tested |
