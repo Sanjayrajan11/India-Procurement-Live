@@ -15,3 +15,17 @@ Method: static check of the report definition plus contrast arithmetic. No scree
 
 ## Static tab-order check (2026-12-09, no screen needed)
 Every visual on all 8 pages has an explicit `tabOrder` (31, 10, 2, 17, 15, 25, 10, 1 visuals). On the main pages the order starts with the KPI cards; the page navigator is not first, so a keyboard user passes the KPIs before the navigation buttons. Not changed (scope freeze). Still not tested with a real keyboard or screen reader. Resolution: in Power BI Service or a published Reading view press Tab through a page, then run Windows Narrator (Win+Ctrl+Enter).
+
+## Keyboard and screen-reader tests, Power BI Desktop (2026-12-10 00:00-00:10 IST)
+Environment: original `pbip_premium_live`, Power BI Desktop authoring view (Reading view and Power BI Service not available; no work account).
+
+| Test | Result | Evidence |
+|---|---|---|
+| Tab moves focus through visuals with a visible focus outline | PASS (visible outline) | Focus outline seen on the hero image, caption text and category slicer. Tab order is not a clean top-to-bottom sequence (left panel elements come first); not corrected |
+| Navigation buttons via keyboard (select button, Ctrl+Enter) | PASS | Opportunities (page 2), Live Monitor (page 1), Review Queue (page 6) |
+| Category slicer via keyboard (open, Up, Enter) | PASS | Selected Consultant Services (notices 3,994) then All (47,711) with arrow keys and Enter |
+| Drill-through via keyboard (Shift+F10, Down, Right, Enter) | PASS | Review Queue row to Organisation Detail (117 awards, page 7 of 8) |
+| Back navigation via keyboard (select Back, Ctrl+Enter) | PASS | Returned to Review Queue (page 6) |
+| Screen reader (Windows Narrator), mouse hover | PASS, human-verified | The report owner confirmed on 2026-12-10 that Narrator read the dashboard elements aloud correctly and in detail as the mouse moved across them. The automation session cannot hear Narrator, so this rests on the owner's confirmation |
+| Narrator with keyboard-only navigation | PASS, human-verified | The report owner confirmed on 2026-12-10 00:08 IST that, navigating by keyboard in Power BI Desktop with Windows Narrator running, Narrator announced the focused dashboard elements correctly. Rests on the owner's confirmation; the automation session cannot hear Narrator |
+| Reading view and Power BI Service accessibility checks | BLOCKED | Not available in Desktop; no Service sign-in |
