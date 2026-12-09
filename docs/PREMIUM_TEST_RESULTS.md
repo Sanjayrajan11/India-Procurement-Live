@@ -52,3 +52,7 @@ Single Power BI instance. Evidence = on-screen observation by the assistant duri
 | L11 Automatic page refresh | NOT re-observed in this session | `pageRefresh` PT1M is present in page.json on the 4 WB pages (file check); behaviour was verified in the earlier Live edition test |
 | L12 Performance Analyzer / accessibility | NOT done | Skipped to protect RAM after the earlier freeze |
 Known issue: first-open requires the two one-time refreshes above (L2, L3); the README must say so.
+
+## Goods image integration (2026-12-09 14:50 IST)
+- md5 of the five heroes: all 3a8cfef0 / 4405c2c3 / 886582314 / d5f4b25b / fbecb8fa: pairwise distinct (PASS).
+- Goods JPEG derivative (448x299, 21,679-char data URI) spliced into dim_category.tmdl of pbip_premium and pbip_premium_live; check_model 0 problems. Five-category switching in Power BI: PENDING the final session.

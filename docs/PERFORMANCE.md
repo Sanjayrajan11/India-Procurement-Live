@@ -1,5 +1,10 @@
-# Performance
-Status: NOT MEASURED. Performance Analyzer was deliberately not run after Power BI froze at 91% RAM when several instances were open. Only observations exist:
-- Photoreal images are embedded as 448x299 JPEG data URIs (20-26 KB each) so the `Hero Scene` measure stays small; model file ~110 KB for dim_category.
-- Premium Live opened and rendered all pages on a single instance; first open needs two one-time refreshes.
-- No numeric visual load times were recorded. To measure: View > Performance analyzer > Start recording > Refresh visuals, then export JSON.
+# Performance (Premium Live, Power BI Desktop Performance Analyzer, 2026-12-09 14:50-15:00 IST)
+Method: one Desktop instance, View > Performance analyzer > Start recording, then open pages (cold-ish render with DirectQuery). Numbers are read from the pane by the assistant; the JSON export was not saved. Single run, no repetition, so treat as indicative.
+| Page | Slowest visuals (ms) | Typical |
+|---|---|---|
+| WB Suppliers & Market (page 3) | Table 1,533; Contracts by Contract Value Band 741; Table 780; Card 770; Contracts by procurement_method 659 | cards 261-629; page navigator 44; hero image 276; slicer 157 |
+| WB Opportunities (page 2, after sync) | Bid invitations charts 486 | slicers 281-282; hero image 357; cards 445-478; page navigator 65 |
+Observations
+- No visual over 1.6 s. All DirectQuery visuals render in well under 2 s on a local PostgreSQL.
+- The hero image visual (data-URI JPEG from a measure) costs 276-357 ms, comparable to a card, so the embedded photoreal approach is acceptable.
+- Not measured: pages 1, 4-8, memory use inside Desktop (no process-level RAM numbers recorded), Import edition. Earlier hang cause: several Desktop instances open at once (91% RAM); with one instance the model opened and rendered normally.
