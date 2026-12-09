@@ -37,7 +37,7 @@ There was no single view of **what is still open, what closes this week, who win
 
 ## Solution
 
-1. **Pipeline** (`src/ingest.py`, `.github/workflows/daily-refresh.yml`): downloads every India notice and award page by page, with retries.
+1. **Pipeline** (`src/ingest.py`, `.github/workflows/ipm-scheduled-refresh.yml`): downloads every India notice and award page by page, with retries.
    It checks row counts against the API, the India filter, ids and amounts. Both files are replaced only if both pass.
    Every run records what was added, corrected and removed. A failed run keeps the previous data and is marked failed.
 2. **Semantic model** (`pbip/`): star-style model with a calendar table and a project dimension, plus 112 documented DAX measures ([catalogue](docs/DAX_CATALOGUE.md)).
@@ -102,7 +102,7 @@ python src/ingest.py                 # writes data/ ; standard library only
 | Path | Contents |
 |---|---|
 | `src/ingest.py` | extraction, validation, diff, status file |
-| `.github/workflows/daily-refresh.yml` | hourly schedule (`17 * * * *`, best-effort) and manual run |
+| `.github/workflows/ipm-scheduled-refresh.yml` | schedule every 30 min (`9,39 * * * *`, best-effort) and manual run |
 | `data/` | published CSVs and `refresh_status.json` (written by the Action) |
 | `pbip/` | Power BI project (TMDL model and PBIR report) |
 | `powerbi/` | stand-alone Power Query and DAX sources |

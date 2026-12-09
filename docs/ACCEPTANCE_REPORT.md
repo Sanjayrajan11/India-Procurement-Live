@@ -27,3 +27,6 @@ P9: still only 4 manual runs (no schedule run about 9 h after the last cron chan
 P9: 4 runs total, all workflow_dispatch; no schedule run (about 15 h after the first cron, ~9 h after the last cron change). PENDING.
 P10: no new source change since 08:03Z (47,700 notices, 35,175 awards). Local ingestion alive (last 'no new published run' 12:06Z). No automatic Power BI propagation was observable. PENDING.
 Pushed checkpoint at this time: bdbbf0f. Unpushed: only these status notes.
+
+
+**P9 corrective action (19:30 IST):** workflow recreated as `ipm-scheduled-refresh.yml` with cron `9,39 * * * *`; old file removed (single workflow). Still PENDING until event=schedule and conclusion=success is seen. See docs/SCHEDULING.md.

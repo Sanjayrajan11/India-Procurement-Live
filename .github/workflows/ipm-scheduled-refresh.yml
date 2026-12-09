@@ -1,18 +1,18 @@
-# Save this file in the repo as:  .github/workflows/daily-refresh.yml
+# .github/workflows/ipm-scheduled-refresh.yml (replaces daily-refresh.yml, recreated 2026-12-09 for P9)
 #
-# Schedule: hourly at minute 17 UTC (best-effort; GitHub may delay or skip scheduled runs). Also runs on demand: Actions tab > Daily refresh > Run workflow.
-name: Daily refresh
+# Schedule: every 30 minutes at :09 and :39 UTC (off-peak minutes; best-effort, GitHub may delay or skip). Also on demand via workflow_dispatch.
+name: IPM Scheduled Refresh
 
 on:
   schedule:
-    - cron: "17 * * * *"
+    - cron: "9,39 * * * *"
   workflow_dispatch:
 
 permissions:
   contents: write
 
 concurrency:
-  group: daily-refresh
+  group: ipm-scheduled-refresh
   cancel-in-progress: false
 
 jobs:

@@ -2,7 +2,7 @@
 
 ```
 World Bank Finances One API
-        │  GitHub Actions, hourly cron "17 * * * *" (+ manual runs)
+        │  GitHub Actions, cron "9,39 * * * *" (+ manual runs)
         ▼
 GitHub data/ (CSV + refresh_status.json)          ← validated, de-duplicated, change-logged
         │  Windows Task Scheduler "IPM Local Ingestion", every 15 min (local/run_ingest.ps1 → local_ingest.py)
