@@ -1,5 +1,7 @@
 # Refresh architecture
 
+> **Update 09 Dec 2026:** automatic Power BI Desktop updates are now implemented and verified in the **Live edition**: PostgreSQL + DirectQuery + Automatic Page Refresh. See [LIVE_ARCHITECTURE.md](LIVE_ARCHITECTURE.md). The table below records the earlier investigation of Service and import-based options.
+
 ```
 World Bank Finances One API ──(daily 07:00 IST, GitHub Actions)──► src/ingest.py
    DS00979 notices (India)                                           │ validate → diff → publish

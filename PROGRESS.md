@@ -1,8 +1,8 @@
 # PROGRESS — India Procurement Intelligence Monitor
 
-_Last updated: 09 Dec 2026, 07:40 IST_
+_Last updated: 09 Dec 2026, 10:05 IST_
 
-## Completion: ~97% (score 91/100)
+## Completion: ~94% (evidence-based score 95/100; see SESSION_COMPLETION_REPORT.md)
 All mandatory build, deployment and validation items are done and verified. Still open:
 - The first **scheduled** (cron) run has not yet been observed. Two manual runs succeeded.
 - Change detection has only been seen with zero changes (the source did not change).
@@ -21,6 +21,8 @@ All mandatory build, deployment and validation items are done and verified. Stil
 - Earlier work (8 Dec) is listed in `docs/TEST_RESULTS.md`, B1–B17 and P1–P8.
 
 - 09 Dec: HD screenshots; PBIX files organised; CPPP aggregates published in `cppp_snapshot/`; fresh-clone test passed (commit b327119); every free option for automatic refresh evaluated, none adopted.
+
+- 09 Dec (2): Live edition built and verified end-to-end. Local PostgreSQL + 15-min Windows task + DirectQuery + 1-min page refresh; dashboard updated with no click. Org Detail privacy-safe aggregates; CPPP parallel-load fix; HD screenshots 09/10; hourly cron.
 
 ## Pending / next task
 1. Confirm a run with event `schedule` appears in Actions (cron 01:30 UTC = 07:00 IST; GitHub can delay or skip it).

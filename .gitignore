@@ -6,3 +6,5 @@ __pycache__/
 **/.pbi/localSettings.json
 *.pbix
 _to_delete/
+
+**/_removed_autodate/

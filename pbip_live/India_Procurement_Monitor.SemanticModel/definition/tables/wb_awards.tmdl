@@ -1,0 +1,394 @@
+table wb_awards
+	lineageTag: 97f73ff4-a703-41ed-8847-4cc1f65874c7
+
+	measure 'WB Award Records' = COUNTROWS(wb_awards) + 0
+		formatString: #,0
+		displayFolder: Awards
+		lineageTag: 291cddb6-b490-4310-98e8-ea7928275a6e
+
+	measure 'WB Distinct Contracts' = DISTINCTCOUNT(wb_awards[wb_contract_number]) + 0
+		formatString: #,0
+		displayFolder: Awards
+		lineageTag: 83ac2442-c1a8-4ac2-9db0-d95e87af87d9
+
+	measure 'WB Award Value USD' = SUM(wb_awards[supplier_contract_amount_usd])
+		formatString: $#,0
+		displayFolder: Awards
+		lineageTag: a04e0d96-f8fa-4e0f-bbfe-fd5b40602fe4
+
+	measure 'WB Award Value USD M' = DIVIDE([WB Award Value USD], 1000000)
+		formatString: #,0.0
+		displayFolder: Awards
+		lineageTag: 5a6ce8c8-01a5-4c13-ba1e-d42e18965d98
+
+	measure 'WB Award Value USD Text' = "$" & FORMAT([WB Award Value USD M], "#,0.0") & " M"
+		displayFolder: Awards
+		lineageTag: 96a24770-88a3-4ccc-842a-7683146557cd
+
+	measure 'WB USD INR Rate' = MAX(wb_status[fx.usd_inr])
+		formatString: 0.00
+		displayFolder: Awards
+		lineageTag: 1838613c-fcd3-4266-97f4-2973061ecfa7
+
+	measure 'WB INR Equivalent Cr' = DIVIDE([WB Award Value USD] * [WB USD INR Rate], 10000000)
+		formatString: #,0
+		displayFolder: Awards
+		lineageTag: d07e14cd-22b4-4fd7-89dd-ab4fb4ed304a
+
+	measure 'WB INR Equivalent Text' = "approx. Rs " & VAR n = ROUND([WB INR Equivalent Cr], 0) VAR r = INT(n / 1000) VAR l = MOD(n, 1000) VAR rs = SWITCH(TRUE(), r >= 10000, FORMAT(INT(r / 10000), "0") & "," & FORMAT(MOD(INT(r / 100), 100), "00") & "," & FORMAT(MOD(r, 100), "00"), r >= 100, FORMAT(INT(r / 100), "0") & "," & FORMAT(MOD(r, 100), "00"), FORMAT(r, "0")) RETURN IF(r > 0, rs & "," & FORMAT(l, "000"), FORMAT(l, "0")) & " Cr at latest rate"
+		displayFolder: Awards
+		lineageTag: 4c696cbe-b411-4ee3-8faf-ba844a656e95
+
+	measure 'WB Unique Suppliers' = DISTINCTCOUNT(wb_awards[supplier_id]) + 0
+		formatString: #,0
+		displayFolder: Awards
+		lineageTag: e756ed44-597c-4d0f-974e-9bf192de7053
+
+	measure 'WB Unique Projects' = DISTINCTCOUNT(wb_awards[project_id]) + 0
+		formatString: #,0
+		displayFolder: Awards
+		lineageTag: a2e81d41-2c3f-4d2f-a4d1-b84ad4870602
+
+	measure 'WB Avg Contract Value USD' = DIVIDE([WB Award Value USD], [WB Distinct Contracts])
+		formatString: $#,0
+		displayFolder: Awards
+		lineageTag: 71adc48e-f425-47a5-8b77-a6c4130f003b
+
+	measure 'WB Median Contract Value USD' = MEDIANX(VALUES(wb_awards[wb_contract_number]), CALCULATE(SUM(wb_awards[supplier_contract_amount_usd])))
+		formatString: $#,0
+		displayFolder: Awards
+		lineageTag: 062bee7e-6253-451d-9424-d6cb8b33a49f
+
+	measure 'WB Latest Signing Date' = MAX(wb_awards[contract_signing_date])
+		formatString: dd mmm yyyy
+		displayFolder: Awards
+		lineageTag: 51727b65-85bc-498f-b197-7d88d6de8ad7
+
+	measure 'WB Direct Selection Share' = DIVIDE(CALCULATE([WB Distinct Contracts], wb_awards[procurement_method] = "Direct Selection"), [WB Distinct Contracts])
+		formatString: 0.0%
+		displayFolder: Awards
+		lineageTag: 0918ebaf-4112-4e45-a21b-ae3d1094d75a
+
+	measure 'WB Direct Selection Value Share' = DIVIDE(CALCULATE([WB Award Value USD], wb_awards[procurement_method] = "Direct Selection"), [WB Award Value USD])
+		formatString: 0.0%
+		displayFolder: Awards
+		lineageTag: 8af9f06a-e59b-428b-a070-565ba874f3d2
+
+	measure 'WB Supplier Value Share' = DIVIDE([WB Award Value USD], CALCULATE([WB Award Value USD], REMOVEFILTERS(wb_awards[supplier], wb_awards[supplier_id])))
+		formatString: 0.0%
+		displayFolder: Awards
+		lineageTag: 26baa5e8-4f53-4a66-bf76-d8f41ce7972b
+
+	measure 'WB Supplier Projects' = DISTINCTCOUNT(wb_awards[project_id])
+		formatString: #,0
+		displayFolder: Awards
+		lineageTag: 85e93522-bc6f-4675-8ff9-a331d62f48ee
+
+	measure 'WB Top Supplier Share' = DIVIDE(MAXX(VALUES(wb_awards[supplier_id]), CALCULATE(SUM(wb_awards[supplier_contract_amount_usd]))), [WB Award Value USD])
+		formatString: 0.0%
+		displayFolder: Awards
+		lineageTag: 54543640-caa8-4af6-91cd-735134cba9a0
+
+	measure 'WB Supplier HHI' = VAR t = [WB Award Value USD] RETURN SUMX(VALUES(wb_awards[supplier_id]), DIVIDE(CALCULATE(SUM(wb_awards[supplier_contract_amount_usd])), t) ^ 2)
+		formatString: 0.00
+		displayFolder: Awards
+		lineageTag: 8981663f-06a6-447d-b8e9-89fc7df28bb1
+
+	measure 'WB Contracts If 20+' = IF([WB Distinct Contracts] >= 20, [WB Distinct Contracts])
+		formatString: #,0
+		displayFolder: Awards
+		lineageTag: 0585237b-0728-414e-883c-4cb976b816f7
+
+	measure 'WB Projects Assessed' = COUNTROWS(FILTER(VALUES(wb_awards[project_id]), [WB Distinct Contracts] >= 20)) + 0
+		formatString: #,0
+		displayFolder: Awards
+		lineageTag: df3444f7-a791-493f-a8ad-39cbe127e3de
+
+	measure 'WB Projects Dominant Supplier' = COUNTROWS(FILTER(VALUES(wb_awards[project_id]), [WB Distinct Contracts] >= 20 && [WB Top Supplier Share] >= 0.5)) + 0
+		formatString: #,0
+		displayFolder: Awards
+		lineageTag: 35cf3fa9-4d0f-48d6-a530-514ce306fa94
+
+	measure 'WB Projects Concentrated' = COUNTROWS(FILTER(VALUES(wb_awards[project_id]), [WB Distinct Contracts] >= 20 && [WB Supplier HHI] >= 0.25)) + 0
+		formatString: #,0
+		displayFolder: Awards
+		lineageTag: 2cefd82e-db21-450a-8c51-383d2a2a77e3
+
+	measure 'WB Repeat Supplier Pairs' = COUNTROWS(FILTER(SUMMARIZE(wb_awards, wb_awards[project_id], wb_awards[supplier_id]), CALCULATE(DISTINCTCOUNT(wb_awards[wb_contract_number])) >= 5)) + 0
+		formatString: #,0
+		displayFolder: Awards
+		lineageTag: dac0903c-a6ad-48d8-a61c-5f497e2bb797
+
+	measure 'WB Contracts Last 12M' = CALCULATE([WB Distinct Contracts], REMOVEFILTERS(wb_calendar), wb_awards[contract_signing_date] > EDATE(TODAY(), -12), wb_awards[contract_signing_date] <= TODAY())
+		formatString: #,0
+		displayFolder: Awards
+		lineageTag: 904fb42b-3897-4d59-94da-3783ed5c976c
+
+	measure 'WB Value Last 12M USD M' = CALCULATE([WB Award Value USD M], REMOVEFILTERS(wb_calendar), wb_awards[contract_signing_date] > EDATE(TODAY(), -12), wb_awards[contract_signing_date] <= TODAY())
+		formatString: #,0.0
+		displayFolder: Awards
+		lineageTag: a4502715-a4a6-4352-88a4-cfc715e85ba4
+
+	measure 'WB Direct Share Last 12M' = CALCULATE([WB Direct Selection Share], REMOVEFILTERS(wb_calendar), wb_awards[contract_signing_date] > EDATE(TODAY(), -12), wb_awards[contract_signing_date] <= TODAY())
+		formatString: 0.0%
+		displayFolder: Awards
+		lineageTag: 3a4acdc2-f8f5-48ca-84b6-4f642230eb2a
+
+	measure 'WB Insight Awards' = "Last 12 months: " & FORMAT([WB Contracts Last 12M], "#,0") & " contracts, $" & FORMAT([WB Value Last 12M USD M], "#,0.0") & " M signed." & UNICHAR(10) & "Direct selection " & FORMAT([WB Direct Share Last 12M], "0.0%") & " vs " & FORMAT(CALCULATE([WB Direct Selection Share], REMOVEFILTERS(wb_calendar)), "0.0%") & " across all years." & UNICHAR(10) & "Recent months fill in as late awards are reported."
+		displayFolder: Insights
+		lineageTag: c42408a3-f656-497d-bf45-f7f600c3ebf2
+
+	measure 'WB Insight Concentration' = FORMAT([WB Projects Dominant Supplier], "0") & " of " & FORMAT([WB Projects Assessed], "0") & " projects with 20+ contracts have one supplier" & UNICHAR(10) & "holding at least half of the awarded value." & UNICHAR(10) & "A prompt for market review, not a conclusion."
+		displayFolder: Insights
+		lineageTag: fd31041f-fc77-406d-8930-4ab1bd777a0b
+
+	measure 'WB Distinct Contracts Txt' = FORMAT([WB Distinct Contracts], "#,0")
+		displayFolder: KPI text
+		lineageTag: 5142ecee-fb52-4335-89b5-2cfa18a02b36
+
+	measure 'WB Award Records Txt' = FORMAT([WB Award Records], "#,0")
+		displayFolder: KPI text
+		lineageTag: 05d664d6-2df8-4ab3-acd5-028b2438fa7e
+
+	measure 'WB Unique Suppliers Txt' = FORMAT([WB Unique Suppliers], "#,0")
+		displayFolder: KPI text
+		lineageTag: bedec749-be31-4ff6-8d2b-55484f48cb7d
+
+	measure 'WB Avg Contract Value USD Txt' = FORMAT([WB Avg Contract Value USD], "$#,0")
+		displayFolder: KPI text
+		lineageTag: d370cecc-2a64-4739-9cee-51e8fed9cb70
+
+	measure 'WB Median Contract Value USD Txt' = FORMAT([WB Median Contract Value USD], "$#,0")
+		displayFolder: KPI text
+		lineageTag: 05a145f6-f268-4ad1-9598-49da885e191f
+
+	measure 'WB Projects Dominant Supplier Txt' = FORMAT([WB Projects Dominant Supplier], "#,0")
+		displayFolder: KPI text
+		lineageTag: 4d262f7f-32c4-4097-8882-6534ee93448d
+
+	measure 'WB Repeat Supplier Pairs Txt' = FORMAT([WB Repeat Supplier Pairs], "#,0")
+		displayFolder: KPI text
+		lineageTag: 711d56c5-8026-4fde-9a99-ed32f86ee908
+
+	measure 'WB Suppliers If 20+' = IF([WB Distinct Contracts] >= 20, [WB Unique Suppliers])
+		formatString: #,0
+		displayFolder: Awards
+		lineageTag: 02faedfd-a602-42e2-87c4-d3e036a63630
+
+	measure 'WB Top Share If 20+' = IF([WB Distinct Contracts] >= 20, [WB Top Supplier Share])
+		formatString: 0.0%
+		displayFolder: Awards
+		lineageTag: 8331fa20-ea81-468e-945b-12c2a73296e5
+
+	measure 'WB HHI If 20+' = IF([WB Distinct Contracts] >= 20, [WB Supplier HHI])
+		formatString: 0.00
+		displayFolder: Awards
+		lineageTag: febf6eab-1657-4dff-9f58-82a052d48b0a
+
+	measure 'WB Direct If 20+' = IF([WB Distinct Contracts] >= 20, [WB Direct Selection Share])
+		formatString: 0.0%
+		displayFolder: Awards
+		lineageTag: 084989b5-eb6b-4a03-b380-1559ed88f6a1
+
+	measure 'WB Value If 20+' = IF([WB Distinct Contracts] >= 20, [WB Award Value USD M])
+		formatString: #,0.0
+		displayFolder: Awards
+		lineageTag: be71b56f-a53c-4651-b30c-c69708586d66
+
+	measure 'WB Insight Awards L1' = PATHITEM(SUBSTITUTE([WB Insight Awards], UNICHAR(10), "|"), 1)
+		displayFolder: Insight Lines
+		lineageTag: 8b777d16-5445-495f-9ac7-bee3f6562602
+
+	measure 'WB Insight Awards L2' = PATHITEM(SUBSTITUTE([WB Insight Awards], UNICHAR(10), "|"), 2)
+		displayFolder: Insight Lines
+		lineageTag: 01557785-512d-4767-afbb-142adeb36be6
+
+	measure 'WB Insight Awards L3' = PATHITEM(SUBSTITUTE([WB Insight Awards], UNICHAR(10), "|"), 3)
+		displayFolder: Insight Lines
+		lineageTag: 3a5df64c-8c94-414b-8ed0-d14bcbbf2045
+
+	measure 'WB Insight Concentration L1' = PATHITEM(SUBSTITUTE([WB Insight Concentration], UNICHAR(10), "|"), 1)
+		displayFolder: Insight Lines
+		lineageTag: 65b29314-7d72-4136-b012-1de2e22e95d0
+
+	measure 'WB Insight Concentration L2' = PATHITEM(SUBSTITUTE([WB Insight Concentration], UNICHAR(10), "|"), 2)
+		displayFolder: Insight Lines
+		lineageTag: 0a42357a-0140-4f6e-9260-d1ae99e41c9a
+
+	measure 'WB Insight Concentration L3' = PATHITEM(SUBSTITUTE([WB Insight Concentration], UNICHAR(10), "|"), 3)
+		displayFolder: Insight Lines
+		lineageTag: 11bab338-13eb-4191-a10f-005e99f848a1
+
+	column wb_contract_number
+		dataType: string
+		lineageTag: 708ec878-d2ed-45f6-b86f-4ecd61224ba6
+		summarizeBy: none
+		sourceColumn: wb_contract_number
+
+		annotation SummarizationSetBy = Automatic
+
+	column supplier_id
+		dataType: string
+		lineageTag: 77fb2912-679c-4c7c-818a-91aa935b0410
+		summarizeBy: none
+		sourceColumn: supplier_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column contract_signing_date
+		dataType: dateTime
+		formatString: dd mmm yyyy
+		lineageTag: 73d95215-34a1-42aa-a13d-ce3944fe46f0
+		summarizeBy: none
+		sourceColumn: contract_signing_date
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column fiscal_year
+		dataType: string
+		lineageTag: 2be6bb6a-b712-4a26-8430-2715aba744dc
+		summarizeBy: none
+		sourceColumn: fiscal_year
+
+		annotation SummarizationSetBy = Automatic
+
+	column project_id
+		dataType: string
+		lineageTag: d6c0f27c-2332-4faa-9ac7-54959515c1b4
+		summarizeBy: none
+		sourceColumn: project_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column project_name
+		dataType: string
+		lineageTag: 25887d19-d650-49a9-9b89-6635b092f21a
+		summarizeBy: none
+		sourceColumn: project_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column procurement_category
+		dataType: string
+		lineageTag: 60814b42-3c31-4d81-84dc-3004f6f3c4e0
+		summarizeBy: none
+		sourceColumn: procurement_category
+
+		annotation SummarizationSetBy = Automatic
+
+	column procurement_method
+		dataType: string
+		lineageTag: 3f9622dc-a898-4264-baa1-f43b76a5cbbb
+		summarizeBy: none
+		sourceColumn: procurement_method
+
+		annotation SummarizationSetBy = Automatic
+
+	column review_type
+		dataType: string
+		lineageTag: 6929949b-a153-4970-aa15-a65fe048bba5
+		summarizeBy: none
+		sourceColumn: review_type
+
+		annotation SummarizationSetBy = Automatic
+
+	column supplier
+		dataType: string
+		lineageTag: 4809017a-f00b-4e0b-a970-c84e22cdc923
+		summarizeBy: none
+		sourceColumn: supplier
+
+		annotation SummarizationSetBy = Automatic
+
+	column supplier_country
+		dataType: string
+		lineageTag: f70d7469-771c-459c-a7ae-b3dfa1053d61
+		summarizeBy: none
+		sourceColumn: supplier_country
+
+		annotation SummarizationSetBy = Automatic
+
+	column supplier_contract_amount_usd
+		dataType: double
+		lineageTag: 4cee19f2-bcd3-4805-944c-5b03ba4def9f
+		summarizeBy: sum
+		sourceColumn: supplier_contract_amount_usd
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column borrower_contract_reference_number
+		dataType: string
+		lineageTag: ab7e8935-b5a6-49c7-958f-66256b44a0cc
+		summarizeBy: none
+		sourceColumn: borrower_contract_reference_number
+
+		annotation SummarizationSetBy = Automatic
+
+	column contract_description
+		dataType: string
+		lineageTag: fac48db3-c561-4b48-b3e7-0ee472939afa
+		summarizeBy: none
+		sourceColumn: contract_description
+
+		annotation SummarizationSetBy = Automatic
+
+	column borrower_country
+		dataType: string
+		lineageTag: f59b0087-418b-48e4-9715-d8a2d53a7e7d
+		summarizeBy: none
+		sourceColumn: borrower_country
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Contract Value USD'
+		dataType: double
+		formatString: $#,0
+		lineageTag: b504943f-bff9-45c8-8734-af22c23a38b4
+		summarizeBy: none
+		sourceColumn: Contract Value USD
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Contract Value Band'
+		dataType: string
+		lineageTag: 39dcd407-21d9-4f91-81c2-3e342c738595
+		summarizeBy: none
+		sourceColumn: Contract Value Band
+		sortByColumn: 'Contract Value Band Order'
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Contract Value Band Order'
+		dataType: int64
+		lineageTag: 3efa3a8c-0b82-4ab6-b7d8-947663fc8898
+		summarizeBy: none
+		sourceColumn: Contract Value Band Order
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Project Page'
+		dataType: string
+		lineageTag: 91133611-bf6e-4744-9d05-fc57f9b015cf
+		dataCategory: WebUrl
+		summarizeBy: none
+		sourceColumn: Project Page
+
+		annotation SummarizationSetBy = Automatic
+
+	partition wb_awards = m
+		mode: directQuery
+		source =
+				let
+				    Source = PostgreSQL.Database("localhost:5432", "ipm"),
+				    View = Source{[Schema="public", Item="v_awards"]}[Data]
+				in
+				    View
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

@@ -1,0 +1,78 @@
+table monthly_trend
+	lineageTag: 3d524e70-58f7-469c-95ab-d179c7c6d671
+
+	column month
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 83d6ecef-4032-4563-a774-2cf8b41b75d7
+		summarizeBy: none
+		sourceColumn: month
+
+		variation Variation
+			isDefault
+			relationship: 11a84ecf-842c-4b05-9aa5-d26e580a58bc
+			defaultHierarchy: LocalDateTable_35e0eb7c-e337-4324-bb96-1d6461d8b770.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column awards
+		dataType: int64
+		formatString: 0
+		lineageTag: 1f7deb2d-64b9-4bfb-9bc2-42d3f64654ee
+		summarizeBy: sum
+		sourceColumn: awards
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Single-bid share'
+		dataType: double
+		formatString: 0.0%;-0.0%;0.0%
+		lineageTag: 043e9199-fc31-4a3a-abc3-097002621a3f
+		summarizeBy: sum
+		sourceColumn: Single-bid share
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Exactly-3 share'
+		dataType: double
+		formatString: 0.0%;-0.0%;0.0%
+		lineageTag: 25a30cb2-fc91-4afe-aaa1-104b41ea47b2
+		summarizeBy: sum
+		sourceColumn: Exactly-3 share
+
+		annotation SummarizationSetBy = Automatic
+
+	column value_rs
+		dataType: double
+		lineageTag: 5347279c-12cf-4e02-97ce-342d1e1a921d
+		summarizeBy: sum
+		sourceColumn: value_rs
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition monthly_trend = m
+		mode: import
+		source =
+				let
+				    Path = CPPP_DataFolder & "\monthly_trend.csv",
+				    Available = (try Binary.Length(File.Contents(Path)) otherwise 0) > 0,
+				    Empty = #table(type table [#"month" = date, #"awards" = Int64.Type, #"Single-bid share" = number, #"Exactly-3 share" = number, #"value_rs" = number], {}),
+				    Url = "https://raw.githubusercontent.com/Sanjayrajan11/india-procurement-live/main/cppp_snapshot/monthly_trend.csv",
+				    Bin = if Available then File.Contents(Path) else (try Binary.Buffer(Web.Contents(Url)) otherwise null),
+				    Loaded = if Bin = null then Empty else
+				    let
+				        Source = Csv.Document(Bin,[Delimiter=",", Encoding=1252, QuoteStyle=QuoteStyle.None]),
+				        #"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				        #"Changed Type" = Table.TransformColumnTypes(Table.SelectColumns(#"Promoted Headers", {"month", "awards", "single_bid_rate", "exactly3_rate", "value_rs"}, MissingField.UseNull),{{"month", type date}, {"awards", Int64.Type}, {"single_bid_rate", type number}, {"exactly3_rate", type number}, {"value_rs", type number}}),
+				        #"Renamed Columns" = Table.RenameColumns(#"Changed Type",{{"exactly3_rate", "Exactly-3 share"}, {"single_bid_rate", "Single-bid share"}})
+				    in
+				        #"Renamed Columns"
+				in
+				    Loaded
+
+	annotation PBI_ResultType = Table
+

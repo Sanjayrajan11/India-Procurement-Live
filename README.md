@@ -11,7 +11,16 @@ Power BI reads the published files over HTTPS, so one refresh shows the latest d
 | **Data** | World Bank Finances One: procurement notices (DS00979) and contract awards since FY2020 (DS00005), India only |
 | **Scale** | 47,700 notices · 35,119 award rows · 34,618 contracts · USD 9.22 bn awarded (status of 08 Dec 2026) |
 | **Stack** | Python (standard library) · GitHub Actions · Power Query (M) · DAX · Power BI (PBIP / TMDL) |
-| **Refresh** | Data: automatic, daily 07:00 IST. Power BI Desktop: **manual** (Home → Refresh). See [Refresh architecture](docs/REFRESH_ARCHITECTURE.md) |
+| **Refresh** | GitHub Actions (hourly cron + manual) → **Live edition**: local PostgreSQL loaded every 15 min by Windows Task Scheduler → Power BI DirectQuery with 1-minute Automatic Page Refresh. **The dashboard updates with no click** (verified 09 Dec). Import edition: one-click Home → Refresh. See [Live architecture](docs/LIVE_ARCHITECTURE.md) |
+
+## Two editions
+
+| Edition | File | Data path | Updates |
+|---|---|---|---|
+| **Live** | `pbip_live/India_Procurement_Monitor_Live.pbip` | GitHub → local PostgreSQL (`local/`) → DirectQuery | Automatically. Page refresh every minute; local load every 15 min |
+| Import (portable) | `pbip/India_Procurement_Monitor.pbip` | GitHub raw files over HTTPS | Home → Refresh. Runs on any PC with no setup |
+
+![Automatic update, no Refresh click](docs/screenshots/12_live_after_auto_update_no_refresh_click.jpg)
 
 ## Business problem
 
@@ -62,10 +71,14 @@ There was no single view of **what is still open, what closes this week, who win
 
 ## Limitations
 
-- Power BI Desktop has no scheduled refresh, and the free Power BI Service option needs a work or school account. Every free alternative was evaluated and none was reliable enough to adopt. The data updates itself; the report needs one click ([details](docs/REFRESH_ARCHITECTURE.md)).
+- Automatic updates need the Live edition's local setup (PostgreSQL + one setup script) and a PC that is on. The Import edition still needs one click.
+- GitHub's `schedule` trigger is best-effort and lowest priority for new repositories. Manual and automated runs succeed; the first cron run is still awaited (see TEST_RESULTS P9).
 - Awards are published with a lag, so recent months are understated.
 - Scope is World Bank-financed procurement in India, not all Indian public procurement.
-- CPPP Overview and Review Queue load from name-free public aggregates in `cppp_snapshot/`. The Organisation Detail drill-through needs award-level data that is not published: it is 274 MB and contains names of individuals. See [CPPP restore](docs/CPPP_RESTORE.md).
+- CPPP pages load on a fresh clone from privacy-safe aggregates in `cppp_snapshot/`:
+  - Organisation Detail shows exact counts, values, single-bid share and bid groups.
+  - Supplier names, item descriptions and record-level rows are withheld (k≥5 suppression).
+  - See [CPPP restore](docs/CPPP_RESTORE.md).
 
 ## Run it yourself
 
@@ -86,8 +99,10 @@ python src/ingest.py                 # writes data/ ; standard library only
 | `pbip/` | Power BI project (TMDL model and PBIR report) |
 | `powerbi/` | stand-alone Power Query and DAX sources |
 | `cppp_snapshot/` | name-free CPPP aggregates (26 Jun 2026 snapshot) for the historical pages |
+| `local/` | Live edition: PostgreSQL schema/views, 15-minute loader, setup and task scripts |
+| `pbip_live/` | Live edition (DirectQuery + Automatic Page Refresh) |
 | `tools/` | scripts that generated the report pages and documentation |
-| `docs/` | [BRD](docs/BRD.md) · [Business value](docs/BUSINESS_VALUE.md) · [Data dictionary](docs/DATA_DICTIONARY.md) · [DAX catalogue](docs/DAX_CATALOGUE.md) · [Refresh architecture](docs/REFRESH_ARCHITECTURE.md) · [Test results](docs/TEST_RESULTS.md) · [Interview walkthrough](docs/INTERVIEW_WALKTHROUGH.md) · [CPPP restore](docs/CPPP_RESTORE.md) |
+| `docs/` | [BRD](docs/BRD.md) · [Business value](docs/BUSINESS_VALUE.md) · [Data dictionary](docs/DATA_DICTIONARY.md) · [DAX catalogue](docs/DAX_CATALOGUE.md) · [Refresh architecture](docs/REFRESH_ARCHITECTURE.md) · [Test results](docs/TEST_RESULTS.md) · [Interview walkthrough](docs/INTERVIEW_WALKTHROUGH.md) · [Live architecture](docs/LIVE_ARCHITECTURE.md) · [CPPP restore](docs/CPPP_RESTORE.md) |
 
 Data © World Bank, licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
 Transformations: India filter, ISO dates, flattened line breaks and collapsed exact repeats.

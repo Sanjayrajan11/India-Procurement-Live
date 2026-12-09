@@ -1,0 +1,99 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "name": "d9eb7008a32827ebc31b",
+  "position": {
+    "x": 1119,
+    "y": 364,
+    "z": 5000,
+    "height": 224,
+    "width": 762,
+    "tabOrder": 5000
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "supplier_org_pairs"
+                    }
+                  },
+                  "Property": "winner_norm"
+                }
+              },
+              "queryRef": "supplier_org_pairs.winner_norm",
+              "nativeQueryRef": "Supplier (winner)",
+              "displayName": "Supplier (winner)"
+            },
+            {
+              "field": {
+                "Aggregation": {
+                  "Expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "supplier_org_pairs"
+                        }
+                      },
+                      "Property": "awards"
+                    }
+                  },
+                  "Function": 0
+                }
+              },
+              "queryRef": "Sum(supplier_org_pairs.awards)",
+              "nativeQueryRef": "Awards won",
+              "displayName": "Awards won"
+            },
+            {
+              "field": {
+                "Aggregation": {
+                  "Expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "supplier_org_pairs"
+                        }
+                      },
+                      "Property": "Value Cr"
+                    }
+                  },
+                  "Function": 0
+                }
+              },
+              "queryRef": "Sum(supplier_org_pairs.Value Cr)",
+              "nativeQueryRef": "Value (₹ Cr)",
+              "displayName": "Value (₹ Cr)"
+            },
+            {
+              "field": {
+                "Aggregation": {
+                  "Expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "supplier_org_pairs"
+                        }
+                      },
+                      "Property": "share_of_org_awards"
+                    }
+                  },
+                  "Function": 0
+                }
+              },
+              "queryRef": "Sum(supplier_org_pairs.share_of_org_awards)",
+              "nativeQueryRef": "Share of awards",
+              "displayName": "Share of awards"
+            }
+          ]
+        }
+      }
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

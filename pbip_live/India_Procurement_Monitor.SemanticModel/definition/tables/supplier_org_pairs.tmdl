@@ -1,0 +1,96 @@
+table supplier_org_pairs
+	lineageTag: 4d8569e2-1c76-4e67-a486-5b8fcde8830c
+
+	column org
+		dataType: string
+		lineageTag: 4cbd9f43-e540-40ce-a928-f7599056a2dd
+		summarizeBy: none
+		sourceColumn: org
+
+		annotation SummarizationSetBy = Automatic
+
+	column winner_norm
+		dataType: string
+		lineageTag: f0209ccc-65de-4be8-919c-e41f041fa6f8
+		summarizeBy: none
+		sourceColumn: winner_norm
+
+		annotation SummarizationSetBy = Automatic
+
+	column awards
+		dataType: int64
+		formatString: 0
+		lineageTag: 6511e48c-ecb0-448d-98a5-a7f07e866d3a
+		summarizeBy: sum
+		sourceColumn: awards
+
+		annotation SummarizationSetBy = Automatic
+
+	column value_rs
+		dataType: double
+		lineageTag: cd5a80e6-e892-493c-996b-1f59ea0180a8
+		summarizeBy: sum
+		sourceColumn: value_rs
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column single_bid_awards
+		dataType: int64
+		formatString: 0
+		lineageTag: b712cb20-33ce-4630-9746-80dc5d2e30aa
+		summarizeBy: sum
+		sourceColumn: single_bid_awards
+
+		annotation SummarizationSetBy = Automatic
+
+	column median_bids
+		dataType: double
+		lineageTag: ecc3526f-0252-408e-bec4-e0ad899f9e63
+		summarizeBy: sum
+		sourceColumn: median_bids
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column share_of_org_awards
+		dataType: double
+		formatString: 0%;-0%;0%
+		lineageTag: 9f50cf55-bb51-43f3-a711-2d97f92cf838
+		summarizeBy: sum
+		sourceColumn: share_of_org_awards
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Value Cr' = ROUND(DIVIDE(supplier_org_pairs[value_rs], 10000000), 2)
+		lineageTag: 6ed4fe2a-8e85-47d2-939d-5218eeb3ae2a
+		summarizeBy: sum
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition supplier_org_pairs = m
+		mode: import
+		source =
+				let
+				    Path = CPPP_DataFolder & "\supplier_org_pairs.csv",
+				    Available = (try Binary.Length(File.Contents(Path)) otherwise 0) > 0,
+				    Empty = #table(type table [#"org" = text, #"winner_norm" = text, #"awards" = Int64.Type, #"value_rs" = number, #"single_bid_awards" = Int64.Type, #"median_bids" = number, #"share_of_org_awards" = number], {}),
+				    Url = "https://raw.githubusercontent.com/Sanjayrajan11/india-procurement-live/main/cppp_snapshot/supplier_rank_aggregates.csv",
+				    LocalData = if not Available then null else (
+				    let
+				        Source = Csv.Document(File.Contents(Path),[Delimiter=",", Columns=7, Encoding=1252, QuoteStyle=QuoteStyle.None]),
+				        #"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				        #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"org", type text}, {"winner_norm", type text}, {"awards", Int64.Type}, {"value_rs", type number}, {"single_bid_awards", Int64.Type}, {"median_bids", type number}, {"share_of_org_awards", type number}})
+				    in
+				        #"Changed Type"),
+				    WebData = if Available then null else try Table.SelectColumns(Table.TransformColumnTypes(Table.PromoteHeaders(Csv.Document(Binary.Buffer(Web.Contents(Url)), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]), [PromoteAllScalars=true]), {{"org", type text}, {"winner_norm", type text}, {"awards", Int64.Type}, {"value_rs", type number}, {"single_bid_awards", Int64.Type}, {"median_bids", type number}, {"share_of_org_awards", type number}}), {"org", "winner_norm", "awards", "value_rs", "single_bid_awards", "median_bids", "share_of_org_awards"}, MissingField.UseNull) otherwise null,
+				    Loaded = if LocalData <> null then LocalData else if WebData <> null then WebData else Empty
+				in
+				    Loaded
+
+	annotation PBI_ResultType = Table
+

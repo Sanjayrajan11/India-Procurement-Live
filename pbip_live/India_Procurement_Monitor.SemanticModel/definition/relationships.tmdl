@@ -1,0 +1,53 @@
+relationship 11a84ecf-842c-4b05-9aa5-d26e580a58bc
+	joinOnDateBehavior: datePartOnly
+	fromColumn: monthly_trend.month
+	toColumn: LocalDateTable_35e0eb7c-e337-4324-bb96-1d6461d8b770.Date
+
+relationship 2aa5b5cd-4e4d-40cf-8425-eb562535efe6
+	joinOnDateBehavior: datePartOnly
+	fromColumn: bidder_groups.first_award
+	toColumn: LocalDateTable_e103e607-6c66-4051-9eb1-090565480829.Date
+
+relationship e46ec804-8349-4661-958d-9dc77c66f4bd
+	joinOnDateBehavior: datePartOnly
+	fromColumn: bidder_groups.last_award
+	toColumn: LocalDateTable_9daaf34b-9902-451a-9812-25c9def1566e.Date
+
+relationship AutoDetected_02b26b05-4e87-44a8-a044-66d48a9b55be
+	fromColumn: bidder_groups.org
+	toColumn: org_metrics.org
+
+relationship ff07e1ea-7bab-4c1a-82b9-6eef3808f4e9
+	joinOnDateBehavior: datePartOnly
+	fromColumn: awards_clean.contract_date
+	toColumn: LocalDateTable_bd0e71aa-b44d-43ff-b39b-3dd8ed1bafd2.Date
+
+relationship 4354a023-112d-459f-b2b0-71675935ad5f
+	joinOnDateBehavior: datePartOnly
+	fromColumn: awards_clean.month
+	toColumn: LocalDateTable_7cc422b4-045c-467d-b993-f1146fb7c527.Date
+
+relationship 5fd577b3-d01d-8355-d589-431eefe39ff6
+	fromColumn: awards_clean.org
+	toColumn: org_metrics.org
+
+relationship 73813d0e-e9c1-22ce-adda-806debcfc017
+	fromColumn: supplier_org_pairs.org
+	toColumn: org_metrics.org
+
+relationship 99051459-b9b3-4b10-8582-049d629fa732
+	fromColumn: wb_awards.contract_signing_date
+	toColumn: wb_calendar.Date
+
+relationship 4310deb2-ea56-40e8-af7a-98327ba44759
+	fromColumn: wb_notices.publication_date
+	toColumn: wb_calendar.Date
+
+relationship f06c6a68-f1c2-4c43-9ca4-b3c23908b3da
+	fromColumn: wb_awards.project_id
+	toColumn: wb_projects.project_id
+
+relationship 522cbcb9-0a1a-495d-9552-812023fbea16
+	fromColumn: wb_notices.project_id
+	toColumn: wb_projects.project_id
+

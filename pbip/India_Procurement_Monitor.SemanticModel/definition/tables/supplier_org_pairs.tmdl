@@ -1,5 +1,4 @@
 table supplier_org_pairs
-	excludeFromModelRefresh
 	lineageTag: 4d8569e2-1c76-4e67-a486-5b8fcde8830c
 
 	column org
@@ -80,13 +79,16 @@ table supplier_org_pairs
 				    Path = CPPP_DataFolder & "\supplier_org_pairs.csv",
 				    Available = (try Binary.Length(File.Contents(Path)) otherwise 0) > 0,
 				    Empty = #table(type table [#"org" = text, #"winner_norm" = text, #"awards" = Int64.Type, #"value_rs" = number, #"single_bid_awards" = Int64.Type, #"median_bids" = number, #"share_of_org_awards" = number], {}),
-				    Loaded = if not Available then Empty else
+				    Url = "https://raw.githubusercontent.com/Sanjayrajan11/india-procurement-live/main/cppp_snapshot/supplier_rank_aggregates.csv",
+				    LocalData = if not Available then null else (
 				    let
 				        Source = Csv.Document(File.Contents(Path),[Delimiter=",", Columns=7, Encoding=1252, QuoteStyle=QuoteStyle.None]),
 				        #"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
 				        #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"org", type text}, {"winner_norm", type text}, {"awards", Int64.Type}, {"value_rs", type number}, {"single_bid_awards", Int64.Type}, {"median_bids", type number}, {"share_of_org_awards", type number}})
 				    in
-				        #"Changed Type"
+				        #"Changed Type"),
+				    WebData = if Available then null else try Table.SelectColumns(Table.TransformColumnTypes(Table.PromoteHeaders(Csv.Document(Binary.Buffer(Web.Contents(Url)), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]), [PromoteAllScalars=true]), {{"org", type text}, {"winner_norm", type text}, {"awards", Int64.Type}, {"value_rs", type number}, {"single_bid_awards", Int64.Type}, {"median_bids", type number}, {"share_of_org_awards", type number}}), {"org", "winner_norm", "awards", "value_rs", "single_bid_awards", "median_bids", "share_of_org_awards"}, MissingField.UseNull) otherwise null,
+				    Loaded = if LocalData <> null then LocalData else if WebData <> null then WebData else Empty
 				in
 				    Loaded
 
