@@ -34,3 +34,7 @@ Pushed checkpoint at this time: bdbbf0f. Unpushed: only these status notes.
 **P9 final status (23:07 IST):** PENDING. No `schedule` run on workflow IPM Scheduled Refresh after recreation; documented as an unresolved GitHub scheduling issue. Fallback and P10 unchanged.
 
 **Final P9 check (23:12 IST):** 4 runs, all workflow_dispatch; no `schedule` run after 22:39 and 23:09 IST slots. P9 PENDING, unresolved GitHub scheduling issue.
+
+**Local automation check (23:40 IST):** 15-min loader operational; hourly fallback ran 18:04-22:04 with logged results, 23:04 run started (FETCH_HEAD 23:04:49) but wrote no log line; Task Scheduler LastRunResult unverified. Local file diffs after the accidental Ctrl+S (7 files) are formatting/ordering only (TMDL expression fences, theme list order, diagram node, blank line); DAX and images identical.
+
+**Controlled fallback test (manual, 23:39 IST): PASS.** LastTaskResult 0, official API 47,711 notices / 35,175 awards, 0 added/changed/removed, pushed 23:41:06 IST (commit ea8c7b7). The earlier scheduled 23:04 run was interrupted (0xC000013A, external termination, root cause unconfirmed, no config change). This manual test is not a scheduled execution. Known limitations unchanged: P9 pending; keyboard/screen-reader accessibility not completed.
