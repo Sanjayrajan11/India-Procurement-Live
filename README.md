@@ -43,7 +43,7 @@ There was no single view of **what is still open, what closes this week, who win
 | Opportunities | What can still be bid for, and what closes first? (slicers, links to official notices) | [02](docs/screenshots/02_wb_opportunities.jpg) |
 | Suppliers & Market | Who wins, how concentrated (HHI), how often direct selection, what contract sizes? | [03](docs/screenshots/03_wb_suppliers_market.jpg) |
 | Data Health | Is the data fresh and complete? Three clocks, change log, reconciliation | [04](docs/screenshots/04_wb_data_health.jpg) |
-| CPPP Overview / Review Queue / Organisation Detail / Method | Historical competition analysis of 5.76 lakh CPPP awards (drill-through) | [05](docs/screenshots/05_cppp_overview_historical.jpg) · [06](docs/screenshots/06_cppp_review_queue_historical.jpg) · [07](docs/screenshots/07_cppp_organisation_detail_drillthrough.jpg) · [08](docs/screenshots/08_cppp_method_historical.jpg) |
+| CPPP Overview / Review Queue / Organisation Detail ([fresh clone](docs/screenshots/13_org_detail_fresh_clone_aggregates.jpg)) / Method | Historical competition analysis of 5.76 lakh CPPP awards (drill-through) | [05](docs/screenshots/05_cppp_overview_historical.jpg) · [06](docs/screenshots/06_cppp_review_queue_historical.jpg) · [07](docs/screenshots/07_cppp_organisation_detail_drillthrough.jpg) · [08](docs/screenshots/08_cppp_method_historical.jpg) |
 
 <p>
 <img src="docs/screenshots/02_wb_opportunities.jpg" width="49%"> <img src="docs/screenshots/03_wb_suppliers_market.jpg" width="49%">

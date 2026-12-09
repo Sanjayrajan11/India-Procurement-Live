@@ -17,16 +17,6 @@ relationship AutoDetected_02b26b05-4e87-44a8-a044-66d48a9b55be
 	fromColumn: bidder_groups.org
 	toColumn: org_metrics.org
 
-relationship ff07e1ea-7bab-4c1a-82b9-6eef3808f4e9
-	joinOnDateBehavior: datePartOnly
-	fromColumn: awards_clean.contract_date
-	toColumn: LocalDateTable_bd0e71aa-b44d-43ff-b39b-3dd8ed1bafd2.Date
-
-relationship 4354a023-112d-459f-b2b0-71675935ad5f
-	joinOnDateBehavior: datePartOnly
-	fromColumn: awards_clean.month
-	toColumn: LocalDateTable_7cc422b4-045c-467d-b993-f1146fb7c527.Date
-
 relationship 5fd577b3-d01d-8355-d589-431eefe39ff6
 	fromColumn: awards_clean.org
 	toColumn: org_metrics.org

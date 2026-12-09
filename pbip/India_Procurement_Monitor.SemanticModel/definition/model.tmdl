@@ -29,8 +29,6 @@ ref table LocalDateTable_e103e607-6c66-4051-9eb1-090565480829
 ref table LocalDateTable_9daaf34b-9902-451a-9812-25c9def1566e
 ref table supplier_org_pairs
 ref table awards_clean
-ref table LocalDateTable_bd0e71aa-b44d-43ff-b39b-3dd8ed1bafd2
-ref table LocalDateTable_7cc422b4-045c-467d-b993-f1146fb7c527
 ref table wb_awards
 ref table LocalDateTable_fcac27b2-b92e-40d7-8ee2-8148968c6f65
 ref table wb_notices

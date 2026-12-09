@@ -93,10 +93,6 @@ table awards_clean
 		summarizeBy: none
 		sourceColumn: contract_date
 
-		variation Variation
-			isDefault
-			relationship: ff07e1ea-7bab-4c1a-82b9-6eef3808f4e9
-			defaultHierarchy: LocalDateTable_bd0e71aa-b44d-43ff-b39b-3dd8ed1bafd2.'Date Hierarchy'
 
 		annotation SummarizationSetBy = Automatic
 
@@ -118,10 +114,6 @@ table awards_clean
 		summarizeBy: none
 		sourceColumn: month
 
-		variation Variation
-			isDefault
-			relationship: 4354a023-112d-459f-b2b0-71675935ad5f
-			defaultHierarchy: LocalDateTable_7cc422b4-045c-467d-b993-f1146fb7c527.'Date Hierarchy'
 
 		annotation SummarizationSetBy = Automatic
 

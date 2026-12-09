@@ -1,8 +1,8 @@
 # PROGRESS — India Procurement Intelligence Monitor
 
-_Last updated: 09 Dec 2026, 10:05 IST_
+_Last updated: 09 Dec 2026, 10:40 IST_
 
-## Completion: ~94% (evidence-based score 95/100; see SESSION_COMPLETION_REPORT.md)
+## Completion: ~96% (evidence-based score 96/100). Remaining 4 points depend on GitHub's scheduler and a real World Bank data change
 All mandatory build, deployment and validation items are done and verified. Still open:
 - The first **scheduled** (cron) run has not yet been observed. Two manual runs succeeded.
 - Change detection has only been seen with zero changes (the source did not change).
@@ -33,3 +33,28 @@ All mandatory build, deployment and validation items are done and verified. Stil
 - PBIX: `Documents\India_Procurement_Monitor.pbix` (current). Older versions are in `Documents\pbix_backups\`.
 - Repository: https://github.com/Sanjayrajan11/india-procurement-live
 - Backups: `Documents\pbix_backups\`
+
+## SAFE CHECKPOINT — 09 Dec 2026, 10:38 IST
+
+**Master PBIX:** `Documents\India_Procurement_Monitor.pbix` re-saved 10:35 IST (106.7 MB) from master PBIP (Org Detail aggregates + autodate fix). Backup of the earlier version: `pbix_backups\India_Procurement_Monitor_0723_before_orgdetail.pbix`.
+
+**Latest GitHub commit (remote main):** `b4778a2` — Live edition: PostgreSQL DirectQuery + auto page refresh, Org Detail aggregates, docs.
+
+**Completed & verified**
+- Live edition: PostgreSQL 17 DirectQuery + 1-min Automatic Page Refresh; dashboard updated without a click (screenshots 11/12).
+- Local Task Scheduler ingestion every 15 min (LastTaskResult 0; idempotent re-runs, 0 duplicates).
+- Org Detail portable via privacy-safe aggregates (k>=5, supplier rank codes).
+- Fresh-clone 8-page regression PASS after autodate fix (screenshot 13); reconciliation 3/3.
+- workflow_dispatch runs #1-#3 succeeded.
+
+**Pending (not yet pushed)** — `_repo` has uncommitted: autodate fix (pbip + pbip_live), tools/autodate_fix.py, screenshot 13, TEST_RESULTS B24/B25, README, PROGRESS, SESSION report.
+  → Resume step 1: user types `bash Documents/india-procurement-live/push_now.sh` (do not paste), returns DONE line; verify on GitHub.
+
+**Pending tests (external, not repeatable on demand)**
+- P9: first GitHub `schedule`-event run (cron `17 * * * *`) — none observed yet. Manual runs do NOT count.
+- P10: real World Bank source change (non-zero added/changed/removed) with dashboard before/after.
+
+**Blockers:** GitHub schedule runs are best-effort (new repo, low priority); WB data unchanged since 06 Dec. Git Bash paste glitch → commands must be typed.
+
+**Score:** 96/100 (evidence-based), ~96% complete. Remaining 4 points depend on P9 + P10.
+**Remaining time estimate:** ~20-30 min active work after resume (push + verify + reopen Live demo + final report); P9/P10 depend on external events.

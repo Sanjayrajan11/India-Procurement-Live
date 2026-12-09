@@ -21,6 +21,8 @@ Status key: **PASS** verified with evidence · **PENDING** cannot be tested yet 
 | B21 | CPPP cyclic-reference root cause | PASS | Parallel table loading; `maxParallelismPerRefresh: 1` → full refresh incl. 274 MB award table succeeds (09 Dec) |
 | B22 | Org Detail aggregates exactness | PASS | Script check: 648 orgs, 56,916 awards; counts and single-bid counts identical; max value diff 8e-6 |
 | B23 | Org Detail on master after measure change | PASS | Bankura INDASDIGHALGRAM: 56 / ₹0.95 Cr / 0.00% / 70.97%, unchanged |
+| B24 | Fresh clone (b4778a2 + auto-date fix), all 8 pages, Org Detail from aggregates | PASS | 09 Dec 10:30 IST: Org Detail 56 / ₹0.95 Cr / 0.00% / 70.97% (= master), Supplier #1/#2, aggregated row (screenshot 13); WB reconciliation 3/3; all pages render |
+| B25 | publish.sh hang root cause | FIXED | `tar -xzf` hung after extracting in Git Bash (no index.lock = git add never started); now `gzip -dc \| tar -xf -` |
 | L1 | Local loader (cloud PostgreSQL 16 test) | PASS | 47,700 / 35,119 / 34,618 / $9,221,427,987.41; 8 open, 2 within 7 days; 239 projects; repeat → "no new published run" |
 | L2 | Setup on owner's PC (PostgreSQL 17) | PASS | "Setup complete"; first load 08:42 IST |
 | L3 | Live edition DirectQuery | PASS | Composite model ("Mixed"); Data Health reconciliation 3/3 Match from PostgreSQL; Suppliers median $5,380 |

@@ -1,31 +1,28 @@
-# Final completion report — 09 Dec 2026, 07:40 IST
+# Completion report — 09 Dec 2026, 10:40 IST
 
-**Completion: ~97%. Quality score: 91 / 100.** Evidence: `docs/TEST_RESULTS.md`.
+**Completion: ~96%. Evidence-based quality score: 96 / 100.** Evidence: `docs/TEST_RESULTS.md`.
 
-## Verified
-- **Ingestion:** two successful runs.
-  - Run #2: `initial_load: false`, 47,700 notices / 35,119 award rows / 34,618 contracts / $9,221,427,987.41, 0 duplicates, 0/0/0 changes, data files byte-identical.
-- **Power BI**
-  - 8 pages inspected.
-  - Reconciliation 3/3 Match after both runs.
-  - Every KPI and insight rechecked independently in pandas.
-  - Slicers, navigation and drill-through tested.
-- **Reproducibility:** a fresh clone with no cache and no local data refreshes:
-  - all World Bank pages
-  - CPPP Overview and Review Queue, from the name-free `cppp_snapshot/` aggregates
-- **CPPP:** the "cyclic reference" error is resolved. A full refresh including the CPPP aggregates runs clean, and the snapshot values are unchanged.
-- **Repository:** PBIP, docs, HD screenshots and tools are published. Links are checked. No credentials or local paths.
-- **Files:** `Documents\India_Procurement_Monitor.pbix` is the current file; older versions are in `Documents\pbix_backups\`.
+## Verified today
+- **Automatic Power BI Desktop updates (Live edition)**
+  - Chain: GitHub run → Windows task (every 15 min, runs 09:36 / 09:51 / 10:06 logged) → PostgreSQL → DirectQuery + 1-minute page refresh.
+  - With no Refresh click, the dashboard changed Last good check 07:08 → 09:14 IST and local load 08:42 → 09:35 (screenshots 11, 12).
+- **Fresh clone (commit b4778a2 + auto-date fix)**
+  - All 8 pages load after one Home → Refresh with no local data.
+  - Organisation Detail shows exact KPIs from privacy-safe aggregates (56 / ₹0.95 Cr / 0.00% / 70.97%; screenshot 13).
+  - World Bank reconciliation 3/3.
+- **CPPP refresh:** the cyclic error's root cause was parallel loading; fixed with `maxParallelismPerRefresh: 1`. Auto-date tables on the aggregate table were removed (blank dates broke them).
+- **Screenshots:** all 1419-px HD.
+- **Push issue:** `publish.sh` hung in `tar -z` on Git Bash; finished with `push_now.sh`; extraction now uses `gzip -dc | tar -xf -`.
 
-## Score breakdown (deductions from 100)
-| Deduction | Reason | Status |
+## Remaining (external events only)
+| Item | Points | Depends on |
 |---|---|---|
-| −3 | No automatic Power BI refresh | Genuine blocker: no organisational account; every free alternative evaluated (see REFRESH_ARCHITECTURE.md) |
-| −2 | Scheduled cron run not yet observed | Two manual runs succeeded; GitHub can delay scheduled runs |
-| −2 | Change detection only seen with zero changes | Needs a real World Bank update |
-| −1 | Organisation Detail drill-through not reproducible from the repository | By design: 274 MB data that contains individuals' names |
-| −1 | Two test-evidence screenshots (09, 10) remain at 961 px | Cosmetic |
+| First GitHub `schedule` run observed | 2 | GitHub's scheduler. New repos get lowest priority; slots 07:00, 08:47 and 09:47 IST did not run. The config is correct |
+| Change detection with a real source change (before/after values) | 2 | World Bank publishing new or edited India records (latest notice 06 Dec) |
 
-## Next actions (optional)
-- Check the Actions tab for a run with event `schedule` and a run that reports non-zero changes.
-- If an organisational account becomes available, publish to Power BI Service My workspace with a daily schedule.
+Everything else in the rubric is verified. No points are awarded for the two items above until they happen.
+
+## Files
+- Live edition: `pbip_live/India_Procurement_Monitor_Live.pbip` (needs `local/setup_local.ps1` once)
+- Import edition: `pbip/India_Procurement_Monitor.pbip`, `Documents\India_Procurement_Monitor.pbix`
+- Repository: https://github.com/Sanjayrajan11/india-procurement-live
