@@ -116,3 +116,10 @@ python src/ingest.py                 # writes data/ ; standard library only
 
 Data © World Bank, licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
 Transformations: India filter, ISO dates, flattened line breaks and collapsed exact repeats.
+
+## Premium editions (dark "command centre" look)
+- `pbip_premium/` (Import) and `pbip_premium_live/` (PostgreSQL DirectQuery + automatic page refresh) add a category selector (synced across the 3 WB pages) with a hero image per procurement category. Originals `pbip/` and `pbip_live/` are unchanged.
+- Hero images: 4 photoreal stills (All, Works, Consultant Services, Non-consulting Services) generated externally by the author; Goods currently uses a code-drawn SVG scene until a distinct `assets/premium/hero/hero_goods.png` exists. Illustrative only, not data.
+- First open of the Live edition needs one "Refresh now" (calculated category table) and one Home > Refresh (CPPP imports).
+- Details, honest limitations and test evidence: `docs/PREMIUM_EDITION.md`, `docs/PREMIUM_TEST_RESULTS.md`. Static model check: `python tools/check_model.py pbip_premium_live`.
+- Pending external checks: P9 (first genuine scheduled Actions run) and automatic dashboard propagation of a real data change.
