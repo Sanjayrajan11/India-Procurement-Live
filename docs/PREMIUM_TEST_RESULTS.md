@@ -56,3 +56,7 @@ Known issue: first-open requires the two one-time refreshes above (L2, L3); the 
 ## Goods image integration (2026-12-09 14:50 IST)
 - md5 of the five heroes: all 3a8cfef0 / 4405c2c3 / 886582314 / d5f4b25b / fbecb8fa: pairwise distinct (PASS).
 - Goods JPEG derivative (448x299, 21,679-char data URI) spliced into dim_category.tmdl of pbip_premium and pbip_premium_live; check_model 0 problems. Five-category switching in Power BI: PENDING the final session.
+
+
+## P10 update (2026-12-09 18:35 IST)
+Fallback run pushed notices 47,700 -> 47,711 (77d9219, 12:35Z); loaded to PostgreSQL 12:36:28Z; page 1 showed 'Latest notice 07 Dec 2026' by ~18:15 IST. Owner attests no Refresh/slicer/filter interaction after ~15:33 IST. Data did not exist before 18:05 IST, so the update arrived through automatic page refresh. Status: PASS (attestation-based; not independently logged).

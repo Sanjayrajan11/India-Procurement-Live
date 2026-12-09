@@ -123,3 +123,4 @@ Transformations: India filter, ISO dates, flattened line breaks and collapsed ex
 - First open of the Live edition needs one "Refresh now" (calculated category table) and one Home > Refresh (CPPP imports).
 - Details, honest limitations and test evidence: `docs/PREMIUM_EDITION.md`, `docs/PREMIUM_TEST_RESULTS.md`. Static model check: `python tools/check_model.py pbip_premium_live`.
 - Pending external checks: P9 (first genuine scheduled Actions run) and automatic dashboard propagation of a real data change.
+- Scheduling: if the GitHub cron does not fire, `local/register_fallback_task.ps1` adds an hourly local fallback (see `docs/SCHEDULING.md`). P9 (a genuine scheduled GitHub run) is tracked separately and is still pending.

@@ -1,0 +1,12 @@
+# Scheduling: GitHub cron and the local fallback
+## Original design (P9)
+`.github/workflows/daily-refresh.yml` runs `src/ingest.py` hourly (`17 * * * *`) and commits `data/`. The local Windows task "IPM Local Ingestion" (15 min) loads the published CSVs into PostgreSQL; the Live edition shows them through DirectQuery and 1-minute automatic page refresh.
+## What was investigated (2026-12-09)
+Workflow valid, active, on the default branch; repo public, not a fork; cron not on :00; file last edited by the owner account. About 17 hours after creation there were 4 runs and all of them were `workflow_dispatch`: GitHub produced no `schedule` run. Not determinable or fixable from the repo side (GitHub states scheduled runs are best-effort and can be delayed or dropped).
+**P9 (a genuine scheduled GitHub run) therefore stays PENDING and is tracked separately from the fallback below. A fallback run never counts as P9.**
+## Fallback (added so data still refreshes automatically)
+`local/run_fallback_refresh.ps1` + `local/register_fallback_task.ps1` register an hourly Windows task "IPM Fallback Refresh". It pulls the repo into `%LOCALAPPDATA%\IPM\runner\repo`; if the published `data/refresh_status.json` is younger than 90 minutes it does nothing (the GitHub workflow is healthy); otherwise it runs the same `src/ingest.py` against the official World Bank API, commits `data/` as `ipm-local-scheduler` and pushes with the user's existing Git credential. No secret is stored in the repo, and no data is generated or edited by hand. The rest of the chain is unchanged.
+Limits: needs the PC to be on and online, Python path in `%LOCALAPPDATA%\IPM\python.txt`, and a working Git credential. Commits made by the fallback are labelled `data: local-scheduler refresh`.
+
+## Fallback verification (2026-12-09 18:04 IST)
+Task "IPM Fallback Refresh" registered by the owner; LastTaskResult 0, no missed runs; next run hourly. `fallback.log`: cloning; published data 270 min old; running ingest; DS00979 47,711 rows; DS00005 35,175 rows; success notices +11 (added), awards 0; pushed. Commit 77d9219 `data: local-scheduler refresh 2026-12-09T12:35Z` appeared on GitHub; the local 15-min task loaded 47,711 notices at 12:36:28Z. A git message during the push said the repository "moved" to `India-Procurement-Live` (name capitalisation); the push still succeeded through the redirect. Whether that rename relates to the missing `schedule` runs is unknown and unverified.

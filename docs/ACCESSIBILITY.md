@@ -12,3 +12,6 @@ Method: static check of the report definition plus contrast arithmetic. No scree
 - Keyboard: in Power BI Desktop, Ctrl+F6 then Tab moved focus across the ribbon/pane/status-bar controls; no focus ring was seen on report visuals. Inconclusive: Desktop's authoring canvas is not representative of keyboard use of a published or Reading-view report. Not marked as pass.
 - Screen reader: not tested (no Narrator/NVDA session).
 - Recommended manual check: open the report in Reading view, press Tab and confirm the order page navigator > slicer > KPIs > charts > table; then run Narrator.
+
+## Static tab-order check (2026-12-09, no screen needed)
+Every visual on all 8 pages has an explicit `tabOrder` (31, 10, 2, 17, 15, 25, 10, 1 visuals). On the main pages the order starts with the KPI cards; the page navigator is not first, so a keyboard user passes the KPIs before the navigation buttons. Not changed (scope freeze). Still not tested with a real keyboard or screen reader. Resolution: in Power BI Service or a published Reading view press Tab through a page, then run Windows Narrator (Win+Ctrl+Enter).
