@@ -1,126 +1,149 @@
 # India Procurement Intelligence Monitor
 
-**A daily-updated Power BI monitor of procurement under World Bank-financed projects in India.**
-A GitHub Action pulls the official World Bank data every morning, validates it and publishes it here.
-Power BI reads the published files over HTTPS, so one refresh shows the latest data.
+**A near-real-time Power BI "command centre" for procurement under World Bank-financed projects in India: what can still be bid for, who wins, how competitive the market is, and whether the data is fresh.**
 
-![Live monitor](docs/screenshots/01_wb_live_monitor.jpg)
+Personal portfolio project built end to end: API ingestion, validation, PostgreSQL, a DirectQuery semantic model, and an 8-page dark-theme report with a synced category selector. Data is public (World Bank Finances One, CC BY 4.0). No employer or client data.
+
+![Premium Live: Live Monitor](docs/screenshots/premium_live/p01_live_monitor_all.png)
+
+**Demo video (61 s):** [docs/demo/India_Procurement_Premium_Live_Demo.mp4](docs/demo/India_Procurement_Premium_Live_Demo.mp4) (open the file on GitHub to play it).
+
+> All screenshots are real captures of the **Premium Live** project (`pbip_premium_live`, PostgreSQL DirectQuery) in Power BI Desktop on 09 Dec 2026.
+
+## At a glance
 
 | | |
 |---|---|
-| **Data** | World Bank Finances One: procurement notices (DS00979) and contract awards since FY2020 (DS00005), India only |
-| **Scale** | 47,700 notices · 35,119 award rows · 34,618 contracts · USD 9.22 bn awarded (status of 08 Dec 2026) |
-| **Stack** | Python (standard library) · GitHub Actions · Power Query (M) · DAX · Power BI (PBIP / TMDL) |
-| **Refresh** | GitHub Actions (hourly cron + manual) → **Live edition**: local PostgreSQL loaded every 15 min by Windows Task Scheduler → Power BI DirectQuery with 1-minute Automatic Page Refresh. **The dashboard updates with no click** (verified 09 Dec). Import edition: one-click Home → Refresh. See [Live architecture](docs/LIVE_ARCHITECTURE.md) |
+| **Data** | World Bank Finances One: procurement notices (DS00979) and contract awards since FY2020 (DS00005), India only. Plus a historical CPPP competition snapshot (26 Jun 2026) published as privacy-safe aggregates |
+| **Scale (09 Dec 2026)** | 47,711 notices, 35,175 award rows, 34,673 contracts, USD 9.27 bn awarded, 5.76 lakh historical CPPP awards |
+| **Stack** | Python (standard library), PostgreSQL 17, Power BI Desktop (PBIP/TMDL/PBIR), DAX, Power Query (M), GitHub Actions, Windows Task Scheduler |
+| **Report** | 8 pages: 4 live World Bank pages + 4 historical CPPP pages, synced category slicer, drill-through, sidebar navigation |
+| **Editions** | Premium Live (DirectQuery, automatic refresh), Premium (Import), Live and Import originals |
 
-## Premium edition
+## Business problems it addresses
 
-A dark "command centre" version with a category selector (synced across pages) that switches KPIs, charts and a scene illustration: [`pbip_premium/`](pbip_premium/), described in [docs/PREMIUM_EDITION.md](docs/PREMIUM_EDITION.md). Tested in Power BI Desktop ([results](docs/PREMIUM_TEST_RESULTS.md)). Illustrations are original code-drawn art, not photoreal renders.
+Suppliers, consultants and analysts who follow World Bank-financed projects in India otherwise search notice by notice. This monitor puts four questions on one screen:
 
-| Live Monitor, all categories | Works selected |
+- **Opportunities:** which invitations are potentially open, and which close first, with links to the official notices.
+- **Competition and suppliers:** who wins contracts, how concentrated each project's awards are (HHI, top-supplier share), how often direct selection is used, and what typical contract sizes are.
+- **Category focus:** one selector (Works, Goods, Consultant Services, Non-consulting Services) switches KPIs and charts across pages.
+- **Data trust:** three freshness clocks, a change log and a reconciliation panel show whether the numbers are current and complete.
+
+Decision-making benefit: a bid manager can prioritise by deadline and category, and a market analyst can see where awards are concentrated. These are **review signals, not findings**. The project does not detect fraud and makes no claim of savings or business outcomes.
+
+## Architecture
+
+```mermaid
+flowchart LR
+  WB[World Bank Finances One API] --> ING[src/ingest.py<br/>validate + diff]
+  ING -->|Windows Task Scheduler, hourly fallback| GH[(GitHub repo<br/>data/*.csv + refresh_status.json)]
+  GA[GitHub Actions<br/>ipm-scheduled-refresh<br/>cron 9,39 * * * *] -.->|pending verification| GH
+  GH -->|raw CSV over HTTPS, every 15 min| LOC[local/local_ingest.py<br/>Task Scheduler]
+  LOC --> PG[(PostgreSQL 17)]
+  PG -->|DirectQuery| PBI[Power BI Premium Live<br/>1-minute automatic page refresh]
+  GH -->|Import editions: Home - Refresh| PBI2[Power BI Import editions]
+```
+
+Solid arrows are verified; the dashed GitHub Actions schedule is not yet verified (see below). Full diagram: [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md).
+
+## How refresh works (and what is verified)
+
+1. **Ingestion** (`src/ingest.py`): pages through the API with retries, checks row counts, India filter, ids and amounts, and replaces both files only if both pass. Each run records rows added, changed and removed. A failed run keeps the previous data and is marked failed.
+2. **GitHub Actions** (`.github/workflows/ipm-scheduled-refresh.yml`, cron `9,39 * * * *`, plus manual run). Manual runs succeed (4 of 4). **A genuine `schedule`-triggered run has not yet been observed**, so scheduled GitHub automation is **pending**, not verified. GitHub schedules are best-effort. Tracked in [docs/SCHEDULING.md](docs/SCHEDULING.md).
+3. **Windows fallback** (`local/run_fallback_refresh.ps1`, hourly Task Scheduler): if the published data is more than 90 minutes old it runs the same ingestion and pushes to this repo. **Verified** on 09 Dec 2026: it fetched 11 new official notices (47,700 to 47,711) and published them as commit `77d9219`. It does not count as the GitHub schedule.
+4. **Local load** (`local/local_ingest.py`, every 15 min): loads the published CSVs into PostgreSQL. Verified: the 11 new notices were in PostgreSQL about 70 seconds after publication.
+5. **DirectQuery + automatic page refresh**: the Premium Live report queries PostgreSQL directly with a 1-minute page refresh. Verified on 09 Dec: the report showed "Latest notice 07 Dec 2026" without a Refresh click (owner-attested no interaction; see [acceptance report](docs/ACCEPTANCE_REPORT.md)).
+
+Requirements for automatic updates: a PC that is on, local PostgreSQL, and the two Task Scheduler jobs from `local/`. The Import editions need one click (Home, Refresh).
+
+## Report pages
+
+| Page | Answers |
 |---|---|
-| ![](docs/screenshots/premium/p01_wb_live_monitor_all.jpg) | ![](docs/screenshots/premium/p09_dynamic_works_live_monitor.jpg) |
+| Live Monitor | What is the headline picture today? |
+| Opportunities | What can still be bid for, and what closes first? |
+| Suppliers & Market | Who wins, how concentrated, how often direct selection, what contract sizes? |
+| Data Health | Is the data fresh and complete? Reconciliation and change log |
+| CPPP Overview, Review Queue, Organisation Detail (drill-through), Method | Historical competition analysis of 5.76 lakh CPPP awards, a 26 Jun 2026 snapshot |
 
-## Two editions
+### All eight pages (Premium Live)
 
-| Edition | File | Data path | Updates |
-|---|---|---|---|
-| **Live** | `pbip_live/India_Procurement_Monitor_Live.pbip` | GitHub → local PostgreSQL (`local/`) → DirectQuery | Automatically. Page refresh every minute; local load every 15 min |
-| Import (portable) | `pbip/India_Procurement_Monitor.pbip` | GitHub raw files over HTTPS | Home → Refresh. Runs on any PC with no setup |
+| | |
+|---|---|
+| ![](docs/screenshots/premium_live/p01_live_monitor_all.png)<br>**1. Live Monitor** | ![](docs/screenshots/premium_live/p02_wb_opportunities.png)<br>**2. Opportunities** |
+| ![](docs/screenshots/premium_live/p03_wb_suppliers_market.png)<br>**3. Suppliers & Market** | ![](docs/screenshots/premium_live/p04_wb_data_health.png)<br>**4. Data Health** |
+| ![](docs/screenshots/premium_live/p05_cppp_overview.png)<br>**5. CPPP Overview** | ![](docs/screenshots/premium_live/p06_cppp_review_queue.png)<br>**6. CPPP Review Queue** |
+| ![](docs/screenshots/premium_live/p07_cppp_organisation_detail.png)<br>**7. Organisation Detail (drill-through)** | ![](docs/screenshots/premium_live/p08_cppp_method.png)<br>**8. CPPP Method** |
 
-![Automatic update, no Refresh click](docs/screenshots/12_live_after_auto_update_no_refresh_click.jpg)
+### Category focus (synced slicer switches KPIs, charts and the scene image)
 
-## Business problem
+| | |
+|---|---|
+| ![](docs/screenshots/premium_live/c1_works.png)<br>**Works** | ![](docs/screenshots/premium_live/c2_goods.png)<br>**Goods** |
+| ![](docs/screenshots/premium_live/c3_consulting.png)<br>**Consultant Services** | ![](docs/screenshots/premium_live/c4_nonconsulting.png)<br>**Non-consulting Services** |
 
-Suppliers, consultants and analysts who follow World Bank-financed projects in India search notice by notice.
-There was no single view of **what is still open, what closes this week, who wins contracts, and whether the data is current**.
+Automatic update evidence (Live edition, before and after, no Refresh click): [before](docs/screenshots/11_live_before_auto_update.jpg), [after](docs/screenshots/12_live_after_auto_update_no_refresh_click.jpg).
 
-## Solution
+## Data sources
 
-1. **Pipeline** (`src/ingest.py`, `.github/workflows/ipm-scheduled-refresh.yml`): downloads every India notice and award page by page, with retries.
-   It checks row counts against the API, the India filter, ids and amounts. Both files are replaced only if both pass.
-   Every run records what was added, corrected and removed. A failed run keeps the previous data and is marked failed.
-2. **Semantic model** (`pbip/`): star-style model with a calendar table and a project dimension, plus 112 documented DAX measures ([catalogue](docs/DAX_CATALOGUE.md)).
-3. **Report**: four live pages plus the earlier CPPP competition review, kept as a **historical snapshot (26 Jun 2026)**.
+- **World Bank Finances One**, procurement notices DS00979/RS00909 and contract awards DS00005/RS00005, CC BY 4.0. Transformations: India filter, ISO dates, flattened line breaks, collapsed exact repeats.
+- **CPPP** (Central Public Procurement Portal) snapshot of 26 Jun 2026, published only as name-free aggregates in `cppp_snapshot/` (k>=5 suppression; supplier names, item text and record rows withheld). See [CPPP restore](docs/CPPP_RESTORE.md).
+- **INR equivalent** uses the latest ECB rate via frankfurter.app; it is not a historical rupee amount.
 
-## Dashboard pages
+## Installation
 
-| Page | Answers | Screenshot |
-|---|---|---|
-| Live Monitor | What is the headline picture today? | [01](docs/screenshots/01_wb_live_monitor.jpg) |
-| Opportunities | What can still be bid for, and what closes first? (slicers, links to official notices) | [02](docs/screenshots/02_wb_opportunities.jpg) |
-| Suppliers & Market | Who wins, how concentrated (HHI), how often direct selection, what contract sizes? | [03](docs/screenshots/03_wb_suppliers_market.jpg) |
-| Data Health | Is the data fresh and complete? Three clocks, change log, reconciliation | [04](docs/screenshots/04_wb_data_health.jpg) |
-| CPPP Overview / Review Queue / Organisation Detail ([fresh clone](docs/screenshots/13_org_detail_fresh_clone_aggregates.jpg)) / Method | Historical competition analysis of 5.76 lakh CPPP awards (drill-through) | [05](docs/screenshots/05_cppp_overview_historical.jpg) · [06](docs/screenshots/06_cppp_review_queue_historical.jpg) · [07](docs/screenshots/07_cppp_organisation_detail_drillthrough.jpg) · [08](docs/screenshots/08_cppp_method_historical.jpg) |
+Import edition (works on any PC, no credentials):
+1. Install Power BI Desktop (free), open `pbip_premium/` or `pbip/` project, click **Home, Refresh**.
 
-<p>
-<img src="docs/screenshots/02_wb_opportunities.jpg" width="49%"> <img src="docs/screenshots/03_wb_suppliers_market.jpg" width="49%">
-<img src="docs/screenshots/04_wb_data_health.jpg" width="49%"> <img src="docs/screenshots/05_cppp_overview_historical.jpg" width="49%">
-</p>
-
-## Verified results (08 Dec 2026)
-
-- Power BI totals reconcile with the pipeline: **notices 47,700 = 47,700; contracts 34,618 = 34,618; value $9,221,427,987 = $9,221,427,987**.
-- KPIs and insight text were rechecked independently in pandas against the published CSVs. These all matched:
-  - 8 potentially open invitations, 2 closing within 7 days, next deadline 11 Dec 2026
-  - 233 notices in the last 30 days vs 89 before (+162%)
-  - 664 contracts / $676.4 M signed in the last 12 months
-  - 11,094 suppliers; median contract $5,380
-  - INR equivalent ≈ ₹85,335 Cr at 92.54
-- **Repeat ingestion (09 Dec, run #2):** `initial_load: false`, row counts unchanged, 0 duplicates, 0 added/corrected/removed, data files byte-identical; the report shows *No change* with 3/3 reconciliation ([screenshot](docs/screenshots/10_data_health_after_repeat_run.jpg)).
-- Full **Home → Refresh** from GitHub completes without errors. Slicers, navigation and drill-through were tested ([test results](docs/TEST_RESULTS.md)).
+Premium Live edition (automatic updates):
+1. Install PostgreSQL 17. Run `local/setup_local.ps1` (schema, loader, 15-minute Task Scheduler job).
+2. Optionally run `local/register_fallback_task.ps1` for the hourly fallback publisher.
+3. Open `pbip_premium_live/*.pbip`. On first open: click **Refresh now** for the calculated objects, then **Home, Refresh** once to load the CPPP imports. Details: [docs/PREMIUM_EDITION.md](docs/PREMIUM_EDITION.md).
+4. Pipeline only: `python src/ingest.py` (standard library, writes `data/`).
 
 ## Methodology notes
 
-- **Opportunity** = Invitation for Bids, Request for Expression of Interest or Invitation for Prequalification with a deadline on or after today. The source has no status field, so the report says *potentially open*.
-- **Joint ventures**: one contract can have several supplier rows, so contracts are counted with `DISTINCTCOUNT(wb_contract_number)`.
-- **Money**: amounts are USD as published. INR is an *equivalent at the latest available exchange rate* (ECB via frankfurter.app). It is not the historical rupee amount.
-- **Concentration**: HHI and top-supplier share are computed only for projects with 20+ contracts. They are review prompts, not findings of wrongdoing.
+- **Opportunity** = Invitation for Bids, Expression of Interest or Prequalification with a deadline on or after today. The source has no status field, so the report says "potentially open".
+- **Joint ventures** create several supplier rows per contract, so contracts use `DISTINCTCOUNT(wb_contract_number)`.
+- **Concentration** (HHI, top-supplier share) is computed only for projects with 20+ contracts. Prompts for review, not evidence of wrongdoing.
+- Hero images per category are illustrative, generated externally, and carry no data.
+
+## Validation status
+
+| Area | Status |
+|---|---|
+| Five unique category images, synced category switching | Passed |
+| 8 pages, navigation, drill-through, DirectQuery, automatic page refresh | Passed |
+| Fresh-clone test (clone opens, data loads, pages verified) | Passed (pages 1, 4, 5 viewed on the clone) |
+| Totals reconcile with pipeline counts (notices, contracts, value) | Passed |
+| Real data change reaches visuals with no manual refresh | Passed (owner-attested no interaction) |
+| Windows fallback publishes official data automatically | Passed |
+| Performance (Performance Analyzer on 8 pages) and RAM | Measured; page 1 slowest (~3 s per card on first load). [docs/PERFORMANCE.md](docs/PERFORMANCE.md) |
+| Accessibility: alt text on 101 visuals, contrast, tab order | Done. Keyboard-only and screen-reader walkthroughs **not completed** (need Power BI Service or Reading view). [docs/ACCESSIBILITY.md](docs/ACCESSIBILITY.md) |
+| GitHub `schedule` run (P9) | **Pending**: no scheduled run observed yet |
+| Premium Live screenshots (8 pages + 4 categories + All) and 61 s demo video | Captured and included in this repository |
+
+Details: [Acceptance report](docs/ACCEPTANCE_REPORT.md) · [Premium test results](docs/PREMIUM_TEST_RESULTS.md) · [Test results](docs/TEST_RESULTS.md).
 
 ## Limitations
 
-- Automatic updates need the Live edition's local setup (PostgreSQL + one setup script) and a PC that is on. The Import edition still needs one click.
-- GitHub's `schedule` trigger is best-effort and lowest priority for new repositories. Manual and automated runs succeed; the first cron run is still awaited (see TEST_RESULTS P9).
+- Automatic updates depend on the local PostgreSQL setup and a running PC; GitHub's schedule is unverified.
 - Awards are published with a lag, so recent months are understated.
-- Scope is World Bank-financed procurement in India, not all Indian public procurement.
-- CPPP pages load on a fresh clone from privacy-safe aggregates in `cppp_snapshot/`:
-  - Organisation Detail shows exact counts, values, single-bid share and bid groups.
-  - Supplier names, item descriptions and record-level rows are withheld (k≥5 suppression).
-  - See [CPPP restore](docs/CPPP_RESTORE.md).
-
-## Run it yourself
-
-```
-python src/ingest.py                 # writes data/ ; standard library only
-```
-
-1. Install Power BI Desktop (free). Open `pbip/India_Procurement_Monitor.pbip` and click **Home → Refresh**. The World Bank pages load from this repo; no credentials are needed.
-2. *(Optional)* Set **Transform data → Edit parameters → CPPP_DataFolder** to your rebuilt CPPP data folder.
+- Scope is World Bank-financed procurement in India, not all Indian public procurement. CPPP pages are a historical snapshot.
+- Premium Live's first open needs two manual refresh steps because of the composite model.
 
 ## Repository layout
 
 | Path | Contents |
 |---|---|
 | `src/ingest.py` | extraction, validation, diff, status file |
-| `.github/workflows/ipm-scheduled-refresh.yml` | schedule every 30 min (`9,39 * * * *`, best-effort) and manual run |
-| `data/` | published CSVs and `refresh_status.json` (written by the Action) |
-| `pbip/` | Power BI project (TMDL model and PBIR report) |
-| `powerbi/` | stand-alone Power Query and DAX sources |
-| `cppp_snapshot/` | name-free CPPP aggregates (26 Jun 2026 snapshot) for the historical pages |
-| `local/` | Live edition: PostgreSQL schema/views, 15-minute loader, setup and task scripts |
-| `pbip_live/` | Live edition (DirectQuery + Automatic Page Refresh) |
-| `tools/` | scripts that generated the report pages and documentation |
-| `pbip_premium/` | Premium dark edition (Import, category selector, SVG scenes) |
-| `tests/` | offline test of the change-detection logic (`python tests/test_change_detection.py`, no network) |
-| `docs/` | [BRD](docs/BRD.md) · [Business value](docs/BUSINESS_VALUE.md) · [Data dictionary](docs/DATA_DICTIONARY.md) · [DAX catalogue](docs/DAX_CATALOGUE.md) · [Refresh architecture](docs/REFRESH_ARCHITECTURE.md) · [Test results](docs/TEST_RESULTS.md) · [Interview walkthrough](docs/INTERVIEW_WALKTHROUGH.md) · [Live architecture](docs/LIVE_ARCHITECTURE.md) · [CPPP restore](docs/CPPP_RESTORE.md) |
+| `.github/workflows/ipm-scheduled-refresh.yml` | scheduled and manual ingestion workflow |
+| `data/` | published CSVs and `refresh_status.json` |
+| `local/` | PostgreSQL schema, loader, fallback publisher, Task Scheduler scripts |
+| `pbip_premium_live/`, `pbip_premium/`, `pbip_live/`, `pbip/` | Power BI projects (TMDL + PBIR) |
+| `cppp_snapshot/` | name-free CPPP aggregates |
+| `assets/premium/` | category hero images and page backgrounds |
+| `tools/`, `tests/` | generators, model check, offline change-detection test |
+| `docs/` | [BRD](docs/BRD.md) · [Business value](docs/BUSINESS_VALUE.md) · [Data dictionary](docs/DATA_DICTIONARY.md) · [DAX catalogue](docs/DAX_CATALOGUE.md) · [Architecture](docs/ARCHITECTURE.md) · [Scheduling](docs/SCHEDULING.md) · [Interview walkthrough](docs/INTERVIEW_WALKTHROUGH.md) · [Resume text](docs/RESUME_DESCRIPTIONS.md) |
 
-Data © World Bank, licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
-Transformations: India filter, ISO dates, flattened line breaks and collapsed exact repeats.
-
-## Premium editions (dark "command centre" look)
-- `pbip_premium/` (Import) and `pbip_premium_live/` (PostgreSQL DirectQuery + automatic page refresh) add a category selector (synced across the 3 WB pages) with a hero image per procurement category. Originals `pbip/` and `pbip_live/` are unchanged.
-- Hero images: 4 photoreal stills (All, Works, Consultant Services, Non-consulting Services) generated externally by the author; Goods currently uses a code-drawn SVG scene until a distinct `assets/premium/hero/hero_goods.png` exists. Illustrative only, not data.
-- First open of the Live edition needs one "Refresh now" (calculated category table) and one Home > Refresh (CPPP imports).
-- Details, honest limitations and test evidence: `docs/PREMIUM_EDITION.md`, `docs/PREMIUM_TEST_RESULTS.md`. Static model check: `python tools/check_model.py pbip_premium_live`.
-- Pending external checks: P9 (first genuine scheduled Actions run) and automatic dashboard propagation of a real data change.
-- Scheduling: if the GitHub cron does not fire, `local/register_fallback_task.ps1` adds an hourly local fallback (see `docs/SCHEDULING.md`). P9 (a genuine scheduled GitHub run) is tracked separately and is still pending.
+Data © World Bank, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).

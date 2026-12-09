@@ -13,3 +13,9 @@ Task "IPM Fallback Refresh" registered by the owner; LastTaskResult 0, no missed
 
 ## P9 corrective action (2026-12-09 19:30 IST)
 Inspected via the public API: repo public, not a fork, not archived/disabled, default branch `main`, workflow `active` (re-enabled 13:17Z), file valid, last schedule-changing commit authored by the repo owner account. Still zero `schedule` runs (4 runs, all `workflow_dispatch`) after the 18:47 IST slot. No configuration defect found (repo settings and Actions permissions are not readable without authentication). Corrective step: the workflow was recreated as `ipm-scheduled-refresh.yml` (name "IPM Scheduled Refresh") with cron `9,39 * * * *` (off-peak minutes, every 30 min); the old `daily-refresh.yml` was removed so only one workflow exists. Ingestion, Windows fallback, PostgreSQL, Power BI and P10 are unchanged. P9 stays PENDING until a run with event=schedule and conclusion=success is observed; if none appears after this change, the limitation is documented as a GitHub-side scheduling issue and the Windows fallback remains the automatic path.
+
+## P9 check 2026-12-09 22:44 IST
+Live API (workflow IPM Scheduled Refresh, id 447200122, active, registered 16:42Z): total_count 4, all `workflow_dispatch` (runs 1-4, old workflow). No `schedule` run after the 22:39 IST slot. P9 PENDING.
+
+## P9 final check 2026-12-09 23:07 IST (closing tonight's validation)
+Live API: workflow "IPM Scheduled Refresh" (id 447200122) active since 16:42Z; total_count 4, all `workflow_dispatch` (old workflow, runs 1-4). No `schedule`-event run exists, including after the 22:09 IST recreation and the 22:39 IST slot. **P9 = PENDING, documented as an unresolved GitHub scheduling issue** (no repository-side defect found; schedules are best-effort and the repo is new). The Windows fallback remains the verified automatic publisher. No manual run was triggered to manufacture a pass.
