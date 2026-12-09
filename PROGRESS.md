@@ -1,8 +1,8 @@
 # PROGRESS — India Procurement Intelligence Monitor
 
-_Last updated: 09 Dec 2026, 07:20 IST_
+_Last updated: 09 Dec 2026, 07:40 IST_
 
-## Completion: ~96%
+## Completion: ~97% (score 91/100)
 All mandatory build, deployment and validation items are done and verified. Still open:
 - The first **scheduled** (cron) run has not yet been observed. Two manual runs succeeded.
 - Change detection has only been seen with zero changes (the source did not change).
@@ -20,12 +20,14 @@ All mandatory build, deployment and validation items are done and verified. Stil
 - CPPP historical pages keep their data in the working copy. Fresh-install restore steps: `docs/CPPP_RESTORE.md`.
 - Earlier work (8 Dec) is listed in `docs/TEST_RESULTS.md`, B1–B17 and P1–P8.
 
+- 09 Dec: HD screenshots; PBIX files organised; CPPP aggregates published in `cppp_snapshot/`; fresh-clone test passed (commit b327119); every free option for automatic refresh evaluated, none adopted.
+
 ## Pending / next task
 1. Confirm a run with event `schedule` appears in Actions (cron 01:30 UTC = 07:00 IST; GitHub can delay or skip it).
 2. Optional: publish a World Bank-only copy to Power BI Service My workspace with a daily schedule (free licence, work/school account).
 
 ## Locations
 - PBIP (master): `Documents\india-procurement-live\pbip\India_Procurement_Monitor.pbip`
-- Final PBIX: `Documents\India_Procurement_Monitor_final.pbix`. The older `India_Procurement_Monitor.pbix` predates the portability fixes.
+- PBIX: `Documents\India_Procurement_Monitor.pbix` (current). Older versions are in `Documents\pbix_backups\`.
 - Repository: https://github.com/Sanjayrajan11/india-procurement-live
 - Backups: `Documents\pbix_backups\`

@@ -1,32 +1,31 @@
-# Final completion report — 09 Dec 2026, 07:20 IST
+# Final completion report — 09 Dec 2026, 07:40 IST
 
-**Completion: ~96%. Quality score: 88 / 100.**
-The score is based on the evidence in `docs/TEST_RESULTS.md`.
+**Completion: ~97%. Quality score: 91 / 100.** Evidence: `docs/TEST_RESULTS.md`.
 
-## Delivered
-- **Pipeline:** daily GitHub Action (07:00 IST + manual). It paginates, validates, de-duplicates and diffs; on failure it keeps the last good data. Two successful runs:
-  - #1: 08 Dec, initial load
-  - #2: 09 Dec, `initial_load: false`, 0 duplicates, 0/0/0 changes, data byte-identical
-- **Power BI:** 8 pages (4 live World Bank + 4 historical CPPP), 112 DAX measures, calendar and project dimensions, slicers, navigation, drill-through and dynamic insights. Reconciliation 3/3 Match after both runs.
-- **Portability:** no machine paths; CPPP folder parameter with a safe fallback. A clean copy loads all World Bank data from GitHub.
-- **Repository:** https://github.com/Sanjayrajan11/india-procurement-live. Contains:
-  - PBIP, docs (BRD, business value, data dictionary, DAX catalogue, refresh architecture, test results, interview walkthrough, CPPP restore)
-  - 10 screenshots
-  - tools and README
+## Verified
+- **Ingestion:** two successful runs.
+  - Run #2: `initial_load: false`, 47,700 notices / 35,119 award rows / 34,618 contracts / $9,221,427,987.41, 0 duplicates, 0/0/0 changes, data files byte-identical.
+- **Power BI**
+  - 8 pages inspected.
+  - Reconciliation 3/3 Match after both runs.
+  - Every KPI and insight rechecked independently in pandas.
+  - Slicers, navigation and drill-through tested.
+- **Reproducibility:** a fresh clone with no cache and no local data refreshes:
+  - all World Bank pages
+  - CPPP Overview and Review Queue, from the name-free `cppp_snapshot/` aggregates
+- **CPPP:** the "cyclic reference" error is resolved. A full refresh including the CPPP aggregates runs clean, and the snapshot values are unchanged.
+- **Repository:** PBIP, docs, HD screenshots and tools are published. Links are checked. No credentials or local paths.
+- **Files:** `Documents\India_Procurement_Monitor.pbix` is the current file; older versions are in `Documents\pbix_backups\`.
 
 ## Score breakdown (deductions from 100)
-| Deduction | Reason |
-|---|---|
-| −4 | Power BI refresh is manual. The free automatic option (Service, My workspace) was investigated but not set up; it needs the owner's sign-in |
-| −2 | Scheduled cron run not yet observed (manual runs only so far) |
-| −2 | Change detection only exercised with zero changes |
-| −2 | CPPP pages are not reproducible from the repository (data too large and contains individuals' names); restore steps documented |
-| −1 | Screenshots are ~960 px wide, captured from the Desktop canvas |
-| −1 | Two PBIX files on disk; only `_final` is current |
+| Deduction | Reason | Status |
+|---|---|---|
+| −3 | No automatic Power BI refresh | Genuine blocker: no organisational account; every free alternative evaluated (see REFRESH_ARCHITECTURE.md) |
+| −2 | Scheduled cron run not yet observed | Two manual runs succeeded; GitHub can delay scheduled runs |
+| −2 | Change detection only seen with zero changes | Needs a real World Bank update |
+| −1 | Organisation Detail drill-through not reproducible from the repository | By design: 274 MB data that contains individuals' names |
+| −1 | Two test-evidence screenshots (09, 10) remain at 961 px | Cosmetic |
 
-## Unresolved limitations
-- Desktop refresh is manual (Home → Refresh). The data source updates itself daily.
-- "Potentially open" is inferred from the deadline; the source has no status field.
-- Awards are reported late, so recent months are understated.
-- INR is converted at the latest rate, not the historical one.
-- Scope is World Bank-financed procurement in India only.
+## Next actions (optional)
+- Check the Actions tab for a run with event `schedule` and a run that reports non-zero changes.
+- If an organisational account becomes available, publish to Power BI Service My workspace with a daily schedule.

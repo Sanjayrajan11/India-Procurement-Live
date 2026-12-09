@@ -17,7 +17,8 @@ Status key: **PASS** verified with evidence · **PENDING** cannot be tested yet 
 | P8 | Power BI after repeat run | PASS | Home → Refresh 07:10 IST: Source status *No change*, last good check 09 Dec 07:08 IST, reconciliation 3/3 Match (screenshot 10) |
 | B18 | Full Home → Refresh with the four CPPP aggregate tables included | PASS | 09 Dec 07:21 IST, no errors; CPPP KPIs unchanged |
 | B19 | HD screenshots | PASS | 1419×802 px canvas captures, 09 Dec |
-| P9 | Scheduled 07:00 IST cron run | PENDING | Not yet started at 07:15 IST (GitHub delays scheduled runs); check the Actions tab for a run with event `schedule` |
+| B20 | Fresh clone (commit b327119): open PBIP without cache, CPPP folder absent, Home → Refresh | PASS | 09 Dec 07:32 IST. World Bank reconciliation 3/3 Match. CPPP Overview loads from `cppp_snapshot/` with identical KPIs (5.76 lakh, ₹5,22,508 Cr, 6.59%, 29.75%, 41.35%, 648); Review Queue rows match master. Organisation Detail blank as documented |
+| P9 | Scheduled 07:00 IST cron run | PENDING | Not yet started at 07:35 IST (GitHub delays scheduled runs); check the Actions tab for a run with event `schedule` |
 | P10 | Change detection with a real source change | PENDING | needs the World Bank to publish new or corrected records; the diff in `ingest.py` compares each run with the previous successful files; so far it has only been exercised with zero changes |
 | P7 | Failure keeps previous data | PASS (code path) | `ingest.py` writes to temp files and replaces only after both validate; not yet observed live |
 
