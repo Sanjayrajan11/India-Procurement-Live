@@ -1,0 +1,292 @@
+table org_metrics
+	lineageTag: e76aba68-008d-4397-b0b1-b9a3d28bbce2
+
+	measure 'D Org Name' = IF(HASONEVALUE(org_metrics[org]), SELECTEDVALUE(org_metrics[org_short]), "All organisations (drill through from Review Queue)")
+		lineageTag: be9c66f2-0057-4c3f-92e3-bd8b22122139
+
+	column org
+		dataType: string
+		lineageTag: ab2ab3ba-e283-4273-b26f-975911e13358
+		summarizeBy: none
+		sourceColumn: org
+
+		annotation SummarizationSetBy = Automatic
+
+	column org_short
+		dataType: string
+		lineageTag: 3ac202d3-a253-4ee4-9f3b-a1a0e1969ec3
+		summarizeBy: none
+		sourceColumn: org_short
+
+		annotation SummarizationSetBy = Automatic
+
+	column awards
+		dataType: int64
+		formatString: 0
+		lineageTag: 7e8dce6c-2928-4d73-8594-a968ce32ba6b
+		summarizeBy: sum
+		sourceColumn: awards
+
+		annotation SummarizationSetBy = Automatic
+
+	column awards_winner_known
+		dataType: int64
+		formatString: 0
+		lineageTag: d1502f90-e3f4-4915-9611-6305429d25af
+		summarizeBy: sum
+		sourceColumn: awards_winner_known
+
+		annotation SummarizationSetBy = Automatic
+
+	column awards_full_bidder_list
+		dataType: int64
+		formatString: 0
+		lineageTag: 5f973481-27d9-49ee-b7cf-122dcc6aa5c7
+		summarizeBy: sum
+		sourceColumn: awards_full_bidder_list
+
+		annotation SummarizationSetBy = Automatic
+
+	column repeat_group_rate
+		dataType: double
+		lineageTag: 054eb9a7-13d8-41ac-ab93-92ef9d8da8bb
+		summarizeBy: sum
+		sourceColumn: repeat_group_rate
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column repeat_group_wilson_low
+		dataType: double
+		lineageTag: e1320ad4-7613-47d7-a6c0-0437e629ea98
+		summarizeBy: sum
+		sourceColumn: repeat_group_wilson_low
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column top_repeat_group
+		dataType: string
+		lineageTag: 0dc207fc-07b0-4c7b-aafb-6dcac12cc494
+		summarizeBy: none
+		sourceColumn: top_repeat_group
+
+		annotation SummarizationSetBy = Automatic
+
+	column top_repeat_group_awards
+		dataType: int64
+		formatString: 0
+		lineageTag: 0b8c8bff-a916-4191-8cee-f0725ee9736b
+		summarizeBy: sum
+		sourceColumn: top_repeat_group_awards
+
+		annotation SummarizationSetBy = Automatic
+
+	column total_value_rs
+		dataType: double
+		lineageTag: 9ecec1fe-9194-441a-9f24-b333f7ceb294
+		summarizeBy: sum
+		sourceColumn: total_value_rs
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column distinct_suppliers
+		dataType: int64
+		formatString: 0
+		lineageTag: d75521b4-8768-4bf3-aa68-ea3c7c5b2097
+		summarizeBy: sum
+		sourceColumn: distinct_suppliers
+
+		annotation SummarizationSetBy = Automatic
+
+	column single_bid_rate
+		dataType: double
+		formatString: 0%;-0%;0%
+		lineageTag: fe554f9d-3250-42bb-bb35-7ee21cf88ae7
+		summarizeBy: sum
+		sourceColumn: single_bid_rate
+
+		annotation SummarizationSetBy = Automatic
+
+	column single_bid_wilson_low
+		dataType: double
+		lineageTag: e2bb38d5-c004-4f53-bf91-63a264b5061b
+		summarizeBy: sum
+		sourceColumn: single_bid_wilson_low
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column exactly3_rate
+		dataType: double
+		formatString: 0%;-0%;0%
+		lineageTag: 40e2db9f-b71e-4c74-a310-5a0a2a6794b0
+		summarizeBy: sum
+		sourceColumn: exactly3_rate
+
+		annotation SummarizationSetBy = Automatic
+
+	column exactly3_wilson_low
+		dataType: double
+		lineageTag: 7c7799ca-e02c-498d-84f4-97c65532cf73
+		summarizeBy: sum
+		sourceColumn: exactly3_wilson_low
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column median_bids
+		dataType: double
+		lineageTag: 472e677e-867f-4498-8f86-5ca5be7924f1
+		summarizeBy: sum
+		sourceColumn: median_bids
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column supplier_hhi_value
+		dataType: double
+		lineageTag: 1bf2cc4e-9eb9-4a77-b8b5-a63ae68b16ff
+		summarizeBy: sum
+		sourceColumn: supplier_hhi_value
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column top_supplier
+		dataType: string
+		lineageTag: 2a2b3cd1-2bc8-48a0-8ce3-59248fa128f7
+		summarizeBy: none
+		sourceColumn: top_supplier
+
+		annotation SummarizationSetBy = Automatic
+
+	column top_supplier_award_share
+		dataType: double
+		lineageTag: b892b1d7-b457-4106-844c-c18cd2cba7f4
+		summarizeBy: sum
+		sourceColumn: top_supplier_award_share
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column top_supplier_value_share
+		dataType: double
+		lineageTag: 2fc8f24a-b9d1-4f18-b1b5-fcc4f6019532
+		summarizeBy: sum
+		sourceColumn: top_supplier_value_share
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column flag_single_bid
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 6913bc0d-c8f6-44a1-bba6-a6e00b42a31a
+		summarizeBy: none
+		sourceColumn: flag_single_bid
+
+		annotation SummarizationSetBy = Automatic
+
+	column flag_at_minimum
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: d0cfddfd-fff7-4efa-8e52-fcec2041fa00
+		summarizeBy: none
+		sourceColumn: flag_at_minimum
+
+		annotation SummarizationSetBy = Automatic
+
+	column flag_concentrated
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 2110cf4d-47f7-4c37-ad2e-c2abbd734a12
+		summarizeBy: none
+		sourceColumn: flag_concentrated
+
+		annotation SummarizationSetBy = Automatic
+
+	column flag_dominant_supplier
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 4cfbfb0d-aa9a-4745-8ef4-34a9e67ab0ca
+		summarizeBy: none
+		sourceColumn: flag_dominant_supplier
+
+		annotation SummarizationSetBy = Automatic
+
+	column flag_repeat_group
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 4f81869f-6c70-44d5-a560-b4d64a46cd3d
+		summarizeBy: none
+		sourceColumn: flag_repeat_group
+
+		annotation SummarizationSetBy = Automatic
+
+	column signals
+		dataType: int64
+		formatString: 0
+		lineageTag: 152041f5-9a28-43b4-bf57-d96d1d1050e3
+		summarizeBy: sum
+		sourceColumn: signals
+
+		annotation SummarizationSetBy = Automatic
+
+	column review_reasons
+		dataType: string
+		lineageTag: c60e97cd-77b9-4025-bdc2-4de4ff153216
+		summarizeBy: none
+		sourceColumn: review_reasons
+
+		annotation SummarizationSetBy = Automatic
+
+	column priority_score
+		dataType: double
+		lineageTag: 9052ff4d-777f-48de-9cef-9fb1a230aa86
+		summarizeBy: sum
+		sourceColumn: priority_score
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Value Cr' = ROUND(org_metrics[total_value_rs] / 10000000, 2)
+		lineageTag: 5e663bd1-7005-4d76-b8e8-1a975b6f8d26
+		summarizeBy: sum
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition org_metrics = m
+		mode: import
+		source =
+				let
+				    Path = CPPP_DataFolder & "\org_metrics.csv",
+				    Available = (try Binary.Length(File.Contents(Path)) otherwise 0) > 0,
+				    Empty = #table(type table [#"org" = text, #"org_short" = text, #"awards" = Int64.Type, #"awards_winner_known" = Int64.Type, #"awards_full_bidder_list" = Int64.Type, #"repeat_group_rate" = number, #"repeat_group_wilson_low" = number, #"top_repeat_group" = text, #"top_repeat_group_awards" = Int64.Type, #"total_value_rs" = number, #"distinct_suppliers" = Int64.Type, #"single_bid_rate" = number, #"single_bid_wilson_low" = number, #"exactly3_rate" = number, #"exactly3_wilson_low" = number, #"median_bids" = number, #"supplier_hhi_value" = number, #"top_supplier" = text, #"top_supplier_award_share" = number, #"top_supplier_value_share" = number, #"flag_single_bid" = logical, #"flag_at_minimum" = logical, #"flag_concentrated" = logical, #"flag_dominant_supplier" = logical, #"flag_repeat_group" = logical, #"signals" = Int64.Type, #"review_reasons" = text, #"priority_score" = number], {}),
+				    Url = "https://raw.githubusercontent.com/Sanjayrajan11/india-procurement-live/main/cppp_snapshot/org_metrics.csv",
+				    Bin = if Available then File.Contents(Path) else (try Binary.Buffer(Web.Contents(Url)) otherwise null),
+				    Loaded = if Bin = null then Empty else
+				    let
+				        Source = Csv.Document(Bin,[Delimiter=",", Encoding=1252, QuoteStyle=QuoteStyle.None]),
+				        #"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				        #"Changed Type" = Table.TransformColumnTypes(Table.SelectColumns(#"Promoted Headers", {"org", "org_short", "awards", "awards_winner_known", "awards_full_bidder_list", "repeat_group_rate", "repeat_group_wilson_low", "top_repeat_group", "top_repeat_group_awards", "total_value_rs", "distinct_suppliers", "single_bid_rate", "single_bid_wilson_low", "exactly3_rate", "exactly3_wilson_low", "median_bids", "supplier_hhi_value", "top_supplier", "top_supplier_award_share", "top_supplier_value_share", "flag_single_bid", "flag_at_minimum", "flag_concentrated", "flag_dominant_supplier", "flag_repeat_group", "signals", "review_reasons", "priority_score"}, MissingField.UseNull),{{"org", type text}, {"org_short", type text}, {"awards", Int64.Type}, {"awards_winner_known", Int64.Type}, {"awards_full_bidder_list", Int64.Type}, {"repeat_group_rate", type number}, {"repeat_group_wilson_low", type number}, {"top_repeat_group", type text}, {"top_repeat_group_awards", Int64.Type}, {"total_value_rs", type number}, {"distinct_suppliers", Int64.Type}, {"single_bid_rate", type number}, {"single_bid_wilson_low", type number}, {"exactly3_rate", type number}, {"exactly3_wilson_low", type number}, {"median_bids", type number}, {"supplier_hhi_value", type number}, {"top_supplier", type text}, {"top_supplier_award_share", type number}, {"top_supplier_value_share", type number}, {"flag_single_bid", type logical}, {"flag_at_minimum", type logical}, {"flag_concentrated", type logical}, {"flag_dominant_supplier", type logical}, {"flag_repeat_group", type logical}, {"signals", Int64.Type}, {"review_reasons", type text}, {"priority_score", type number}})
+				    in
+				        #"Changed Type"
+				in
+				    Loaded
+
+	annotation PBI_ResultType = Table
+

@@ -1,0 +1,428 @@
+table wb_status
+	lineageTag: 03bb0f05-77d4-4fe4-92ea-b4ec00ac95a6
+
+	measure 'WB Source Age Hours' = DATEDIFF(MAX(wb_status[last_successful_check_utc]), UTCNOW(), HOUR)
+		formatString: 0
+		displayFolder: Data health
+		lineageTag: 2c87637f-55da-4a3e-b18d-5e706b65067a
+
+	measure 'WB Health' = SWITCH(TRUE(), ISBLANK(MAX(wb_status[status])), "No status file loaded", MAX(wb_status[status]) <> "success", "Failed - previous data kept", DATEDIFF(MAX(wb_status[last_successful_check_utc]), UTCNOW(), HOUR) > 36, "Stale - no successful check for 36+ hours", (CALCULATE(COUNTROWS(wb_status), wb_status[initial_load] = TRUE()) > 0), "Healthy - initial load", (MAX(wb_status[notices.changes_since_previous_success.added]) + MAX(wb_status[notices.changes_since_previous_success.changed]) + MAX(wb_status[notices.changes_since_previous_success.removed]) + MAX(wb_status[awards.changes_since_previous_success.added]) + MAX(wb_status[awards.changes_since_previous_success.changed]) + MAX(wb_status[awards.changes_since_previous_success.removed])) > 0, "Healthy - source data changed", "Healthy - checked, no source change")
+		displayFolder: Data health
+		lineageTag: 98f5de67-0762-40a8-85aa-ba01d1d0c441
+
+	measure 'WB Health Short' = SWITCH(TRUE(), ISBLANK(MAX(wb_status[status])), "No data", MAX(wb_status[status]) <> "success", "Failed", DATEDIFF(MAX(wb_status[last_successful_check_utc]), UTCNOW(), HOUR) > 36, "Stale", (CALCULATE(COUNTROWS(wb_status), wb_status[initial_load] = TRUE()) > 0), "Initial load", (MAX(wb_status[notices.changes_since_previous_success.added]) + MAX(wb_status[notices.changes_since_previous_success.changed]) + MAX(wb_status[notices.changes_since_previous_success.removed]) + MAX(wb_status[awards.changes_since_previous_success.added]) + MAX(wb_status[awards.changes_since_previous_success.changed]) + MAX(wb_status[awards.changes_since_previous_success.removed])) > 0, "Updated", "No change")
+		displayFolder: Data health
+		lineageTag: 674f5e2f-e49a-4f7f-a4c2-4c83618cca05
+
+	measure 'WB Health Color' = SWITCH(TRUE(), ISBLANK(MAX(wb_status[status])) || MAX(wb_status[status]) <> "success", "#F87171", DATEDIFF(MAX(wb_status[last_successful_check_utc]), UTCNOW(), HOUR) > 36, "#FBBF24", (CALCULATE(COUNTROWS(wb_status), wb_status[initial_load] = TRUE()) > 0), "#60A5FA", (MAX(wb_status[notices.changes_since_previous_success.added]) + MAX(wb_status[notices.changes_since_previous_success.changed]) + MAX(wb_status[notices.changes_since_previous_success.removed]) + MAX(wb_status[awards.changes_since_previous_success.added]) + MAX(wb_status[awards.changes_since_previous_success.changed]) + MAX(wb_status[awards.changes_since_previous_success.removed])) > 0, "#34D399", "#2DD4BF")
+		displayFolder: Data health
+		lineageTag: 35cb9418-292a-4910-9781-a28774b82dc5
+
+	measure 'WB Last Check IST' = FORMAT(MAX(wb_status[last_check_utc]) + TIME(5, 30, 0), "dd mmm yyyy, hh:nn") & " IST"
+		displayFolder: Data health
+		lineageTag: a8bbd710-c9ee-4551-8d1b-13c9e703f297
+
+	measure 'WB Last Success IST' = FORMAT(MAX(wb_status[last_successful_check_utc]) + TIME(5, 30, 0), "dd mmm, hh:nn") & " IST"
+		displayFolder: Data health
+		lineageTag: d741bee8-f9c4-4f6c-bf99-14ce0cb0edd8
+
+	measure 'WB PBI Refreshed' = FORMAT(MAX(wb_status[PBI Refreshed At]) + TIME(5, 30, 0), "dd mmm, hh:nn")
+		displayFolder: Data health
+		lineageTag: 0a6e3a6a-d95f-4f66-9994-3baad11924c5
+
+	measure 'WB Latest Notice Text' = FORMAT(MAX(wb_status[notices.latest_publication_date]), "dd mmm yyyy")
+		displayFolder: Data health
+		lineageTag: e4063be1-469d-4722-afbf-ec869348b381
+
+	measure 'WB Latest Award Text' = FORMAT(MAX(wb_status[awards.latest_signing_date]), "dd mmm yyyy")
+		displayFolder: Data health
+		lineageTag: 62c32408-2efc-4c2b-973b-303446e599fb
+
+	measure 'WB FX Text' = "1 USD = Rs " & FORMAT(MAX(wb_status[fx.usd_inr]), "0.00")
+		displayFolder: Data health
+		lineageTag: a991e788-1867-44bc-a67d-f7bf4ad3f9b0
+
+	measure 'WB FX Source' = MAX(wb_status[fx.source]) & ", " & FORMAT(MAX(wb_status[fx.date]), "dd mmm yyyy")
+		displayFolder: Data health
+		lineageTag: e4a0d992-0724-4b93-a2c5-9242af8f2fd6
+
+	measure 'WB Notices Added' = MAX(wb_status[notices.changes_since_previous_success.added]) + 0
+		formatString: #,0
+		displayFolder: Data health
+		lineageTag: 941fb8fa-5bee-4e65-972a-0987a85604de
+
+	measure 'WB Notices Changed' = MAX(wb_status[notices.changes_since_previous_success.changed]) + 0
+		formatString: #,0
+		displayFolder: Data health
+		lineageTag: 193505d5-dcf0-4d33-a788-4f1bf3ab1bc6
+
+	measure 'WB Notices Removed' = MAX(wb_status[notices.changes_since_previous_success.removed]) + 0
+		formatString: #,0
+		displayFolder: Data health
+		lineageTag: 0817ec14-f366-4d8f-8ff7-14f9420870df
+
+	measure 'WB Awards Added' = MAX(wb_status[awards.changes_since_previous_success.added]) + 0
+		formatString: #,0
+		displayFolder: Data health
+		lineageTag: 9bd5c8fe-6a09-423b-b87a-644d933c626e
+
+	measure 'WB Awards Changed' = MAX(wb_status[awards.changes_since_previous_success.changed]) + 0
+		formatString: #,0
+		displayFolder: Data health
+		lineageTag: 90b3e030-59da-4238-bcc6-8edcecc93e2c
+
+	measure 'WB Awards Removed' = MAX(wb_status[awards.changes_since_previous_success.removed]) + 0
+		formatString: #,0
+		displayFolder: Data health
+		lineageTag: fa1638d1-4f21-499c-9776-c8bc954d3941
+
+	measure 'WB Change Summary' = IF((CALCULATE(COUNTROWS(wb_status), wb_status[initial_load] = TRUE()) > 0), "Initial load: " & FORMAT(MAX(wb_status[notices.rows]), "#,0") & " notices and " & FORMAT(MAX(wb_status[awards.rows]), "#,0") & " award rows loaded for the first time." & UNICHAR(10) & "These are historical records, not new tenders.", "Notices: " & FORMAT([WB Notices Added], "#,0") & " added, " & FORMAT([WB Notices Changed], "#,0") & " corrected, " & FORMAT([WB Notices Removed], "#,0") & " removed since the previous successful check." & UNICHAR(10) & "Award rows: " & FORMAT([WB Awards Added], "#,0") & " added, " & FORMAT([WB Awards Changed], "#,0") & " corrected, " & FORMAT([WB Awards Removed], "#,0") & " removed.")
+		displayFolder: Data health
+		lineageTag: bd961d6b-52d3-4251-bf26-f99dd36de182
+
+	measure 'WB Reconcile Notices' = IF([WB Notices] = MAX(wb_status[notices.rows]), "Match: ", "MISMATCH: ") & FORMAT([WB Notices], "#,0") & " loaded vs " & FORMAT(MAX(wb_status[notices.rows]), "#,0") & " published"
+		displayFolder: Data health
+		lineageTag: ac972342-02ac-4d8e-a06f-51d4027ef7ef
+
+	measure 'WB Reconcile Contracts' = IF([WB Distinct Contracts] = MAX(wb_status[awards.distinct_contracts]), "Match: ", "MISMATCH: ") & FORMAT([WB Distinct Contracts], "#,0") & " loaded vs " & FORMAT(MAX(wb_status[awards.distinct_contracts]), "#,0") & " published"
+		displayFolder: Data health
+		lineageTag: 92520695-1444-4ea5-8332-347d707570e7
+
+	measure 'WB Reconcile Value' = IF(ABS([WB Award Value USD] - MAX(wb_status[awards.total_usd])) < 1, "Match: ", "MISMATCH: ") & "$" & FORMAT([WB Award Value USD], "#,0") & " loaded vs $" & FORMAT(MAX(wb_status[awards.total_usd]), "#,0") & " published"
+		displayFolder: Data health
+		lineageTag: 6b8ffb36-c5d1-477a-ab5b-f3bee7f7f79f
+
+	measure 'WB Insight Freshness' = [WB Health] & UNICHAR(10) & "Source checked " & [WB Last Check IST] & "." & UNICHAR(10) & "Latest notice " & [WB Latest Notice Text] & "; contract " & [WB Latest Award Text] & "."
+		displayFolder: Insights
+		lineageTag: 48ab2a62-6290-49e1-80ba-7c4bd6d139be
+
+	measure 'WB Notices Added Txt' = FORMAT([WB Notices Added], "#,0")
+		displayFolder: KPI text
+		lineageTag: d068db0a-7f79-416f-af9f-8bd38c5bf4fe
+
+	measure 'WB Notices Changed Txt' = FORMAT([WB Notices Changed], "#,0")
+		displayFolder: KPI text
+		lineageTag: f87d90a2-3ec0-4cb2-936b-435541055c7b
+
+	measure 'WB Notices Removed Txt' = FORMAT([WB Notices Removed], "#,0")
+		displayFolder: KPI text
+		lineageTag: 6812587a-f952-49d5-af12-9b9dea11031a
+
+	measure 'WB Awards Added Txt' = FORMAT([WB Awards Added], "#,0")
+		displayFolder: KPI text
+		lineageTag: 9fa4c6b2-d7aa-4c3c-8fcb-e90dda53309c
+
+	measure 'WB Awards Changed Txt' = FORMAT([WB Awards Changed], "#,0")
+		displayFolder: KPI text
+		lineageTag: c3bda3b6-f150-48df-b6a3-bbebe799e6f2
+
+	measure 'WB Awards Removed Txt' = FORMAT([WB Awards Removed], "#,0")
+		displayFolder: KPI text
+		lineageTag: 22eb6a99-0317-4d0e-a2e5-3577ff4faf84
+
+	measure 'WB Insight Freshness L1' = PATHITEM(SUBSTITUTE([WB Insight Freshness], UNICHAR(10), "|"), 1)
+		displayFolder: Insight Lines
+		lineageTag: 9b7cd976-43e1-4cce-bed2-45bc2be8bb8a
+
+	measure 'WB Insight Freshness L2' = PATHITEM(SUBSTITUTE([WB Insight Freshness], UNICHAR(10), "|"), 2)
+		displayFolder: Insight Lines
+		lineageTag: a279c641-db2e-4d4c-af16-88f9fdd23a6d
+
+	measure 'WB Insight Freshness L3' = PATHITEM(SUBSTITUTE([WB Insight Freshness], UNICHAR(10), "|"), 3)
+		displayFolder: Insight Lines
+		lineageTag: b83186f0-d57b-4797-b4c1-f3dd5479ce09
+
+	measure 'WB Change Summary L1' = PATHITEM(SUBSTITUTE([WB Change Summary], UNICHAR(10), "|"), 1)
+		displayFolder: Insight Lines
+		lineageTag: 488d4268-0f56-4ef0-a5b7-6fe37aaaeddf
+
+	measure 'WB Change Summary L2' = PATHITEM(SUBSTITUTE([WB Change Summary], UNICHAR(10), "|"), 2)
+		displayFolder: Insight Lines
+		lineageTag: 7ddf921a-3d0b-4c46-8cb5-a8eabe1facb8
+
+	measure 'WB Change Summary L3' = PATHITEM(SUBSTITUTE([WB Change Summary], UNICHAR(10), "|"), 3)
+		displayFolder: Insight Lines
+		lineageTag: da781dd4-04fe-49b1-9c56-9eca764c52d9
+
+	column last_check_utc
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 53795d79-9c68-4b1c-b9b3-645e332013ab
+		summarizeBy: none
+		sourceColumn: last_check_utc
+
+		annotation SummarizationSetBy = Automatic
+
+	column source
+		dataType: string
+		lineageTag: b40af21b-93cc-4950-bd48-c1d4a0305fcc
+		summarizeBy: none
+		sourceColumn: source
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'datasets.notices'
+		dataType: string
+		lineageTag: d8ff691c-4eb5-4348-a05a-a4b4fb5be6c0
+		summarizeBy: none
+		sourceColumn: datasets.notices
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'datasets.awards'
+		dataType: string
+		lineageTag: 8b321cd1-dac1-40d2-82ce-50d03c1e74fa
+		summarizeBy: none
+		sourceColumn: datasets.awards
+
+		annotation SummarizationSetBy = Automatic
+
+	column status
+		dataType: string
+		lineageTag: bbf65cc0-57e5-43bf-9603-66d0921fd19a
+		summarizeBy: none
+		sourceColumn: status
+
+		annotation SummarizationSetBy = Automatic
+
+	column initial_load
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 048e5389-c454-4604-b2bf-22c60d4c2b17
+		summarizeBy: none
+		sourceColumn: initial_load
+
+		annotation SummarizationSetBy = Automatic
+
+	column last_successful_check_utc
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: f024f81d-3de5-48ba-a183-2396fd514cb5
+		summarizeBy: none
+		sourceColumn: last_successful_check_utc
+
+		annotation SummarizationSetBy = Automatic
+
+	column source_as_of_date
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 4ab5aae6-ad87-4299-a960-125c07351843
+		summarizeBy: none
+		sourceColumn: source_as_of_date
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column 'notices.rows'
+		dataType: int64
+		formatString: 0
+		lineageTag: 8757708e-5038-4088-8521-9429bc7c0f09
+		summarizeBy: sum
+		sourceColumn: notices.rows
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'notices.duplicates_collapsed'
+		dataType: int64
+		formatString: 0
+		lineageTag: e2115bf4-232c-4578-8994-d41aa78c98b2
+		summarizeBy: sum
+		sourceColumn: notices.duplicates_collapsed
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'notices.latest_publication_date'
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: d5449619-d9a6-4b6f-a415-dfb035b1c9c5
+		summarizeBy: none
+		sourceColumn: notices.latest_publication_date
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column 'notices.changes_since_previous_success.added'
+		dataType: int64
+		formatString: 0
+		lineageTag: c72f8ff1-8093-49a8-8b1f-d14aa76687cb
+		summarizeBy: sum
+		sourceColumn: notices.changes_since_previous_success.added
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'notices.changes_since_previous_success.changed'
+		dataType: int64
+		formatString: 0
+		lineageTag: 58fdf7f4-64f6-4729-a656-f16e6ff63868
+		summarizeBy: sum
+		sourceColumn: notices.changes_since_previous_success.changed
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'notices.changes_since_previous_success.removed'
+		dataType: int64
+		formatString: 0
+		lineageTag: 4ab91b0f-0efe-4dfb-94f5-20d64759ad7f
+		summarizeBy: sum
+		sourceColumn: notices.changes_since_previous_success.removed
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'awards.rows'
+		dataType: int64
+		formatString: 0
+		lineageTag: 79bf263d-dc2e-49d1-997b-fd9983822235
+		summarizeBy: sum
+		sourceColumn: awards.rows
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'awards.duplicates_collapsed'
+		dataType: int64
+		formatString: 0
+		lineageTag: d14d7a65-4b57-4468-833b-468f176d9b75
+		summarizeBy: sum
+		sourceColumn: awards.duplicates_collapsed
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'awards.distinct_contracts'
+		dataType: int64
+		formatString: 0
+		lineageTag: 92a4c23e-973c-4d1f-8f4a-79b8ae7623ec
+		summarizeBy: sum
+		sourceColumn: awards.distinct_contracts
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'awards.latest_signing_date'
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: b041dc4a-6219-498a-8929-6e7701e4bf8d
+		summarizeBy: none
+		sourceColumn: awards.latest_signing_date
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column 'awards.total_usd'
+		dataType: double
+		formatString: "₹"\ #,0.###############;#,0.###############\ -"₹";"₹"\ #,0.###############
+		sourceProviderType: decimal
+		lineageTag: f1c81905-a36f-4d14-8f2f-2e7b57dd2d81
+		summarizeBy: sum
+		sourceColumn: awards.total_usd
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"currencyCulture":"en-IN"}
+
+	column 'awards.changes_since_previous_success.added'
+		dataType: int64
+		formatString: 0
+		lineageTag: df9126ee-680d-41de-bcf1-038f8c64e4fb
+		summarizeBy: sum
+		sourceColumn: awards.changes_since_previous_success.added
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'awards.changes_since_previous_success.changed'
+		dataType: int64
+		formatString: 0
+		lineageTag: f2313272-a061-4296-8c8f-f28be9452c5c
+		summarizeBy: sum
+		sourceColumn: awards.changes_since_previous_success.changed
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'awards.changes_since_previous_success.removed'
+		dataType: int64
+		formatString: 0
+		lineageTag: a4782283-4a5f-48f7-aed0-1bd0894da590
+		summarizeBy: sum
+		sourceColumn: awards.changes_since_previous_success.removed
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'fx.usd_inr'
+		dataType: double
+		lineageTag: a827d1c8-4163-42ed-8589-93f70e68fa77
+		summarizeBy: sum
+		sourceColumn: fx.usd_inr
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'fx.date'
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 4a583cf8-6158-4305-b4e7-a8d57d5e4d7d
+		summarizeBy: none
+		sourceColumn: fx.date
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column 'fx.source'
+		dataType: string
+		lineageTag: 76b09cad-711b-42f9-9634-215b362d0652
+		summarizeBy: none
+		sourceColumn: fx.source
+
+		annotation SummarizationSetBy = Automatic
+
+	column error
+		dataType: string
+		lineageTag: f8744133-c0b2-437c-b296-3724b935fb45
+		summarizeBy: none
+		sourceColumn: error
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'PBI Refreshed At'
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 3a407b51-e6af-4513-8873-fcd7d6fd1804
+		summarizeBy: none
+		sourceColumn: pbi_refreshed_at
+
+		annotation SummarizationSetBy = Automatic
+
+	column local_loaded_at
+		dataType: dateTime
+		formatString: General Date
+		sourceProviderType: datetime2
+		lineageTag: 0dc6d347-fc02-408e-9b58-6268f63c99c2
+		summarizeBy: none
+		sourceColumn: local_loaded_at
+
+		annotation SummarizationSetBy = Automatic
+
+	column local_checked_at
+		dataType: dateTime
+		formatString: General Date
+		sourceProviderType: datetime2
+		lineageTag: 8ace0ae5-20d4-4aa9-8f83-535693534ed7
+		summarizeBy: none
+		sourceColumn: local_checked_at
+
+		annotation SummarizationSetBy = Automatic
+
+	partition wb_status = m
+		mode: directQuery
+		source =
+				let
+				    Source = PostgreSQL.Database("localhost:5432", "ipm"),
+				    View = Source{[Schema="public", Item="v_status"]}[Data]
+				in
+				    View
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

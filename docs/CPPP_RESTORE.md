@@ -1,30 +1,29 @@
-# CPPP historical pages on a fresh installation
+# Restoring the historical CPPP pages on a fresh installation
 
-| Page | Fresh clone (no local data) | Source in this repository |
-|---|---|---|
-| CPPP Overview | Loads after Home → Refresh | `cppp_snapshot/bid_distribution.csv`, `monthly_trend.csv`, `bidder_groups.csv` |
-| CPPP Review Queue | Loads | `cppp_snapshot/org_metrics.csv` |
-| CPPP Organisation Detail (drill-through) | Loads **privacy-safe aggregates** | `cppp_snapshot/org_detail_aggregates.csv`, `supplier_rank_aggregates.csv` |
-| CPPP Method | Static | none |
+The four CPPP pages (Overview, Review Queue, Organisation Detail, Method) show a **frozen snapshot dated 26 Jun 2026**.
+Their data is **not in this repository**, for two reasons:
+- `awards_clean.csv` is about 274 MB, which is over GitHub's 100 MB file limit.
+- The award-level files contain winner names, some of which are individuals.
 
-## Why aggregates, not award rows
-- **Redistribution rights:** no reuse licence specific to the CPPP portal could be confirmed. Indian government site copyright policies differ: some allow free reproduction, others require permission.
-- **Re-identification:** award rows can be looked up on the public portal by organisation, date and exact value, which reveals the winner even when names are replaced by codes.
+What a fresh clone shows:
+- The World Bank pages load fully after **Home → Refresh**.
+- The CPPP pages open **blank, without errors**. Each CPPP query checks for its file and returns an empty table with the correct columns when the file is missing.
 
-So only aggregates are published:
-- **Bid-count groups:** the 648 flagged organisations × bid-count groups. Groups with fewer than 5 awards are merged into one "smaller groups" row.
-- **Supplier ranks:** "Supplier #1, #2…" by value. Listed only when the supplier has 5 or more awards.
-- **Withheld:** no names, item descriptions, tender ids or dates.
+## Steps to restore
+1. Rebuild the CPPP outputs with the companion *procurement-competition-review* pipeline (Project 1, separate repository, not yet public). Its pipeline writes these files to its `data/` folder:
+   - `awards_clean.csv`
+   - `bid_distribution.csv`
+   - `bidder_groups.csv`
+   - `monthly_trend.csv`
+   - `org_metrics.csv`
+   - `supplier_org_pairs.csv`
+2. In Power BI Desktop: **Transform data → Edit parameters → `CPPP_DataFolder`** = that folder (for example `C:\procurement-competition\data`), then **Apply changes**.
+3. The six tables reload together. *Verified 08 Dec 2026 22:37 IST.* Expected KPIs:
+   - 5.76 lakh awards
+   - ₹5,22,508 Cr
+   - 6.59% single-bid
+   - 41.35% exactly 3 bids
+   - 648 organisations flagged
+4. Save. The tables are set to *excluded from refresh*, so later **Home → Refresh** updates only the World Bank data and the snapshot stays unchanged.
 
-## Accuracy
-- Award counts, contract values and single-bid shares per organisation equal the record-level figures exactly.
-- Checked by script for all 648 organisations: 56,916 awards, counts and single-bid counts identical, maximum value difference 8e-6 Rs (floating point).
-- The model counts awards with `SUM(award_count)`, which gives the same result on the local record-level data (one row = one award).
-
-## Restoring full record-level detail (local only)
-Rebuild the CPPP outputs with the companion *procurement-competition-review* pipeline. Then set **Transform data → Edit parameters → `CPPP_DataFolder`** to its `data` folder and apply.
-
-The local files take precedence over the aggregates. Verified: Organisation Detail for Zilla Parishad > Bankura > INDASDIGHALGRAM shows the same 56 awards / ₹0.95 Cr / 0.00% / 70.97% with record-level rows.
-
-## Refresh note
-All six CPPP tables are refreshed in sequence (`maxParallelismPerRefresh: 1`). Loading them in parallel caused the earlier "cyclic reference" error; sequential loading fixed it (verified 09 Dec).
+The author's working copy keeps the snapshot in the PBIP cache, so the CPPP data survives closing and reopening. *Verified 09 Dec 2026.*

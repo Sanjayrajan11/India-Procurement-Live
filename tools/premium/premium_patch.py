@@ -11,7 +11,9 @@ Usage: python premium_patch.py <project root> <assets/premium folder>
 import json, os, re, shutil, sys, uuid
 
 ROOT, ASSETS = sys.argv[1], sys.argv[2]
-SRC, DST = os.path.join(ROOT, "pbip"), os.path.join(ROOT, "pbip_premium")
+LIVE = bool(os.environ.get("LIVE"))      # LIVE=1: build pbip_premium_live from pbip_live (DirectQuery)
+SRC = os.path.join(ROOT, "pbip_live" if LIVE else "pbip")
+DST = os.path.join(ROOT, "pbip_premium_live" if LIVE else "pbip_premium")
 REP = os.path.join(DST, "India_Procurement_Monitor.Report")
 SEM = os.path.join(DST, "India_Procurement_Monitor.SemanticModel")
 RES = os.path.join(REP, "StaticResources", "RegisteredResources")
@@ -95,8 +97,24 @@ def svg_uri(path):
 def model_patch():
     sc = os.path.join(ASSETS, "scenes")
     uris = {k: svg_uri(os.path.join(sc, k + ".svg")) for k in ("works", "goods", "consulting", "services", "ecosystem")}
+    # photoreal stills (portable 448x299 JPEG derivatives); Goods stays SVG until a distinct image is supplied
+    import io, base64, hashlib
+    from PIL import Image
+    hd = os.path.join(ASSETS, "hero"); seen = {}
+    for k, fn in (("ecosystem", "hero_all"), ("works", "hero_works"), ("consulting", "hero_consulting"), ("services", "hero_services"), ("goods", "hero_goods")):
+        f = os.path.join(hd, fn + ".png")
+        if not os.path.exists(f):
+            continue
+        dg = hashlib.md5(open(f, "rb").read()).hexdigest()
+        if dg in seen:
+            print("SKIP duplicate image", fn, "== ", seen[dg]); continue
+        seen[dg] = fn
+        b = io.BytesIO(); Image.open(f).convert("RGB").resize((448, 299), Image.LANCZOS).save(b, "JPEG", quality=40, optimize=True, progressive=True)
+        uris[k] = "data:image/jpeg;base64," + base64.b64encode(b.getvalue()).decode()
     for u in uris.values():
         assert len(u) < 30000, len(u)
+    PARTITION_SRC = ('DATATABLE("Category", STRING, {{"Works"}, {"Goods"}, {"Consultant Services"}, {"Non-consulting Services"}, {""}})' if LIVE else
+                     'DISTINCT(UNION(SELECTCOLUMNS(wb_notices, "Category", wb_notices[procurement_category]), SELECTCOLUMNS(wb_awards, "Category", wb_awards[procurement_category])))')
     tab = f"""table dim_category
 	lineageTag: {uuid.uuid4()}
 
@@ -148,7 +166,7 @@ def model_patch():
 
 	partition dim_category = calculated
 		mode: import
-		source = DISTINCT(UNION(SELECTCOLUMNS(wb_notices, "Category", wb_notices[procurement_category]), SELECTCOLUMNS(wb_awards, "Category", wb_awards[procurement_category])))
+		source = {PARTITION_SRC}
 
 	annotation PBI_Id = {uuid.uuid4().hex}
 
@@ -157,6 +175,8 @@ def model_patch():
     rel = os.path.join(SEM, "definition", "relationships.tmdl")
     r = open(rel, encoding="utf-8").read().rstrip("\n") + "\n"
     for t in ("wb_notices", "wb_awards"):
+        if f"fromColumn: {t}.procurement_category\n\ttoColumn: dim_category.Category" in r:
+            continue  # idempotent: MODEL_ONLY reruns must not duplicate (caused ambiguous-path error)
         r += f"\nrelationship {uuid.uuid4()}\n\tfromColumn: {t}.procurement_category\n\ttoColumn: dim_category.Category\n"
     open(rel, "w", encoding="utf-8", newline="\n").write(r)
     m = os.path.join(SEM, "definition", "model.tmdl")
@@ -252,6 +272,7 @@ if __name__ == "__main__":
     if os.environ.get("MODEL_ONLY"):
         model_patch(); sys.exit(0)
     shutil.copytree(SRC, DST, ignore=ignore)
-    os.rename(os.path.join(DST, "India_Procurement_Monitor.pbip"), os.path.join(DST, "India_Procurement_Monitor_Premium.pbip"))
+    src_pbip = [f for f in os.listdir(DST) if f.endswith(".pbip")][0]
+    os.rename(os.path.join(DST, src_pbip), os.path.join(DST, "India_Procurement_Monitor_Premium_Live.pbip" if LIVE else "India_Procurement_Monitor_Premium.pbip"))
     theme(); report_patch(); model_patch()
     print("premium edition written to", DST)
