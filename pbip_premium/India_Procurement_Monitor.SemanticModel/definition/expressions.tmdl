@@ -1,0 +1,6 @@
+expression CPPP_DataFolder = "C:\procurement-competition\data" meta [IsParameterQuery=true, Type="Text", IsParameterQueryRequired=true]
+	lineageTag: 7c1b0c62-4f7e-4d47-9a51-3c0a5e1d2b41
+	queryGroup: Parameters
+
+	annotation PBI_ResultType = Text
+

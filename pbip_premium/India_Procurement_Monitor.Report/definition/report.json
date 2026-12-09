@@ -1,0 +1,127 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/report/3.4.0/schema.json",
+  "themeCollection": {
+    "baseTheme": {
+      "name": "Fluent2-CY26SU11",
+      "reportVersionAtImport": {
+        "visual": "2.15.0",
+        "report": "3.4.0",
+        "page": "2.3.1"
+      },
+      "type": "SharedResources"
+    },
+    "customTheme": {
+      "name": "Command_Centre_Dark.json",
+      "reportVersionAtImport": {
+        "visual": "2.15.0",
+        "report": "3.4.0",
+        "page": "2.3.1"
+      },
+      "type": "RegisteredResources"
+    }
+  },
+  "objects": {
+    "section": [
+      {
+        "properties": {
+          "verticalAlignment": {
+            "expr": {
+              "Literal": {
+                "Value": "'Top'"
+              }
+            }
+          }
+        }
+      }
+    ],
+    "outspacePane": [
+      {
+        "properties": {
+          "expanded": {
+            "expr": {
+              "Literal": {
+                "Value": "false"
+              }
+            }
+          }
+        }
+      }
+    ]
+  },
+  "resourcePackages": [
+    {
+      "name": "SharedResources",
+      "type": "SharedResources",
+      "items": [
+        {
+          "name": "Fluent2-CY26SU11",
+          "path": "BaseThemes/Fluent2-CY26SU11.json",
+          "type": "BaseTheme"
+        }
+      ]
+    },
+    {
+      "name": "RegisteredResources",
+      "type": "RegisteredResources",
+      "items": [
+        {
+          "name": "Command_Centre_Dark.json",
+          "path": "Command_Centre_Dark.json",
+          "type": "CustomTheme"
+        },
+        {
+          "name": "pbg_detail.png",
+          "path": "pbg_detail.png",
+          "type": "Image"
+        },
+        {
+          "name": "pbg_method.png",
+          "path": "pbg_method.png",
+          "type": "Image"
+        },
+        {
+          "name": "pbg_overview.png",
+          "path": "pbg_overview.png",
+          "type": "Image"
+        },
+        {
+          "name": "pbg_review.png",
+          "path": "pbg_review.png",
+          "type": "Image"
+        },
+        {
+          "name": "pbg_wb_health.png",
+          "path": "pbg_wb_health.png",
+          "type": "Image"
+        },
+        {
+          "name": "pbg_wb_live.png",
+          "path": "pbg_wb_live.png",
+          "type": "Image"
+        },
+        {
+          "name": "pbg_wb_opp.png",
+          "path": "pbg_wb_opp.png",
+          "type": "Image"
+        },
+        {
+          "name": "pbg_wb_sup.png",
+          "path": "pbg_wb_sup.png",
+          "type": "Image"
+        }
+      ]
+    }
+  ],
+  "settings": {
+    "useStylableVisualContainerHeader": true,
+    "exportDataMode": "AllowSummarized",
+    "defaultDrillFilterOtherVisuals": true,
+    "allowChangeFilterTypes": true,
+    "useEnhancedTooltips": true,
+    "useDefaultAggregateDisplayName": true,
+    "queryLimitOption": "None",
+    "customMemoryLimit": "1048576",
+    "customTimeoutLimit": "225"
+  },
+  "linguisticSchemaSyncVersion": 2
+}

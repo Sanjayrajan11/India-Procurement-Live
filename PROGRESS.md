@@ -62,3 +62,9 @@ All mandatory build, deployment and validation items are done and verified. Stil
 ## Resume 09 Dec 11:36 IST
 - GitHub main = 462a687 (user pushed checkpoint). Added B26 offline change-detection test (PASS), schedule docs corrected. Awaiting push_now.sh for these.
 - P9 (schedule run) and P10 (real WB change) still external; not polled repeatedly.
+
+## Premium edition 09 Dec 12:00-12:50 IST
+- Backup `pbix_backups/premium_start_20261209_1159` (PBIX verified identical, pbip, pbip_live, commit f6b3a8b).
+- Built `pbip_premium/` (dark theme, 8 pages, synced category selector, SVG scenes by category) and tested in Power BI Desktop: PR1-PR14 PASS, PR15 (fresh clone of Premium) pending, PR16 not implemented. See docs/PREMIUM_TEST_RESULTS.md.
+- Not done: photoreal 3D / realistic people (no image generator), HD (1920 px) screenshots, performance profiling, demo video.
+- P9, P10 still pending (checked 12:31 IST).

@@ -1,0 +1,303 @@
+table wb_notices
+	lineageTag: e0e3c320-dd36-4b66-beb5-63ce3c60e6ca
+
+	measure 'WB Notices' = COUNTROWS(wb_notices) + 0
+		formatString: #,0
+		displayFolder: Notices
+		lineageTag: efc53e1b-cd6a-4ded-87e9-f00aa766a334
+
+	measure 'WB Opportunity Notices' = CALCULATE(COUNTROWS(wb_notices), wb_notices[Is Bid Opportunity] = TRUE())
+		formatString: #,0
+		displayFolder: Notices
+		lineageTag: aadfdb88-44cd-4485-8dd9-b6bef3b8e309
+
+	measure 'WB Open Opportunities' = CALCULATE(COUNTROWS(wb_notices), wb_notices[Is Bid Opportunity] = TRUE(), wb_notices[Days Remaining] >= 0) + 0
+		formatString: #,0
+		displayFolder: Notices
+		lineageTag: 3074ebaa-2b32-4f76-ad7f-3dd0cbae2384
+
+	measure 'WB Closing 7 Days' = CALCULATE(COUNTROWS(wb_notices), wb_notices[Is Bid Opportunity] = TRUE(), wb_notices[Days Remaining] >= 0, wb_notices[Days Remaining] <= 7) + 0
+		formatString: #,0
+		displayFolder: Notices
+		lineageTag: 8f663e9c-6ed1-48b0-a0dc-91e94c5f9842
+
+	measure 'WB Closing 30 Days' = CALCULATE(COUNTROWS(wb_notices), wb_notices[Is Bid Opportunity] = TRUE(), wb_notices[Days Remaining] >= 0, wb_notices[Days Remaining] <= 30) + 0
+		formatString: #,0
+		displayFolder: Notices
+		lineageTag: aa5f36b7-6d77-4692-a9ea-2b641436e621
+
+	measure 'WB Days Left' = IF([WB Opportunity Notices] > 0, MIN(wb_notices[Days Remaining]))
+		formatString: 0
+		displayFolder: Notices
+		lineageTag: ebf08ba0-c52f-4004-a05b-2a522d5d0fcf
+
+	measure 'WB Days Left Open' = IF([WB Open Opportunities] > 0, MIN(wb_notices[Days Remaining]))
+		formatString: 0
+		displayFolder: Notices
+		lineageTag: 9671e168-102c-4c51-a02d-fbd78172aa17
+
+	measure 'WB Notices Last 30 Days' = CALCULATE(COUNTROWS(wb_notices), REMOVEFILTERS(wb_calendar), wb_notices[publication_date] > TODAY() - 30, wb_notices[publication_date] <= TODAY()) + 0
+		formatString: #,0
+		displayFolder: Notices
+		lineageTag: c4f4d505-59cf-434d-a2d5-0e722c419d77
+
+	measure 'WB Notices Prev 30 Days' = CALCULATE(COUNTROWS(wb_notices), REMOVEFILTERS(wb_calendar), wb_notices[publication_date] > TODAY() - 60, wb_notices[publication_date] <= TODAY() - 30) + 0
+		formatString: #,0
+		displayFolder: Notices
+		lineageTag: e3943253-ea7d-4952-a854-a930ca13fd84
+
+	measure 'WB Notices 30D Change' = DIVIDE([WB Notices Last 30 Days] - [WB Notices Prev 30 Days], [WB Notices Prev 30 Days])
+		formatString: +0%;-0%;0%
+		displayFolder: Notices
+		lineageTag: fcd020fc-af19-40ab-b231-e4ac0213b40a
+
+	measure 'WB Opportunities Last 30 Days' = CALCULATE([WB Opportunity Notices], REMOVEFILTERS(wb_calendar), wb_notices[publication_date] > TODAY() - 30, wb_notices[publication_date] <= TODAY()) + 0
+		formatString: #,0
+		displayFolder: Notices
+		lineageTag: 74d2cf0a-44d8-4cae-8d78-afb9971a417d
+
+	measure 'WB Notices This Month' = CALCULATE(COUNTROWS(wb_notices), REMOVEFILTERS(wb_calendar), wb_notices[publication_date] >= DATE(YEAR(TODAY()), MONTH(TODAY()), 1), wb_notices[publication_date] <= TODAY()) + 0
+		formatString: #,0
+		displayFolder: Notices
+		lineageTag: 621d57b9-247a-4b31-b4f0-0091e6aa62db
+
+	measure 'WB Notices YTD' = CALCULATE(COUNTROWS(wb_notices), REMOVEFILTERS(wb_calendar), wb_notices[publication_date] >= DATE(YEAR(TODAY()), 1, 1), wb_notices[publication_date] <= TODAY()) + 0
+		formatString: #,0
+		displayFolder: Notices
+		lineageTag: 53c2bafa-8bd4-4095-b0b5-1c0b87c246d0
+
+	measure 'WB Notices Same Period LY' = CALCULATE(COUNTROWS(wb_notices), REMOVEFILTERS(wb_calendar), wb_notices[publication_date] >= DATE(YEAR(TODAY()) - 1, 1, 1), wb_notices[publication_date] <= EDATE(TODAY(), -12)) + 0
+		formatString: #,0
+		displayFolder: Notices
+		lineageTag: 70897ae6-de60-45ea-8b3b-6002ff9b9ca6
+
+	measure 'WB Notices YoY' = DIVIDE([WB Notices YTD] - [WB Notices Same Period LY], [WB Notices Same Period LY])
+		formatString: +0%;-0%;0%
+		displayFolder: Notices
+		lineageTag: 307ea0f4-65be-407f-a252-4d14af5dd6f8
+
+	measure 'WB Latest Notice Date' = MAX(wb_notices[publication_date])
+		formatString: dd mmm yyyy
+		displayFolder: Notices
+		lineageTag: 90b5dad5-856c-447f-9d40-a91d912ef073
+
+	measure 'WB Notices 36M' = IF(MAX(wb_calendar[Month]) >= EDATE(DATE(YEAR(TODAY()), MONTH(TODAY()), 1), -35) && MIN(wb_calendar[Month]) <= TODAY(), [WB Notices])
+		formatString: #,0
+		displayFolder: Notices
+		lineageTag: da609eb2-15d1-45e9-9dbc-503e47f66db5
+
+	measure 'WB Opportunities 12M' = CALCULATE([WB Opportunity Notices], REMOVEFILTERS(wb_calendar), wb_notices[publication_date] > EDATE(TODAY(), -12), wb_notices[publication_date] <= TODAY())
+		formatString: #,0
+		displayFolder: Notices
+		lineageTag: 4124755d-9b11-41b7-a868-cfb0818c22c6
+
+	measure 'WB Insight Opportunities' = VAR o = [WB Open Opportunities] VAR c7 = [WB Closing 7 Days] VAR nd = CALCULATE(MIN(wb_notices[deadline_date]), wb_notices[Is Bid Opportunity] = TRUE(), wb_notices[Days Remaining] >= 0) RETURN IF(o = 0, "No bid invitation has a future deadline today." & UNICHAR(10) & "New ones appear after the next daily check.", FORMAT(o, "0") & " bid invitations potentially open; " & FORMAT(c7, "0") & " close in 7 days." & UNICHAR(10) & "Next deadline: " & FORMAT(nd, "dd mmm yyyy") & "." & UNICHAR(10) & "Confirm status on the official notice.")
+		displayFolder: Insights
+		lineageTag: 6eb3e266-b55b-4127-ba2d-7341184d0e75
+
+	measure 'WB Insight Activity' = VAR a = [WB Notices Last 30 Days] VAR b = [WB Notices Prev 30 Days] RETURN FORMAT(a, "#,0") & " notices published in the last 30 days," & UNICHAR(10) & IF(b = 0, "none in the 30 days before.", IF(a >= b, "up ", "down ") & FORMAT(ABS(DIVIDE(a - b, b)), "0%") & " on the previous 30 days (" & FORMAT(b, "#,0") & ").") & UNICHAR(10) & "Most are award notices, not new bid invitations."
+		displayFolder: Insights
+		lineageTag: 2fbfd1a4-dc17-4e28-a279-02ce4ab55bdc
+
+	measure 'WB Notices Txt' = FORMAT([WB Notices], "#,0")
+		displayFolder: KPI text
+		lineageTag: c92f3374-4ac4-424f-934b-dceaae7c63f7
+
+	measure 'WB Open Opportunities Txt' = FORMAT([WB Open Opportunities], "#,0")
+		displayFolder: KPI text
+		lineageTag: 563a6315-3160-4108-a212-ca48f0946825
+
+	measure 'WB Closing 7 Days Txt' = FORMAT([WB Closing 7 Days], "#,0")
+		displayFolder: KPI text
+		lineageTag: f51490bc-b630-40a2-850a-462bfbec4156
+
+	measure 'WB Closing 30 Days Txt' = FORMAT([WB Closing 30 Days], "#,0")
+		displayFolder: KPI text
+		lineageTag: 1a1f0e91-ea6d-4b36-986b-4e69e50c4bdf
+
+	measure 'WB Opportunities Last 30 Days Txt' = FORMAT([WB Opportunities Last 30 Days], "#,0")
+		displayFolder: KPI text
+		lineageTag: 70bf84b2-79d4-4ae8-89d4-20ea2e9b50b5
+
+	measure 'WB Insight Opportunities L1' = PATHITEM(SUBSTITUTE([WB Insight Opportunities], UNICHAR(10), "|"), 1)
+		displayFolder: Insight Lines
+		lineageTag: 6436bf0e-72eb-4655-a2e3-2634bfa180fd
+
+	measure 'WB Insight Opportunities L2' = PATHITEM(SUBSTITUTE([WB Insight Opportunities], UNICHAR(10), "|"), 2)
+		displayFolder: Insight Lines
+		lineageTag: ac04df80-12a6-417c-ae61-90c8df187227
+
+	measure 'WB Insight Opportunities L3' = PATHITEM(SUBSTITUTE([WB Insight Opportunities], UNICHAR(10), "|"), 3)
+		displayFolder: Insight Lines
+		lineageTag: b2335c7a-af8b-419c-b0f9-32216df3048c
+
+	measure 'WB Insight Activity L1' = PATHITEM(SUBSTITUTE([WB Insight Activity], UNICHAR(10), "|"), 1)
+		displayFolder: Insight Lines
+		lineageTag: f1d6cd8a-7ca6-4331-8c7b-950eb4108a40
+
+	measure 'WB Insight Activity L2' = PATHITEM(SUBSTITUTE([WB Insight Activity], UNICHAR(10), "|"), 2)
+		displayFolder: Insight Lines
+		lineageTag: cb3b143d-08a5-4607-89fb-fb95e949ebce
+
+	measure 'WB Insight Activity L3' = PATHITEM(SUBSTITUTE([WB Insight Activity], UNICHAR(10), "|"), 3)
+		displayFolder: Insight Lines
+		lineageTag: 28c5e2d9-dea5-4498-a82a-cf2a84437d0f
+
+	column id
+		dataType: string
+		lineageTag: fb87d655-8ba1-47ba-bd26-3a0538a5d982
+		summarizeBy: none
+		sourceColumn: id
+
+		annotation SummarizationSetBy = Automatic
+
+	column notice_type
+		dataType: string
+		lineageTag: fedefffc-3f42-4612-81f2-61db64192fd3
+		summarizeBy: none
+		sourceColumn: notice_type
+
+		annotation SummarizationSetBy = Automatic
+
+	column publication_date
+		dataType: dateTime
+		formatString: dd mmm yyyy
+		lineageTag: 14e6c932-b1f9-4aa3-8a6a-14025d19ded4
+		summarizeBy: none
+		sourceColumn: publication_date
+
+		variation Variation
+			isDefault
+			relationship: 3fc6363a-c81a-40c3-953d-a40226d20269
+			defaultHierarchy: LocalDateTable_db5f2b53-2c36-487b-86c3-7c91a5d00299.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column deadline_date
+		dataType: dateTime
+		formatString: dd mmm yyyy
+		lineageTag: 55ad24f1-8907-42c7-9cc7-fe8157fe64f2
+		summarizeBy: none
+		sourceColumn: deadline_date
+
+		variation Variation
+			isDefault
+			relationship: 65a0c923-dd8e-41f1-8894-5c3264bd0676
+			defaultHierarchy: LocalDateTable_e0c06a63-8ae0-4182-8266-a68e309d9207.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column project_id
+		dataType: string
+		lineageTag: ad909fa3-b012-49e8-a223-d842a1ac0ebe
+		summarizeBy: none
+		sourceColumn: project_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column procurement_category
+		dataType: string
+		lineageTag: ebc5379c-6793-4671-99e4-499fa2c161e5
+		summarizeBy: none
+		sourceColumn: procurement_category
+
+		annotation SummarizationSetBy = Automatic
+
+	column procurement_method
+		dataType: string
+		lineageTag: daff1ac6-6b61-4890-80bc-5f1356902311
+		summarizeBy: none
+		sourceColumn: procurement_method
+
+		annotation SummarizationSetBy = Automatic
+
+	column bid_description
+		dataType: string
+		lineageTag: 3877fb4c-5dc2-4b7b-9018-f4476f71ec03
+		summarizeBy: none
+		sourceColumn: bid_description
+
+		annotation SummarizationSetBy = Automatic
+
+	column sector
+		dataType: string
+		lineageTag: d369a253-54f5-4ab8-adbb-222b82bd7520
+		summarizeBy: none
+		sourceColumn: sector
+
+		annotation SummarizationSetBy = Automatic
+
+	column country_name
+		dataType: string
+		lineageTag: 45fa7609-52cc-4350-bdb0-c42d68dcc82b
+		summarizeBy: none
+		sourceColumn: country_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column url
+		dataType: string
+		lineageTag: 9ccffa34-7b7b-4fc4-b7a8-a9aa25b28209
+		dataCategory: WebUrl
+		summarizeBy: none
+		sourceColumn: url
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Is Bid Opportunity' = wb_notices[notice_type] IN {"Invitation for Bids", "Request for Expression of Interest", "Invitation for Prequalification"}
+		dataType: boolean
+		lineageTag: c81c2656-aaaa-4518-a43c-889a462cb525
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Days Remaining' = IF(NOT ISBLANK(wb_notices[deadline_date]), INT(wb_notices[deadline_date] - TODAY()))
+		dataType: int64
+		formatString: 0
+		lineageTag: e2eeac7c-b262-4864-b876-cfdc6091c65a
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Opportunity Status' = SWITCH(TRUE(), NOT wb_notices[Is Bid Opportunity], "Not a bid invitation", ISBLANK(wb_notices[deadline_date]), "No deadline published", wb_notices[Days Remaining] < 0, "Deadline passed", wb_notices[Days Remaining] <= 7, "Closing within 7 days", wb_notices[Days Remaining] <= 30, "Closing within 30 days", "Open, 30+ days")
+		dataType: string
+		lineageTag: 20670c57-22b3-44ef-86a0-a99e5a140eec
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Primary Sector' = VAR s = wb_notices[sector] RETURN IF(ISBLANK(s) || s = "", "Not stated", IF(SEARCH(";", s, 1, 0) > 0, LEFT(s, SEARCH(";", s, 1, 0) - 1), s))
+		dataType: string
+		lineageTag: 728f3382-5451-4ca8-a666-e5d3c2fa750f
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Notice Title' = IF(ISBLANK(wb_notices[bid_description]) || wb_notices[bid_description] = "", wb_notices[notice_type] & " (no description published)", wb_notices[bid_description])
+		dataType: string
+		lineageTag: 6f611a4a-9dd1-461a-bb9d-a837e924703a
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	partition wb_notices = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(
+				        Web.Contents("https://raw.githubusercontent.com/Sanjayrajan11/india-procurement-live/main/data/india_procurement_notices.csv"),
+				        [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]
+				    ),
+				    Headers = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    #"Changed Type" = Table.TransformColumnTypes(Headers,{{"publication_date", type date}, {"deadline_date", type date}})
+				in
+				    #"Changed Type"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

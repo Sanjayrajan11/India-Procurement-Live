@@ -1,0 +1,49 @@
+model Model
+	culture: en-US
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	sourceQueryCulture: en-IN
+	maxParallelismPerRefresh: 1
+	valueFilterBehavior: independent
+	dataAccessOptions
+		fastCombine
+		legacyRedirects
+		returnErrorValuesAsNull
+
+queryGroup Parameters
+
+	annotation PBI_QueryGroupOrder = 0
+
+annotation __PBI_TimeIntelligenceEnabled = 1
+
+annotation PBI_QueryOrder = ["bid_distribution","monthly_trend","org_metrics","bidder_groups","supplier_org_pairs","awards_clean","wb_awards","wb_notices","wb_status","wb_projects","CPPP_DataFolder"]
+
+annotation PBI_ProTooling = ["DevMode"]
+
+ref table bid_distribution
+ref table monthly_trend
+ref table DateTableTemplate_447cfa1d-5deb-408e-ae3f-e4e699032e47
+ref table LocalDateTable_35e0eb7c-e337-4324-bb96-1d6461d8b770
+ref table org_metrics
+ref table bidder_groups
+ref table LocalDateTable_e103e607-6c66-4051-9eb1-090565480829
+ref table LocalDateTable_9daaf34b-9902-451a-9812-25c9def1566e
+ref table supplier_org_pairs
+ref table awards_clean
+ref table wb_awards
+ref table LocalDateTable_fcac27b2-b92e-40d7-8ee2-8148968c6f65
+ref table wb_notices
+ref table LocalDateTable_db5f2b53-2c36-487b-86c3-7c91a5d00299
+ref table LocalDateTable_e0c06a63-8ae0-4182-8266-a68e309d9207
+ref table wb_status
+ref table dim_category
+ref table LocalDateTable_4edf672c-c7e8-41d8-b53e-596b592f9a3a
+ref table LocalDateTable_34469343-0178-4865-b349-811b19e15c85
+ref table LocalDateTable_6175002d-1b3d-4c69-afae-f5367fa59947
+ref table LocalDateTable_acb38480-7374-41a2-863d-d55b0aeda0c9
+ref table LocalDateTable_1a587f7a-86ae-4b39-888c-2738647ade7a
+ref table LocalDateTable_b8d93c26-2ea9-4ab2-93d3-6000fe53db9c
+ref table wb_calendar
+ref table wb_projects
+
+ref cultureInfo en-US
+

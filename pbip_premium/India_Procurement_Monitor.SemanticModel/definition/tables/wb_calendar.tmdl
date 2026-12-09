@@ -1,0 +1,38 @@
+table wb_calendar
+	lineageTag: 158fe5c5-d133-4bf7-b210-7b7f7d8cee76
+	dataCategory: Time
+
+	column Date
+		dataType: dateTime
+		isKey
+		formatString: dd mmm yyyy
+		lineageTag: c18c66fc-ba2e-4b60-8b91-34e9d98b467f
+		summarizeBy: none
+		sourceColumn: [Date]
+
+		annotation SummarizationSetBy = Automatic
+
+	column Year
+		dataType: int64
+		formatString: 0
+		lineageTag: 2de1fe24-220f-4011-91a3-8c01a4aa6856
+		summarizeBy: none
+		sourceColumn: [Year]
+
+		annotation SummarizationSetBy = Automatic
+
+	column Month
+		dataType: dateTime
+		formatString: mmm yyyy
+		lineageTag: 5a076c04-3abc-4f9d-b030-55eb92e01c5c
+		summarizeBy: none
+		sourceColumn: [Month]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition wb_calendar = calculated
+		mode: import
+		source = ADDCOLUMNS(CALENDAR(DATE(2004, 1, 1), DATE(YEAR(TODAY()) + 1, 12, 31)), "Year", YEAR([Date]), "Month", DATE(YEAR([Date]), MONTH([Date]), 1))
+
+	annotation PBI_Id = 628676912bc44647b5a4255384c390a3
+

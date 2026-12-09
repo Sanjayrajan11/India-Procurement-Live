@@ -1,0 +1,122 @@
+table bidder_groups
+	lineageTag: b32bb2d5-f101-4d4c-b7cd-bdd6f80c1abb
+
+	column org
+		dataType: string
+		lineageTag: 6f035344-81e0-465d-9338-2a22a3f41184
+		summarizeBy: none
+		sourceColumn: org
+
+		annotation SummarizationSetBy = Automatic
+
+	column org_short
+		dataType: string
+		lineageTag: e7d67cff-2991-4c69-8053-716c5d4f3e1b
+		summarizeBy: none
+		sourceColumn: org_short
+
+		annotation SummarizationSetBy = Automatic
+
+	column bidder_set
+		dataType: string
+		lineageTag: 4a19fb5c-3d21-4c68-8818-861df9c70267
+		summarizeBy: none
+		sourceColumn: bidder_set
+
+		annotation SummarizationSetBy = Automatic
+
+	column awards
+		dataType: int64
+		formatString: 0
+		lineageTag: a249624c-2848-4a36-8243-c39a22596d0c
+		summarizeBy: sum
+		sourceColumn: awards
+
+		annotation SummarizationSetBy = Automatic
+
+	column value_rs
+		dataType: double
+		lineageTag: ab6c0b22-735d-490f-bbe6-ac9a396c4527
+		summarizeBy: sum
+		sourceColumn: value_rs
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column first_award
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 91d5e586-a8e6-4c5b-89a3-9e7ac1033567
+		summarizeBy: none
+		sourceColumn: first_award
+
+		variation Variation
+			isDefault
+			relationship: 2aa5b5cd-4e4d-40cf-8425-eb562535efe6
+			defaultHierarchy: LocalDateTable_e103e607-6c66-4051-9eb1-090565480829.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column last_award
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 57750b9b-7a16-469c-b7e8-0d1743b960ab
+		summarizeBy: none
+		sourceColumn: last_award
+
+		variation Variation
+			isDefault
+			relationship: e46ec804-8349-4661-958d-9dc77c66f4bd
+			defaultHierarchy: LocalDateTable_9daaf34b-9902-451a-9812-25c9def1566e.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column firms
+		dataType: int64
+		formatString: 0
+		lineageTag: 70a85d09-aea0-44c0-ac48-85926d40d802
+		summarizeBy: sum
+		sourceColumn: firms
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Value Cr' = ROUND(bidder_groups[value_rs] / 10000000, 2)
+		lineageTag: d95b1543-8690-45a7-a8ca-b7baebd52992
+		summarizeBy: sum
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Period = FORMAT(bidder_groups[first_award], "mmm yyyy") & " - " & FORMAT(bidder_groups[last_award], "mmm yyyy")
+		lineageTag: 1e62c0a6-a103-45c0-8df8-7183dff0a19a
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	partition bidder_groups = m
+		mode: import
+		source =
+				let
+				    Path = CPPP_DataFolder & "\bidder_groups.csv",
+				    Available = (try Binary.Length(File.Contents(Path)) otherwise 0) > 0,
+				    Empty = #table(type table [#"org" = text, #"org_short" = text, #"bidder_set" = text, #"awards" = Int64.Type, #"value_rs" = number, #"first_award" = date, #"last_award" = date, #"firms" = Int64.Type], {}),
+				    Url = "https://raw.githubusercontent.com/Sanjayrajan11/india-procurement-live/main/cppp_snapshot/bidder_groups.csv",
+				    Bin = if Available then File.Contents(Path) else (try Binary.Buffer(Web.Contents(Url)) otherwise null),
+				    Loaded = if Bin = null then Empty else
+				    let
+				        Source = Csv.Document(Bin,[Delimiter=",", Encoding=1252, QuoteStyle=QuoteStyle.None]),
+				        #"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				        #"Changed Type" = Table.TransformColumnTypes(Table.SelectColumns(#"Promoted Headers", {"org", "org_short", "bidder_set", "awards", "value_rs", "first_award", "last_award", "firms"}, MissingField.UseNull),{{"org", type text}, {"org_short", type text}, {"bidder_set", type text}, {"awards", Int64.Type}, {"value_rs", type number}, {"first_award", type date}, {"last_award", type date}, {"firms", Int64.Type}})
+				    in
+				        #"Changed Type"
+				in
+				    Loaded
+
+	annotation PBI_ResultType = Table
+

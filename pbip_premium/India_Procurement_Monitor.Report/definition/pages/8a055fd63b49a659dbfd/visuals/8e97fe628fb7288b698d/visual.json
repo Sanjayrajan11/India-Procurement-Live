@@ -1,0 +1,214 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "name": "8e97fe628fb7288b698d",
+  "position": {
+    "x": 309,
+    "y": 782,
+    "z": 8000,
+    "height": 266,
+    "width": 962,
+    "tabOrder": 8000
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "bidder_groups"
+                    }
+                  },
+                  "Property": "org_short"
+                }
+              },
+              "queryRef": "bidder_groups.org_short",
+              "nativeQueryRef": "Government office",
+              "displayName": "Government office"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "bidder_groups"
+                    }
+                  },
+                  "Property": "awards"
+                }
+              },
+              "queryRef": "Sum(bidder_groups.awards)",
+              "nativeQueryRef": "Awards",
+              "displayName": "Awards"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "bidder_groups"
+                    }
+                  },
+                  "Property": "Value Cr"
+                }
+              },
+              "queryRef": "Sum(bidder_groups.Value Cr)",
+              "nativeQueryRef": "Value (₹ Cr)",
+              "displayName": "Value (₹ Cr)"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "bidder_groups"
+                    }
+                  },
+                  "Property": "firms"
+                }
+              },
+              "queryRef": "Sum(bidder_groups.firms)",
+              "nativeQueryRef": "Firms in group",
+              "displayName": "Firms in group"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "bidder_groups"
+                    }
+                  },
+                  "Property": "Period"
+                }
+              },
+              "queryRef": "bidder_groups.Period",
+              "nativeQueryRef": "Period"
+            }
+          ]
+        }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Column": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "bidder_groups"
+                  }
+                },
+                "Property": "awards"
+              }
+            },
+            "direction": "Descending"
+          }
+        ]
+      }
+    },
+    "objects": {
+      "values": [
+        {
+          "properties": {
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "12D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "columnHeaders": [
+        {
+          "properties": {
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "12D"
+                }
+              }
+            },
+            "columnAdjustment": {
+              "expr": {
+                "Literal": {
+                  "Value": "'growToFit'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "columnWidth": [
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "430D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "bidder_groups.org_short"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "90D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "Sum(bidder_groups.awards)"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "110D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "Sum(bidder_groups.Value Cr)"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "120D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "Sum(bidder_groups.firms)"
+          }
+        },
+        {
+          "properties": {},
+          "selector": {
+            "metadata": "bidder_groups.Period"
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

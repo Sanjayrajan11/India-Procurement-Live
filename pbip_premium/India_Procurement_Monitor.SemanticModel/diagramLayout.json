@@ -1,0 +1,178 @@
+{
+  "version": "1.1.0",
+  "diagrams": [
+    {
+      "ordinal": 0,
+      "scrollPosition": {
+        "x": 568,
+        "y": 0
+      },
+      "nodes": [
+        {
+          "location": {
+            "x": 0,
+            "y": 50
+          },
+          "nodeIndex": "bid_distribution",
+          "nodeLineageTag": "246e8a58-ff7c-4f60-ad86-b8b5cdd872d2",
+          "size": {
+            "height": 200,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 284,
+            "y": 50
+          },
+          "nodeIndex": "monthly_trend",
+          "nodeLineageTag": "3d524e70-58f7-469c-95ab-d179c7c6d671",
+          "size": {
+            "height": 200,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 568,
+            "y": 0
+          },
+          "nodeIndex": "org_metrics",
+          "nodeLineageTag": "e76aba68-008d-4397-b0b1-b9a3d28bbce2",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 852,
+            "y": 14
+          },
+          "nodeIndex": "bidder_groups",
+          "nodeLineageTag": "b32bb2d5-f101-4d4c-b7cd-bdd6f80c1abb",
+          "size": {
+            "height": 272,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 1136,
+            "y": 26
+          },
+          "nodeIndex": "supplier_org_pairs",
+          "nodeLineageTag": "4d8569e2-1c76-4e67-a486-5b8fcde8830c",
+          "size": {
+            "height": 248,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 1420,
+            "y": 0
+          },
+          "nodeIndex": "awards_clean",
+          "nodeLineageTag": "88e71f39-a3ff-4dd9-85fe-24f6eedc4cd5",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 1704,
+            "y": 0
+          },
+          "nodeIndex": "wb_awards",
+          "nodeLineageTag": "97f73ff4-a703-41ed-8847-4cc1f65874c7",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 1988,
+            "y": 0
+          },
+          "nodeIndex": "wb_notices",
+          "nodeLineageTag": "e0e3c320-dd36-4b66-beb5-63ce3c60e6ca",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 2272,
+            "y": 0
+          },
+          "nodeIndex": "wb_status",
+          "nodeLineageTag": "03bb0f05-77d4-4fe4-92ea-b4ec00ac95a6",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 2556,
+            "y": 74
+          },
+          "nodeIndex": "wb_calendar",
+          "nodeLineageTag": "158fe5c5-d133-4bf7-b210-7b7f7d8cee76",
+          "size": {
+            "height": 152,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 2840,
+            "y": 86
+          },
+          "nodeIndex": "wb_projects",
+          "nodeLineageTag": "30980082-5d37-43c6-89b9-c8a0ad47d804",
+          "size": {
+            "height": 128,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 3124,
+            "y": 38
+          },
+          "nodeIndex": "dim_category",
+          "nodeLineageTag": "1a86dd78-13e8-4470-ad0b-765ca0fd233b",
+          "size": {
+            "height": 224,
+            "width": 234
+          },
+          "zIndex": 0
+        }
+      ],
+      "name": "All tables",
+      "zoomValue": 100,
+      "pinKeyFieldsToTop": false,
+      "showExtraHeaderInfo": false,
+      "hideKeyFieldsWhenCollapsed": false,
+      "tablesLocked": false
+    }
+  ],
+  "selectedDiagram": "All tables",
+  "defaultDiagram": "All tables"
+}

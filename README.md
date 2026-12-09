@@ -13,6 +13,14 @@ Power BI reads the published files over HTTPS, so one refresh shows the latest d
 | **Stack** | Python (standard library) · GitHub Actions · Power Query (M) · DAX · Power BI (PBIP / TMDL) |
 | **Refresh** | GitHub Actions (hourly cron + manual) → **Live edition**: local PostgreSQL loaded every 15 min by Windows Task Scheduler → Power BI DirectQuery with 1-minute Automatic Page Refresh. **The dashboard updates with no click** (verified 09 Dec). Import edition: one-click Home → Refresh. See [Live architecture](docs/LIVE_ARCHITECTURE.md) |
 
+## Premium edition
+
+A dark "command centre" version with a category selector (synced across pages) that switches KPIs, charts and a scene illustration: [`pbip_premium/`](pbip_premium/), described in [docs/PREMIUM_EDITION.md](docs/PREMIUM_EDITION.md). Tested in Power BI Desktop ([results](docs/PREMIUM_TEST_RESULTS.md)). Illustrations are original code-drawn art, not photoreal renders.
+
+| Live Monitor, all categories | Works selected |
+|---|---|
+| ![](docs/screenshots/premium/p01_wb_live_monitor_all.jpg) | ![](docs/screenshots/premium/p09_dynamic_works_live_monitor.jpg) |
+
 ## Two editions
 
 | Edition | File | Data path | Updates |
@@ -102,6 +110,7 @@ python src/ingest.py                 # writes data/ ; standard library only
 | `local/` | Live edition: PostgreSQL schema/views, 15-minute loader, setup and task scripts |
 | `pbip_live/` | Live edition (DirectQuery + Automatic Page Refresh) |
 | `tools/` | scripts that generated the report pages and documentation |
+| `pbip_premium/` | Premium dark edition (Import, category selector, SVG scenes) |
 | `tests/` | offline test of the change-detection logic (`python tests/test_change_detection.py`, no network) |
 | `docs/` | [BRD](docs/BRD.md) · [Business value](docs/BUSINESS_VALUE.md) · [Data dictionary](docs/DATA_DICTIONARY.md) · [DAX catalogue](docs/DAX_CATALOGUE.md) · [Refresh architecture](docs/REFRESH_ARCHITECTURE.md) · [Test results](docs/TEST_RESULTS.md) · [Interview walkthrough](docs/INTERVIEW_WALKTHROUGH.md) · [Live architecture](docs/LIVE_ARCHITECTURE.md) · [CPPP restore](docs/CPPP_RESTORE.md) |
 
