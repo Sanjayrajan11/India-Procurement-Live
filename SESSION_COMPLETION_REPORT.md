@@ -1,4 +1,4 @@
-# Completion report — 09 Dec 2026, 10:40 IST
+# Completion report — 09 Dec 2026, 11:45 IST
 
 **Completion: ~96%. Evidence-based quality score: 96 / 100.** Evidence: `docs/TEST_RESULTS.md`.
 
@@ -14,10 +14,16 @@
 - **Screenshots:** all 1419-px HD.
 - **Push issue:** `publish.sh` hung in `tar -z` on Git Bash; finished with `push_now.sh`; extraction now uses `gzip -dc | tar -xf -`.
 
+## Added after the 11:36 IST resume
+- **B26 change-detection logic test** (`tests/test_change_detection.py`): real committed rows, known edits, exact expected counts (notices 3/1/1, awards 2/0/0) PASS; `data/` untouched. This verifies the code path only; it earns no P10 points.
+- Schedule docs corrected to the live cron `17 * * * *` (README, REFRESH_ARCHITECTURE, PROGRESS).
+- Master PBIX re-saved 10:35 IST from the master PBIP (Org Detail aggregates + auto-date fix); earlier copy in `pbix_backups`.
+- Not repeated: fresh-clone 8-page regression (B24), reconciliation, live auto-update demo (screenshots 11/12) — already PASS today.
+
 ## Remaining (external events only)
 | Item | Points | Depends on |
 |---|---|---|
-| First GitHub `schedule` run observed | 2 | GitHub's scheduler. New repos get lowest priority; slots 07:00, 08:47 and 09:47 IST did not run. The config is correct |
+| First GitHub `schedule` run observed | 2 | GitHub's scheduler. New repos get lowest priority; no `schedule` run at any slot through 10:47 IST (checked 11:36 IST); only workflow_dispatch #1–#3 exist. The config is correct (public repo, `main`, workflow active) |
 | Change detection with a real source change (before/after values) | 2 | World Bank publishing new or edited India records (latest notice 06 Dec) |
 
 Everything else in the rubric is verified. No points are awarded for the two items above until they happen.

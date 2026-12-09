@@ -3,7 +3,7 @@
 > **Update 09 Dec 2026:** automatic Power BI Desktop updates are now implemented and verified in the **Live edition**: PostgreSQL + DirectQuery + Automatic Page Refresh. See [LIVE_ARCHITECTURE.md](LIVE_ARCHITECTURE.md). The table below records the earlier investigation of Service and import-based options.
 
 ```
-World Bank Finances One API ──(daily 07:00 IST, GitHub Actions)──► src/ingest.py
+World Bank Finances One API ──(hourly :17 UTC cron, GitHub Actions)──► src/ingest.py
    DS00979 notices (India)                                           │ validate → diff → publish
    DS00005 awards  (India)                                           ▼
 frankfurter.app USD/INR ───────────────────────────────► data/*.csv + data/refresh_status.json (GitHub, main)
@@ -16,7 +16,7 @@ frankfurter.app USD/INR ──────────────────�
 
 | Step | Automatic? | Evidence |
 |---|---|---|
-| World Bank → GitHub `data/` | **Yes**, daily cron `30 1 * * *` (01:30 UTC = 07:00 IST) plus manual *Run workflow* | First run 08 Dec 2026 20:41 IST, `status: success` |
+| World Bank → GitHub `data/` | **Yes**, hourly cron `17 * * * *` (was daily `30 1 * * *` until 09 Dec) plus manual *Run workflow*; scheduled runs not yet observed (TEST_RESULTS P9) | First run 08 Dec 2026 20:41 IST, `status: success` |
 | GitHub → Power BI Desktop | **No.** Desktop has no scheduled refresh. The user clicks **Home → Refresh** | Tested 08 Dec 2026 22:10 IST: full refresh, no errors |
 | GitHub → Power BI Service | Possible only after *Publish* with a Pro/PPU licence; the Web source needs no gateway. **Not set up** (licence/account decision for the user) | — |
 

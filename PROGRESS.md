@@ -25,7 +25,7 @@ All mandatory build, deployment and validation items are done and verified. Stil
 - 09 Dec (2): Live edition built and verified end-to-end. Local PostgreSQL + 15-min Windows task + DirectQuery + 1-min page refresh; dashboard updated with no click. Org Detail privacy-safe aggregates; CPPP parallel-load fix; HD screenshots 09/10; hourly cron.
 
 ## Pending / next task
-1. Confirm a run with event `schedule` appears in Actions (cron 01:30 UTC = 07:00 IST; GitHub can delay or skip it).
+1. Confirm a run with event `schedule` appears in Actions (cron `17 * * * *` hourly; GitHub can delay or skip it).
 2. Optional: publish a World Bank-only copy to Power BI Service My workspace with a daily schedule (free licence, work/school account).
 
 ## Locations
@@ -58,3 +58,7 @@ All mandatory build, deployment and validation items are done and verified. Stil
 
 **Score:** 96/100 (evidence-based), ~96% complete. Remaining 4 points depend on P9 + P10.
 **Remaining time estimate:** ~20-30 min active work after resume (push + verify + reopen Live demo + final report); P9/P10 depend on external events.
+
+## Resume 09 Dec 11:36 IST
+- GitHub main = 462a687 (user pushed checkpoint). Added B26 offline change-detection test (PASS), schedule docs corrected. Awaiting push_now.sh for these.
+- P9 (schedule run) and P10 (real WB change) still external; not polled repeatedly.

@@ -94,7 +94,7 @@ python src/ingest.py                 # writes data/ ; standard library only
 | Path | Contents |
 |---|---|
 | `src/ingest.py` | extraction, validation, diff, status file |
-| `.github/workflows/daily-refresh.yml` | daily 07:00 IST schedule and manual run |
+| `.github/workflows/daily-refresh.yml` | hourly schedule (`17 * * * *`, best-effort) and manual run |
 | `data/` | published CSVs and `refresh_status.json` (written by the Action) |
 | `pbip/` | Power BI project (TMDL model and PBIR report) |
 | `powerbi/` | stand-alone Power Query and DAX sources |
@@ -102,6 +102,7 @@ python src/ingest.py                 # writes data/ ; standard library only
 | `local/` | Live edition: PostgreSQL schema/views, 15-minute loader, setup and task scripts |
 | `pbip_live/` | Live edition (DirectQuery + Automatic Page Refresh) |
 | `tools/` | scripts that generated the report pages and documentation |
+| `tests/` | offline test of the change-detection logic (`python tests/test_change_detection.py`, no network) |
 | `docs/` | [BRD](docs/BRD.md) · [Business value](docs/BUSINESS_VALUE.md) · [Data dictionary](docs/DATA_DICTIONARY.md) · [DAX catalogue](docs/DAX_CATALOGUE.md) · [Refresh architecture](docs/REFRESH_ARCHITECTURE.md) · [Test results](docs/TEST_RESULTS.md) · [Interview walkthrough](docs/INTERVIEW_WALKTHROUGH.md) · [Live architecture](docs/LIVE_ARCHITECTURE.md) · [CPPP restore](docs/CPPP_RESTORE.md) |
 
 Data © World Bank, licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).

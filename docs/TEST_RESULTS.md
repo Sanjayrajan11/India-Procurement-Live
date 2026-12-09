@@ -22,6 +22,7 @@ Status key: **PASS** verified with evidence · **PENDING** cannot be tested yet 
 | B22 | Org Detail aggregates exactness | PASS | Script check: 648 orgs, 56,916 awards; counts and single-bid counts identical; max value diff 8e-6 |
 | B23 | Org Detail on master after measure change | PASS | Bankura INDASDIGHALGRAM: 56 / ₹0.95 Cr / 0.00% / 70.97%, unchanged |
 | B24 | Fresh clone (b4778a2 + auto-date fix), all 8 pages, Org Detail from aggregates | PASS | 09 Dec 10:30 IST: Org Detail 56 / ₹0.95 Cr / 0.00% / 70.97% (= master), Supplier #1/#2, aggregated row (screenshot 13); WB reconciliation 3/3; all pages render |
+| B26 | Change-detection logic, offline (`tests/test_change_detection.py`) | PASS | 09 Dec 11:36 IST. Real committed CSVs served to `ingest.main(fetch=…)`; previous files = same real rows with known edits. Got notices added 3 / changed 1 / removed 1, awards added 2 / 0 / 0 = expected; offline FX fell back to stored rate (`stale: true`); `data/` untouched. Proves the diff code, not a real source change |
 | B25 | publish.sh hang root cause | FIXED | `tar -xzf` hung after extracting in Git Bash (no index.lock = git add never started); now `gzip -dc \| tar -xf -` |
 | L1 | Local loader (cloud PostgreSQL 16 test) | PASS | 47,700 / 35,119 / 34,618 / $9,221,427,987.41; 8 open, 2 within 7 days; 239 projects; repeat → "no new published run" |
 | L2 | Setup on owner's PC (PostgreSQL 17) | PASS | "Setup complete"; first load 08:42 IST |
@@ -29,8 +30,8 @@ Status key: **PASS** verified with evidence · **PENDING** cannot be tested yet 
 | L4 | Automatic Page Refresh | PASS | 4 WB pages, `duration 'PT1M'` in page.json |
 | L5 | End-to-end automatic update, **no Refresh click** | PASS | GitHub run #3 (09:14:48 IST) → local task load 09:35 → dashboard changed Last good check 07:08→09:14 and local load 08:42→09:35 (screenshots 11, 12) |
 | L6 | Recurring local task | PASS | Automatic runs 09:36, 09:51 (log); LastTaskResult 0; next 10:06; battery restrictions off |
-| P9 | Scheduled 07:00 IST cron run | PENDING | Cron changed to hourly `17 * * * *` (07:00 IST daily before). No `schedule`-event run yet by 09:57 IST (slots 07:00, 08:47, 09:47 missed). Config verified: public repo, default branch `main`, workflow `active`, UTC cron. GitHub documents schedule as best-effort; new repos have lowest priority |
-| P10 | Change detection with a real source change | PENDING | needs the World Bank to publish new or corrected records; the diff in `ingest.py` compares each run with the previous successful files; so far it has only been exercised with zero changes |
+| P9 | Scheduled 07:00 IST cron run | PENDING | Cron changed to hourly `17 * * * *` (07:00 IST daily before). No `schedule`-event run yet by 11:36 IST 09 Dec (daily slot 07:00 and hourly slots 08:47, 09:47, 10:47 IST missed; workflow `active` since 08 Dec 20:37 IST; Actions API lists only workflow_dispatch runs #1–#3). Config verified: public repo, default branch `main`, workflow `active`, UTC cron. GitHub documents schedule as best-effort; new repos have lowest priority |
+| P10 | Change detection with a real source change | PENDING | needs the World Bank to publish new or corrected records; the diff in `ingest.py` compares each run with the previous successful files; logic verified offline with known edits (B26); a real World Bank change has not occurred yet (latest notice 06 Dec, run #3 = 0/0/0). Source API not reachable from this machine's sandbox, only from GitHub Actions |
 | P7 | Failure keeps previous data | PASS (code path) | `ingest.py` writes to temp files and replaces only after both validate; not yet observed live |
 
 ## Power BI
