@@ -50,6 +50,7 @@ There was no single view of **what is still open, what closes this week, who win
   - 664 contracts / $676.4 M signed in the last 12 months
   - 11,094 suppliers; median contract $5,380
   - INR equivalent ≈ ₹85,335 Cr at 92.54
+- **Repeat ingestion (09 Dec, run #2):** `initial_load: false`, row counts unchanged, 0 duplicates, 0 added/corrected/removed, data files byte-identical; the report shows *No change* with 3/3 reconciliation ([screenshot](docs/screenshots/10_data_health_after_repeat_run.jpg)).
 - Full **Home → Refresh** from GitHub completes without errors. Slicers, navigation and drill-through were tested ([test results](docs/TEST_RESULTS.md)).
 
 ## Methodology notes
