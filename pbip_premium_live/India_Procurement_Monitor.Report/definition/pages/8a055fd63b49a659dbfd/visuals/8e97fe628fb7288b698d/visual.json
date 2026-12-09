@@ -57,8 +57,8 @@
                 }
               },
               "queryRef": "Sum(bidder_groups.Value Cr)",
-              "nativeQueryRef": "Value (\u20b9 Cr)",
-              "displayName": "Value (\u20b9 Cr)"
+              "nativeQueryRef": "Value (₹ Cr)",
+              "displayName": "Value (₹ Cr)"
             },
             {
               "field": {
@@ -209,6 +209,21 @@
         }
       ]
     },
-    "drillFilterOtherVisuals": true
+    "drillFilterOtherVisuals": true,
+    "visualContainerObjects": {
+      "general": [
+        {
+          "properties": {
+            "altText": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Table on CPPP Overview: Government office, Awards, Value (₹ Cr), Firms in group, Period'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
   }
 }

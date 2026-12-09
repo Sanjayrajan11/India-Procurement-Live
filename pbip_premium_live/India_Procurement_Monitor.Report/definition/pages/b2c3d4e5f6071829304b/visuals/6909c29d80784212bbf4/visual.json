@@ -336,6 +336,19 @@
             }
           }
         }
+      ],
+      "general": [
+        {
+          "properties": {
+            "altText": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Table on WB Suppliers & Market: Project, Contracts, Value (USD M), Suppliers, Top supplier share, HHI'"
+                }
+              }
+            }
+          }
+        }
       ]
     },
     "drillFilterOtherVisuals": true

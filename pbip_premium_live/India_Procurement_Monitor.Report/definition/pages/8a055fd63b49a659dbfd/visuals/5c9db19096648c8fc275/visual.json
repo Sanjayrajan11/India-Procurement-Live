@@ -119,6 +119,21 @@
         }
       ]
     },
-    "drillFilterOtherVisuals": true
+    "drillFilterOtherVisuals": true,
+    "visualContainerObjects": {
+      "general": [
+        {
+          "properties": {
+            "altText": {
+              "expr": {
+                "Literal": {
+                  "Value": "'KPI card on CPPP Overview: KPI Value'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
   }
 }

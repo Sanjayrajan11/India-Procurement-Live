@@ -87,8 +87,8 @@
                 }
               },
               "queryRef": "Sum(awards_clean.Value Cr)",
-              "nativeQueryRef": "Value (\u20b9 Cr)",
-              "displayName": "Value (\u20b9 Cr)"
+              "nativeQueryRef": "Value (₹ Cr)",
+              "displayName": "Value (₹ Cr)"
             }
           ]
         }
@@ -190,6 +190,21 @@
         }
       ]
     },
-    "drillFilterOtherVisuals": true
+    "drillFilterOtherVisuals": true,
+    "visualContainerObjects": {
+      "general": [
+        {
+          "properties": {
+            "altText": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Table on CPPP Organisation Detail: Contract date, What was bought, Bids, Winner / bidders (as recorded), Value (₹ Cr)'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
   }
 }

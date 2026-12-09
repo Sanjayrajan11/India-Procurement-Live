@@ -209,6 +209,21 @@
         }
       ]
     },
-    "drillFilterOtherVisuals": true
+    "drillFilterOtherVisuals": true,
+    "visualContainerObjects": {
+      "general": [
+        {
+          "properties": {
+            "altText": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Table on CPPP Overview: Government office, Awards, Value (₹ Cr), Firms in group, Period'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
   }
 }

@@ -190,6 +190,21 @@
         }
       ]
     },
-    "drillFilterOtherVisuals": true
+    "drillFilterOtherVisuals": true,
+    "visualContainerObjects": {
+      "general": [
+        {
+          "properties": {
+            "altText": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Table on CPPP Organisation Detail: Contract date, What was bought, Bids, Winner / bidders (as recorded), Value (₹ Cr)'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
   }
 }

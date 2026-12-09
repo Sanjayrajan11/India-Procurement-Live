@@ -149,6 +149,19 @@
             }
           }
         }
+      ],
+      "general": [
+        {
+          "properties": {
+            "altText": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Filter on WB Live Monitor: Category'"
+                }
+              }
+            }
+          }
+        }
       ]
     },
     "syncGroup": {

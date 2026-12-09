@@ -96,6 +96,21 @@
         "isDefaultSort": true
       }
     },
-    "drillFilterOtherVisuals": true
+    "drillFilterOtherVisuals": true,
+    "visualContainerObjects": {
+      "general": [
+        {
+          "properties": {
+            "altText": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Line chart on CPPP Overview: month, Single-bid, Exactly 3 bids'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
   }
 }

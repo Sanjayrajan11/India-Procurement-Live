@@ -67,8 +67,8 @@
                 }
               },
               "queryRef": "Sum(supplier_org_pairs.Value Cr)",
-              "nativeQueryRef": "Value (\u20b9 Cr)",
-              "displayName": "Value (\u20b9 Cr)"
+              "nativeQueryRef": "Value (₹ Cr)",
+              "displayName": "Value (₹ Cr)"
             },
             {
               "field": {
@@ -94,6 +94,21 @@
         }
       }
     },
-    "drillFilterOtherVisuals": true
+    "drillFilterOtherVisuals": true,
+    "visualContainerObjects": {
+      "general": [
+        {
+          "properties": {
+            "altText": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Table on CPPP Organisation Detail: Supplier (winner), Awards won, Value (₹ Cr), Share of awards'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
   }
 }

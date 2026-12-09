@@ -94,6 +94,21 @@
         }
       }
     },
-    "drillFilterOtherVisuals": true
+    "drillFilterOtherVisuals": true,
+    "visualContainerObjects": {
+      "general": [
+        {
+          "properties": {
+            "altText": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Table on CPPP Organisation Detail: Supplier (winner), Awards won, Value (₹ Cr), Share of awards'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
   }
 }

@@ -100,6 +100,21 @@
         }
       ]
     },
-    "drillFilterOtherVisuals": true
+    "drillFilterOtherVisuals": true,
+    "visualContainerObjects": {
+      "general": [
+        {
+          "properties": {
+            "altText": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Column chart on CPPP Overview: Bids Received, Award Share'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
   }
 }
