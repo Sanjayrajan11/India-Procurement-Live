@@ -1,0 +1,37 @@
+table wb_projects
+	lineageTag: 30980082-5d37-43c6-89b9-c8a0ad47d804
+
+	column project_id
+		dataType: string
+		isKey
+		lineageTag: 11424ce9-835e-4157-ab1e-a6af92e28573
+		summarizeBy: none
+		sourceColumn: project_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column project_name
+		dataType: string
+		lineageTag: 20e4c8e2-14f2-44e4-82b9-534f9c716846
+		summarizeBy: none
+		sourceColumn: project_name
+
+		annotation SummarizationSetBy = Automatic
+
+	partition wb_projects = m
+		mode: import
+		source =
+				let
+				    A = Table.SelectColumns(wb_awards, {"project_id", "project_name"}),
+				    G = Table.Group(A, {"project_id"}, {{"project_name", each List.Max([project_name]), type text}}),
+				    N = Table.Distinct(Table.SelectColumns(wb_notices, {"project_id"})),
+				    Ids = List.Buffer(G[project_id]),
+				    Missing = Table.SelectRows(N, each [project_id] <> null and [project_id] <> "" and not List.Contains(Ids, [project_id])),
+				    Named = Table.AddColumn(Missing, "project_name", each "Project " & [project_id] & " (notices only)", type text),
+				    All = Table.Combine({G, Named}),
+				    Typed = Table.TransformColumnTypes(All, {{"project_id", type text}, {"project_name", type text}})
+				in
+				    Typed
+
+	annotation PBI_ResultType = Table
+

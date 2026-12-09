@@ -1,0 +1,107 @@
+table bid_distribution
+	excludeFromModelRefresh
+	lineageTag: 246e8a58-ff7c-4f60-ad86-b8b5cdd872d2
+
+	measure 'KPI Awards' = FORMAT(SUM(bid_distribution[awards]) / 100000, "0.00") & " lakh"
+		lineageTag: 5203e094-5530-49ec-8571-46ef2926f42c
+
+	measure 'KPI Value' = VAR n = ROUND(DIVIDE(SUM(bid_distribution[value_rs]), 10000000), 0) VAR r = INT(n / 1000) VAR l = MOD(n, 1000) VAR rStr = SWITCH(TRUE(), r >= 10000, FORMAT(INT(r / 10000), "0") & "," & FORMAT(MOD(INT(r / 100), 100), "00") & "," & FORMAT(MOD(r, 100), "00"), r >= 100, FORMAT(INT(r / 100), "0") & "," & FORMAT(MOD(r, 100), "00"), FORMAT(r, "0")) RETURN "₹" & IF(r > 0, rStr & "," & FORMAT(l, "000"), FORMAT(l, "0")) & " Cr"
+		lineageTag: 57fa519f-34ff-432f-ad46-ea6db72e8b36
+
+	measure 'Single-bid Rate' = DIVIDE(CALCULATE(SUM(bid_distribution[awards]), bid_distribution[bids] = 1), SUM(bid_distribution[awards]))
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: 49681218-a725-460c-8c08-f41ebdc8f456
+
+	measure 'Below-3 Rate' = DIVIDE(CALCULATE(SUM(bid_distribution[awards]), bid_distribution[bids] < 3), SUM(bid_distribution[awards]))
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: cb055261-5d6d-4504-85bb-39ed87e40d83
+
+	measure 'Exactly-3 Rate' = DIVIDE(CALCULATE(SUM(bid_distribution[awards]), bid_distribution[bids] = 3), SUM(bid_distribution[awards]))
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: 6f1745b0-427b-4422-bc31-43b60355ab39
+
+	measure 'Orgs Flagged' = CALCULATE(COUNTROWS(org_metrics), org_metrics[signals] >= 2)
+		formatString: 0
+		lineageTag: 1921c226-3367-47ab-8fe3-bde4a2adaba3
+
+	measure 'Award Share' = DIVIDE(SUM(bid_distribution[awards]), CALCULATE(SUM(bid_distribution[awards]), ALL(bid_distribution)))
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: 3453af50-7c20-4dfa-9f8b-4e646e069afe
+
+	column bids
+		dataType: int64
+		formatString: 0
+		lineageTag: 6ce2b5e5-e641-4dad-a52f-e6731d831a31
+		summarizeBy: sum
+		sourceColumn: bids
+
+		annotation SummarizationSetBy = Automatic
+
+	column awards
+		dataType: int64
+		formatString: 0
+		lineageTag: 9f5f354a-7261-4b1b-ac92-f59a29aaade6
+		summarizeBy: sum
+		sourceColumn: awards
+
+		annotation SummarizationSetBy = Automatic
+
+	column value_rs
+		dataType: double
+		lineageTag: 8a85d18a-79ba-48f3-9f20-c27020cd6224
+		summarizeBy: sum
+		sourceColumn: value_rs
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column bids_label
+		dataType: int64
+		formatString: 0
+		lineageTag: f8dec290-0237-4280-8a29-9b9d18219327
+		summarizeBy: sum
+		sourceColumn: bids_label
+
+		annotation SummarizationSetBy = Automatic
+
+	column share
+		dataType: double
+		lineageTag: 1fecf914-0902-40f5-84a9-1db4ff2cc8ef
+		summarizeBy: sum
+		sourceColumn: share
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Bids Received' = IF(bid_distribution[bids] >= 10, "10+", FORMAT(bid_distribution[bids], "0"))
+		lineageTag: 80f170c1-2e73-4f82-9a11-8b9d91a38eea
+		summarizeBy: none
+		sortByColumn: bids
+
+		changedProperty = SortByColumn
+
+		annotation SummarizationSetBy = Automatic
+
+	partition bid_distribution = m
+		mode: import
+		source =
+				let
+				    Path = CPPP_DataFolder & "\bid_distribution.csv",
+				    Available = (try Binary.Length(File.Contents(Path)) otherwise 0) > 0,
+				    Empty = #table(type table [#"bids" = Int64.Type, #"awards" = Int64.Type, #"value_rs" = number, #"bids_label" = Int64.Type, #"share" = number], {}),
+				    Loaded = if not Available then Empty else
+				    let
+				        Source = Csv.Document(File.Contents(Path),[Delimiter=",", Columns=5, Encoding=1252, QuoteStyle=QuoteStyle.None]),
+				        #"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				        #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"bids", Int64.Type}, {"awards", Int64.Type}, {"value_rs", type number}, {"bids_label", Int64.Type}, {"share", type number}})
+				    in
+				        #"Changed Type"
+				in
+				    Loaded
+
+	annotation PBI_ResultType = Table
+
+	annotation PBI_NavigationStepName = Navigation
+

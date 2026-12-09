@@ -1,0 +1,195 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "name": "e80b8355ad21a843df95",
+  "position": {
+    "x": 309,
+    "y": 702,
+    "z": 6000,
+    "height": 346,
+    "width": 1572,
+    "tabOrder": 6000
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "awards_clean"
+                    }
+                  },
+                  "Property": "contract_date"
+                }
+              },
+              "queryRef": "awards_clean.contract_date",
+              "nativeQueryRef": "Contract date",
+              "displayName": "Contract date"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "awards_clean"
+                    }
+                  },
+                  "Property": "description"
+                }
+              },
+              "queryRef": "awards_clean.description",
+              "nativeQueryRef": "What was bought",
+              "displayName": "What was bought"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "awards_clean"
+                    }
+                  },
+                  "Property": "bids"
+                }
+              },
+              "queryRef": "Sum(awards_clean.bids)",
+              "nativeQueryRef": "Bids",
+              "displayName": "Bids"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "awards_clean"
+                    }
+                  },
+                  "Property": "winner_raw"
+                }
+              },
+              "queryRef": "awards_clean.winner_raw",
+              "nativeQueryRef": "Winner / bidders (as recorded)",
+              "displayName": "Winner / bidders (as recorded)"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "awards_clean"
+                    }
+                  },
+                  "Property": "Value Cr"
+                }
+              },
+              "queryRef": "Sum(awards_clean.Value Cr)",
+              "nativeQueryRef": "Value (₹ Cr)",
+              "displayName": "Value (₹ Cr)"
+            }
+          ]
+        }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Column": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "awards_clean"
+                  }
+                },
+                "Property": "Value Cr"
+              }
+            },
+            "direction": "Ascending"
+          }
+        ]
+      }
+    },
+    "objects": {
+      "columnHeaders": [
+        {
+          "properties": {}
+        }
+      ],
+      "columnWidth": [
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "130D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "awards_clean.contract_date"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "760D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "awards_clean.description"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "60D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "Sum(awards_clean.bids)"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "440D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "awards_clean.winner_raw"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "130D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "Sum(awards_clean.Value Cr)"
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

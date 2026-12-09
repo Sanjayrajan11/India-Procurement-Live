@@ -1,0 +1,277 @@
+table awards_clean
+	excludeFromModelRefresh
+	lineageTag: 88e71f39-a3ff-4dd9-85fe-24f6eedc4cd5
+
+	measure 'D Awards' = FORMAT(COUNTROWS(awards_clean), "#,0")
+		lineageTag: 0c13860e-8a06-401a-bd0c-be385f3ad696
+
+	measure 'D Value' = VAR n = DIVIDE(SUM(awards_clean[contract_value_rs]), 10000000) VAR w = INT(n) VAR r = INT(w / 1000) VAR l = MOD(w, 1000) VAR txt = IF(n < 1000, FORMAT(n, "0.00"), IF(r >= 100, FORMAT(INT(r / 100), "0") & "," & FORMAT(MOD(r, 100), "00"), FORMAT(r, "0")) & "," & FORMAT(l, "000")) RETURN "₹" & txt & " Cr"
+		lineageTag: b267522e-9104-4d55-9f08-b03871a281f3
+
+	measure 'D Single-bid' = DIVIDE(CALCULATE(COUNTROWS(awards_clean), awards_clean[bids] = 1) + 0, CALCULATE(COUNTROWS(awards_clean), NOT ISBLANK(awards_clean[bids])))
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: 5e4cced0-1b93-4d49-98d2-1304118248ee
+
+	measure 'D Top Supplier' = MAX(org_metrics[top_supplier_award_share])
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: 2cf30e60-5c2c-4160-b63a-8567e169eadd
+
+	measure 'D Award Count' = COUNTROWS(awards_clean)
+		formatString: 0
+		lineageTag: 9b8dd61b-3785-4d9b-be77-9fef39e78236
+
+	column tender_id
+		dataType: string
+		lineageTag: 05bef8ca-1998-4be8-9608-e7c00d2607db
+		summarizeBy: none
+		sourceColumn: tender_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column tender_class
+		dataType: string
+		lineageTag: 9d22635f-4188-4a5c-b0f0-4a8da98c3df6
+		summarizeBy: none
+		sourceColumn: tender_class
+
+		annotation SummarizationSetBy = Automatic
+
+	column org
+		dataType: string
+		lineageTag: f1af6069-95aa-4ceb-8ac5-f512a05c03b9
+		summarizeBy: none
+		sourceColumn: org
+
+		annotation SummarizationSetBy = Automatic
+
+	column org_short
+		dataType: string
+		lineageTag: 23bf44bf-5a00-4d55-b93a-823a75e3f328
+		summarizeBy: none
+		sourceColumn: org_short
+
+		annotation SummarizationSetBy = Automatic
+
+	column winner_known
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 17e80066-277c-4e83-934c-db01e21242a0
+		summarizeBy: none
+		sourceColumn: winner_known
+
+		annotation SummarizationSetBy = Automatic
+
+	column bidder_list_complete
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 76bdf186-a1cc-4be5-9df1-d39c491c7ce1
+		summarizeBy: none
+		sourceColumn: bidder_list_complete
+
+		annotation SummarizationSetBy = Automatic
+
+	column repeat_group
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: b6dca5fd-bb22-43d5-a586-b7e942fcdf8a
+		summarizeBy: none
+		sourceColumn: repeat_group
+
+		annotation SummarizationSetBy = Automatic
+
+	column bidder_set
+		dataType: string
+		lineageTag: 63c95931-8378-4844-ac32-a6fe6c473335
+		summarizeBy: none
+		sourceColumn: bidder_set
+
+		annotation SummarizationSetBy = Automatic
+
+	column contract_date
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 23d315a6-fd88-491a-b493-f2623ee019bd
+		summarizeBy: none
+		sourceColumn: contract_date
+
+		variation Variation
+			isDefault
+			relationship: ff07e1ea-7bab-4c1a-82b9-6eef3808f4e9
+			defaultHierarchy: LocalDateTable_bd0e71aa-b44d-43ff-b39b-3dd8ed1bafd2.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column year
+		dataType: int64
+		formatString: 0
+		lineageTag: 8451c38f-4e7e-4623-9579-6af2256fdcb7
+		summarizeBy: sum
+		sourceColumn: year
+
+		annotation SummarizationSetBy = Automatic
+
+	column month
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 2e1e3531-4e88-4222-a7ba-2724449a1112
+		summarizeBy: none
+		sourceColumn: month
+
+		variation Variation
+			isDefault
+			relationship: 4354a023-112d-459f-b2b0-71675935ad5f
+			defaultHierarchy: LocalDateTable_7cc422b4-045c-467d-b993-f1146fb7c527.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column tender_type
+		dataType: string
+		lineageTag: 63960f95-ab6b-4497-8c56-1aa802c4a4f3
+		summarizeBy: none
+		sourceColumn: tender_type
+
+		annotation SummarizationSetBy = Automatic
+
+	column bids
+		dataType: int64
+		formatString: 0
+		lineageTag: 6fac2064-3c7b-450b-91ad-62f7dd398b8a
+		summarizeBy: sum
+		sourceColumn: bids
+
+		annotation SummarizationSetBy = Automatic
+
+	column single_bid
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 200c542a-b6f5-4030-a06c-874d9d354318
+		summarizeBy: none
+		sourceColumn: single_bid
+
+		annotation SummarizationSetBy = Automatic
+
+	column exactly_3
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: f59844fb-bedf-49d4-8d02-89c0dfdff287
+		summarizeBy: none
+		sourceColumn: exactly_3
+
+		annotation SummarizationSetBy = Automatic
+
+	column contract_value_rs
+		dataType: double
+		lineageTag: 3f01c477-67f6-4fff-a0cc-c1877fcd01b7
+		summarizeBy: sum
+		sourceColumn: contract_value_rs
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column winner_raw
+		dataType: string
+		lineageTag: ac6ec68d-1942-4e98-8a27-c88ce9a204c6
+		summarizeBy: none
+		sourceColumn: winner_raw
+
+		annotation SummarizationSetBy = Automatic
+
+	column winner_norm
+		dataType: string
+		lineageTag: 657f2b5f-6fa3-42b9-b64b-c92a291bb0ec
+		summarizeBy: none
+		sourceColumn: winner_norm
+
+		annotation SummarizationSetBy = Automatic
+
+	column joint_bid
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 8913a4d8-1423-40e3-be4a-226aa035aa57
+		summarizeBy: none
+		sourceColumn: joint_bid
+
+		annotation SummarizationSetBy = Automatic
+
+	column data_anomaly
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 787de389-a8fe-4fc3-aac3-e79ebb34033a
+		summarizeBy: none
+		sourceColumn: data_anomaly
+
+		annotation SummarizationSetBy = Automatic
+
+	column value_suspect
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 5f120b37-6ee1-41ac-9813-9afcd1821fe6
+		summarizeBy: none
+		sourceColumn: value_suspect
+
+		annotation SummarizationSetBy = Automatic
+
+	column description
+		dataType: string
+		lineageTag: b86625d4-235d-43a4-a2da-eec53d10c9f6
+		summarizeBy: none
+		sourceColumn: description
+
+		annotation SummarizationSetBy = Automatic
+
+	column ref_no
+		dataType: string
+		lineageTag: a3a0ac45-a5d7-49c0-8d6d-06a24de539d6
+		summarizeBy: none
+		sourceColumn: ref_no
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Bids Sort' = IF(ISBLANK(awards_clean[bids]), 99, MIN(awards_clean[bids], 10))
+		formatString: 0
+		lineageTag: d2a5e080-f895-4673-bdda-59f0600dfef2
+		summarizeBy: sum
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Bids Group' = SWITCH(TRUE(), awards_clean[Bids Sort] = 99, "n/a", awards_clean[Bids Sort] >= 10, "10+", FORMAT(awards_clean[Bids Sort], "0"))
+		lineageTag: 362c954d-4803-46da-9bf0-fb7c47d4b0d1
+		summarizeBy: none
+		sortByColumn: 'Bids Sort'
+
+		changedProperty = SortByColumn
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Value Cr' = ROUND(DIVIDE(awards_clean[contract_value_rs], 10000000), 2)
+		lineageTag: 2543f761-cd8b-4925-8501-a8dad0e82286
+		summarizeBy: sum
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition awards_clean = m
+		mode: import
+		source =
+				let
+				    Path = CPPP_DataFolder & "\awards_clean.csv",
+				    Available = (try Binary.Length(File.Contents(Path)) otherwise 0) > 0,
+				    Empty = #table(type table [#"tender_id" = text, #"tender_class" = text, #"org" = text, #"org_short" = text, #"winner_known" = logical, #"bidder_list_complete" = logical, #"repeat_group" = logical, #"bidder_set" = text, #"contract_date" = date, #"year" = Int64.Type, #"month" = date, #"tender_type" = text, #"bids" = Int64.Type, #"single_bid" = logical, #"exactly_3" = logical, #"contract_value_rs" = number, #"winner_raw" = text, #"winner_norm" = text, #"joint_bid" = logical, #"data_anomaly" = logical, #"value_suspect" = logical, #"description" = text, #"ref_no" = text], {}),
+				    Loaded = if not Available then Empty else
+				    let
+				        Source = Csv.Document(File.Contents(Path),[Delimiter=",", Columns=23, Encoding=1252, QuoteStyle=QuoteStyle.None]),
+				        #"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				        #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"tender_id", type text}, {"tender_class", type text}, {"org", type text}, {"org_short", type text}, {"winner_known", type logical}, {"bidder_list_complete", type logical}, {"repeat_group", type logical}, {"bidder_set", type text}, {"contract_date", type date}, {"year", Int64.Type}, {"month", type date}, {"tender_type", type text}, {"bids", Int64.Type}, {"single_bid", type logical}, {"exactly_3", type logical}, {"contract_value_rs", type number}, {"winner_raw", type text}, {"winner_norm", type text}, {"joint_bid", type logical}, {"data_anomaly", type logical}, {"value_suspect", type logical}, {"description", type text}, {"ref_no", type text}})
+				    in
+				        #"Changed Type"
+				in
+				    Loaded
+
+	annotation PBI_ResultType = Table
+

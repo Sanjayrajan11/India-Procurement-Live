@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "SemanticModel",
+    "displayName": "India_Procurement_Monitor"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "a9ea412f-4673-411f-8ff4-482159664770"
+  }
+}
