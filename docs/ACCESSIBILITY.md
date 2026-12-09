@@ -7,3 +7,8 @@ Method: static check of the report definition plus contrast arithmetic. No scree
 | Small print | "Illustration only, not data" caption in the page background images was #64748B on #111C36 (about 3.7:1). Changed to #94A3B8 (about 6:1) in tools/premium/bgdark.py and all 8 backgrounds regenerated; only those caption pixels changed (pixel diff checked on 2 pages). Visual confirmation in Desktop: PENDING |
 | Colour not the only signal | Health status uses text ("Updated", "Healthy") as well as colour |
 | Keyboard / tab order, screen reader | NOT tested |
+
+## Keyboard and screen-reader attempt (2026-12-09 15:45 IST)
+- Keyboard: in Power BI Desktop, Ctrl+F6 then Tab moved focus across the ribbon/pane/status-bar controls; no focus ring was seen on report visuals. Inconclusive: Desktop's authoring canvas is not representative of keyboard use of a published or Reading-view report. Not marked as pass.
+- Screen reader: not tested (no Narrator/NVDA session).
+- Recommended manual check: open the report in Reading view, press Tab and confirm the order page navigator > slicer > KPIs > charts > table; then run Narrator.

@@ -1,6 +1,6 @@
 # Save this file in the repo as:  .github/workflows/daily-refresh.yml
 #
-# Schedule: 01:30 UTC every day = 07:00 IST. Also runs on demand: Actions tab > Daily refresh > Run workflow.
+# Schedule: hourly at minute 17 UTC (best-effort; GitHub may delay or skip scheduled runs). Also runs on demand: Actions tab > Daily refresh > Run workflow.
 name: Daily refresh
 
 on:
