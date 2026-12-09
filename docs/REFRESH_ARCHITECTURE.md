@@ -32,24 +32,39 @@ reader can see the gap: **last good check** (GitHub), **Power BI refreshed** (th
 
 ## Historical CPPP section
 
-The six CPPP tables (`awards_clean`, `bid_distribution`, `bidder_groups`, `monthly_trend`,
-`org_metrics`, `supplier_org_pairs`) are a **frozen snapshot dated 26 Jun 2026**. They are kept
-immutable by design and set to **excludeFromModelRefresh**, so Home → Refresh updates only the
-World Bank tables.
+The CPPP pages show a frozen snapshot dated 26 Jun 2026.
 
-Investigation of the earlier "cyclic reference" error:
-- Each CPPP query refreshes on its own without error (tested 22:29 and 22:30 IST).
-- The error appeared only when they were refreshed in the same batch as everything else.
-- The queries were repaired: they now read from a Power Query parameter `CPPP_DataFolder` and return an empty table with the correct columns when the folder is absent.
-- After the repair all six reloaded together without error (22:37 IST) and the KPIs were unchanged.
-- They stay excluded from refresh by design, not because they are broken.
-
-## Free options for automatic report refresh (investigated, not implemented)
-
-| Option | Cost | Status |
+| Tables | Source | Refresh |
 |---|---|---|
-| Power BI Service, **My workspace**, scheduled refresh | Free licence (needs a work/school Microsoft account) | Supported for free users in My workspace; the Web/GitHub source needs no gateway. Needs a WB-only copy of the model because the CPPP local-file source would require a gateway. Requires the user's sign-in, so not done |
-| Power Automate Desktop UI flow (open file → Refresh → Save) on a Windows schedule | Free with Windows | Possible but fragile (UI automation), PC must be on |
-| Power BI Desktop scheduled refresh | — | Not a Desktop feature |
+| `bid_distribution`, `monthly_trend`, `org_metrics`, `bidder_groups` (aggregates, no personal names) | Local `CPPP_DataFolder` if present, otherwise the public copies in `cppp_snapshot/` in this repository | Included in Home → Refresh. The files never change, so the values stay the snapshot |
+| `awards_clean`, `supplier_org_pairs` (award-level, contain winner names) | Local `CPPP_DataFolder` only | Excluded from refresh |
 
-Current state: **data ingestion is automatic; Power BI refresh is manual.**
+The earlier "cyclic reference" error is resolved:
+- Each query refreshed on its own (08 Dec).
+- After the queries were rewritten, the six tables reloaded together (08 Dec 22:37).
+- A full Home → Refresh including the four aggregate tables completed without errors (09 Dec 07:21 IST). KPIs unchanged: 5.76 lakh awards, ₹5,22,508 Cr, 6.59% single-bid, 648 organisations flagged.
+
+## Free options for automatic report refresh (investigated 09 Dec 2026)
+
+The owner has no work or school Microsoft account, so Power BI Service options are not available.
+
+| Option | Free? | Verdict |
+|---|---|---|
+| Power BI Desktop scheduled refresh | – | **Does not exist.** Desktop refreshes only on Home → Refresh |
+| Power BI Service, My workspace, scheduled refresh | Free licence | **Blocked:** sign-up needs a work or school account. Also, the local-file CPPP sources would need a gateway |
+| Power BI Report Server (Developer edition) | Free for non-production | **Not adopted:** needs a SQL Server install and the separate Report Server build of Desktop. Too heavy for a portfolio laptop, and not licensed for production use |
+| External tools (TOM/XMLA against Desktop's local engine) | Free | **Not adopted:** refresh is not in Microsoft's supported external-tool operations, and the .pbix on disk is not saved |
+| Power Automate Desktop or Task Scheduler + keystroke/UI automation (open file → Refresh → Save) | Free | **Not adopted:** depends on screen layout, needs a signed-in, unlocked session and could not be tested end-to-end here. Ribbon KeyTips were checked and did not respond (09 Dec) |
+
+**Conclusion:** there is no reliable, supported and free way to refresh Power BI Desktop automatically without an organisational account.
+
+What is automatic:
+- the data source (GitHub Actions, daily)
+- the freshness signals inside the report
+
+One click on **Home → Refresh** loads the latest published data. Verified after runs #1 and #2.
+
+If an organisational account becomes available, the upgrade path is:
+1. Point all six CPPP tables at web sources.
+2. Publish to My workspace.
+3. Set anonymous credentials for raw.githubusercontent.com and a daily schedule after 07:30 IST.

@@ -1,5 +1,4 @@
 table bidder_groups
-	excludeFromModelRefresh
 	lineageTag: b32bb2d5-f101-4d4c-b7cd-bdd6f80c1abb
 
 	column org
@@ -107,11 +106,13 @@ table bidder_groups
 				    Path = CPPP_DataFolder & "\bidder_groups.csv",
 				    Available = (try Binary.Length(File.Contents(Path)) otherwise 0) > 0,
 				    Empty = #table(type table [#"org" = text, #"org_short" = text, #"bidder_set" = text, #"awards" = Int64.Type, #"value_rs" = number, #"first_award" = date, #"last_award" = date, #"firms" = Int64.Type], {}),
-				    Loaded = if not Available then Empty else
+				    Url = "https://raw.githubusercontent.com/Sanjayrajan11/india-procurement-live/main/cppp_snapshot/bidder_groups.csv",
+				    Bin = if Available then File.Contents(Path) else (try Binary.Buffer(Web.Contents(Url)) otherwise null),
+				    Loaded = if Bin = null then Empty else
 				    let
-				        Source = Csv.Document(File.Contents(Path),[Delimiter=",", Columns=8, Encoding=1252, QuoteStyle=QuoteStyle.None]),
+				        Source = Csv.Document(Bin,[Delimiter=",", Encoding=1252, QuoteStyle=QuoteStyle.None]),
 				        #"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
-				        #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"org", type text}, {"org_short", type text}, {"bidder_set", type text}, {"awards", Int64.Type}, {"value_rs", type number}, {"first_award", type date}, {"last_award", type date}, {"firms", Int64.Type}})
+				        #"Changed Type" = Table.TransformColumnTypes(Table.SelectColumns(#"Promoted Headers", {"org", "org_short", "bidder_set", "awards", "value_rs", "first_award", "last_award", "firms"}, MissingField.UseNull),{{"org", type text}, {"org_short", type text}, {"bidder_set", type text}, {"awards", Int64.Type}, {"value_rs", type number}, {"first_award", type date}, {"last_award", type date}, {"firms", Int64.Type}})
 				    in
 				        #"Changed Type"
 				in

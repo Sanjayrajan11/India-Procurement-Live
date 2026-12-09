@@ -1,5 +1,4 @@
 table bid_distribution
-	excludeFromModelRefresh
 	lineageTag: 246e8a58-ff7c-4f60-ad86-b8b5cdd872d2
 
 	measure 'KPI Awards' = FORMAT(SUM(bid_distribution[awards]) / 100000, "0.00") & " lakh"
@@ -91,11 +90,13 @@ table bid_distribution
 				    Path = CPPP_DataFolder & "\bid_distribution.csv",
 				    Available = (try Binary.Length(File.Contents(Path)) otherwise 0) > 0,
 				    Empty = #table(type table [#"bids" = Int64.Type, #"awards" = Int64.Type, #"value_rs" = number, #"bids_label" = Int64.Type, #"share" = number], {}),
-				    Loaded = if not Available then Empty else
+				    Url = "https://raw.githubusercontent.com/Sanjayrajan11/india-procurement-live/main/cppp_snapshot/bid_distribution.csv",
+				    Bin = if Available then File.Contents(Path) else (try Binary.Buffer(Web.Contents(Url)) otherwise null),
+				    Loaded = if Bin = null then Empty else
 				    let
-				        Source = Csv.Document(File.Contents(Path),[Delimiter=",", Columns=5, Encoding=1252, QuoteStyle=QuoteStyle.None]),
+				        Source = Csv.Document(Bin,[Delimiter=",", Encoding=1252, QuoteStyle=QuoteStyle.None]),
 				        #"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
-				        #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"bids", Int64.Type}, {"awards", Int64.Type}, {"value_rs", type number}, {"bids_label", Int64.Type}, {"share", type number}})
+				        #"Changed Type" = Table.TransformColumnTypes(Table.SelectColumns(#"Promoted Headers", {"bids", "awards", "value_rs", "bids_label", "share"}, MissingField.UseNull),{{"bids", Int64.Type}, {"awards", Int64.Type}, {"value_rs", type number}, {"bids_label", Int64.Type}, {"share", type number}})
 				    in
 				        #"Changed Type"
 				in

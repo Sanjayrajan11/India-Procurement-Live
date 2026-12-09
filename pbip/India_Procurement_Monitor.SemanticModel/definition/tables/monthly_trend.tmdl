@@ -1,5 +1,4 @@
 table monthly_trend
-	excludeFromModelRefresh
 	lineageTag: 3d524e70-58f7-469c-95ab-d179c7c6d671
 
 	column month
@@ -62,11 +61,13 @@ table monthly_trend
 				    Path = CPPP_DataFolder & "\monthly_trend.csv",
 				    Available = (try Binary.Length(File.Contents(Path)) otherwise 0) > 0,
 				    Empty = #table(type table [#"month" = date, #"awards" = Int64.Type, #"Single-bid share" = number, #"Exactly-3 share" = number, #"value_rs" = number], {}),
-				    Loaded = if not Available then Empty else
+				    Url = "https://raw.githubusercontent.com/Sanjayrajan11/india-procurement-live/main/cppp_snapshot/monthly_trend.csv",
+				    Bin = if Available then File.Contents(Path) else (try Binary.Buffer(Web.Contents(Url)) otherwise null),
+				    Loaded = if Bin = null then Empty else
 				    let
-				        Source = Csv.Document(File.Contents(Path),[Delimiter=",", Columns=5, Encoding=1252, QuoteStyle=QuoteStyle.None]),
+				        Source = Csv.Document(Bin,[Delimiter=",", Encoding=1252, QuoteStyle=QuoteStyle.None]),
 				        #"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
-				        #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"month", type date}, {"awards", Int64.Type}, {"single_bid_rate", type number}, {"exactly3_rate", type number}, {"value_rs", type number}}),
+				        #"Changed Type" = Table.TransformColumnTypes(Table.SelectColumns(#"Promoted Headers", {"month", "awards", "single_bid_rate", "exactly3_rate", "value_rs"}, MissingField.UseNull),{{"month", type date}, {"awards", Int64.Type}, {"single_bid_rate", type number}, {"exactly3_rate", type number}, {"value_rs", type number}}),
 				        #"Renamed Columns" = Table.RenameColumns(#"Changed Type",{{"exactly3_rate", "Exactly-3 share"}, {"single_bid_rate", "Single-bid share"}})
 				    in
 				        #"Renamed Columns"

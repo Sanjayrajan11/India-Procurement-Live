@@ -62,10 +62,10 @@ There was no single view of **what is still open, what closes this week, who win
 
 ## Limitations
 
-- Power BI Desktop has no scheduled refresh. Automatic report refresh needs the Power BI Service (free *My workspace* scheduled refresh is possible with a work or school account). This is not set up here.
+- Power BI Desktop has no scheduled refresh, and the free Power BI Service option needs a work or school account. Every free alternative was evaluated and none was reliable enough to adopt. The data updates itself; the report needs one click ([details](docs/REFRESH_ARCHITECTURE.md)).
 - Awards are published with a lag, so recent months are understated.
 - Scope is World Bank-financed procurement in India, not all Indian public procurement.
-- The CPPP pages use a local snapshot that is not in this repo (274 MB, and it contains names of individuals). Those pages open empty until `CPPP_DataFolder` points at data rebuilt with the companion *procurement-competition-review* pipeline (Project 1, separate repository, not yet public).
+- CPPP Overview and Review Queue load from name-free public aggregates in `cppp_snapshot/`. The Organisation Detail drill-through needs award-level data that is not published: it is 274 MB and contains names of individuals. See [CPPP restore](docs/CPPP_RESTORE.md).
 
 ## Run it yourself
 
@@ -85,6 +85,7 @@ python src/ingest.py                 # writes data/ ; standard library only
 | `data/` | published CSVs and `refresh_status.json` (written by the Action) |
 | `pbip/` | Power BI project (TMDL model and PBIR report) |
 | `powerbi/` | stand-alone Power Query and DAX sources |
+| `cppp_snapshot/` | name-free CPPP aggregates (26 Jun 2026 snapshot) for the historical pages |
 | `tools/` | scripts that generated the report pages and documentation |
 | `docs/` | [BRD](docs/BRD.md) · [Business value](docs/BUSINESS_VALUE.md) · [Data dictionary](docs/DATA_DICTIONARY.md) · [DAX catalogue](docs/DAX_CATALOGUE.md) · [Refresh architecture](docs/REFRESH_ARCHITECTURE.md) · [Test results](docs/TEST_RESULTS.md) · [Interview walkthrough](docs/INTERVIEW_WALKTHROUGH.md) · [CPPP restore](docs/CPPP_RESTORE.md) |
 

@@ -1,29 +1,21 @@
-# Restoring the historical CPPP pages on a fresh installation
+# CPPP historical pages on a fresh installation
 
-The four CPPP pages (Overview, Review Queue, Organisation Detail, Method) show a **frozen snapshot dated 26 Jun 2026**.
-Their data is **not in this repository**, for two reasons:
-- `awards_clean.csv` is about 274 MB, which is over GitHub's 100 MB file limit.
-- The award-level files contain winner names, some of which are individuals.
+| Page | Fresh clone (no local data) | Why |
+|---|---|---|
+| CPPP Overview | **Loads** after Home → Refresh | uses `bid_distribution`, `monthly_trend`, `bidder_groups` from `cppp_snapshot/` |
+| CPPP Review Queue | **Loads** after Home → Refresh | uses `org_metrics` from `cppp_snapshot/` |
+| CPPP Method | Static, always shown | no data |
+| CPPP Organisation Detail (drill-through) | **Blank** | needs `awards_clean.csv` (274 MB, over GitHub's limit) and `supplier_org_pairs.csv`, which contain winner names, some of them individuals |
 
-What a fresh clone shows:
-- The World Bank pages load fully after **Home → Refresh**.
-- The CPPP pages open **blank, without errors**. Each CPPP query checks for its file and returns an empty table with the correct columns when the file is missing.
+The public files in `cppp_snapshot/` are the name-free outputs of the CPPP pipeline (Project 1). They leave out the columns that hold firm or person names (`top_supplier`, `top_repeat_group`, `bidder_set`). The model fills those columns with blanks, and the visuals do not use them.
 
-## Steps to restore
-1. Rebuild the CPPP outputs with the companion *procurement-competition-review* pipeline (Project 1, separate repository, not yet public). Its pipeline writes these files to its `data/` folder:
-   - `awards_clean.csv`
-   - `bid_distribution.csv`
-   - `bidder_groups.csv`
-   - `monthly_trend.csv`
-   - `org_metrics.csv`
-   - `supplier_org_pairs.csv`
-2. In Power BI Desktop: **Transform data → Edit parameters → `CPPP_DataFolder`** = that folder (for example `C:\procurement-competition\data`), then **Apply changes**.
-3. The six tables reload together. *Verified 08 Dec 2026 22:37 IST.* Expected KPIs:
+## Restoring the drill-through page
+1. Rebuild the full CPPP outputs with the companion *procurement-competition-review* pipeline (Project 1, separate repository, not yet public).
+2. In Power BI Desktop: **Transform data → Edit parameters → `CPPP_DataFolder`** = that `data` folder, then **Apply changes**. All six tables then load from the local folder.
+3. Expected KPIs:
    - 5.76 lakh awards
    - ₹5,22,508 Cr
    - 6.59% single-bid
    - 41.35% exactly 3 bids
    - 648 organisations flagged
-4. Save. The tables are set to *excluded from refresh*, so later **Home → Refresh** updates only the World Bank data and the snapshot stays unchanged.
-
-The author's working copy keeps the snapshot in the PBIP cache, so the CPPP data survives closing and reopening. *Verified 09 Dec 2026.*
+4. `awards_clean` and `supplier_org_pairs` are excluded from refresh, so they keep the snapshot.

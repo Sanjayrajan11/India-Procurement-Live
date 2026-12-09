@@ -15,6 +15,8 @@ Status key: **PASS** verified with evidence · **PENDING** cannot be tested yet 
 | P5 | First run labelled initial load | PASS | `initial_load: true`; report shows *Healthy - initial load* |
 | P6 | Repeat run: no duplication, change detection, `initial_load` cleared | PASS | Manual run #2, 09 Dec 07:08 IST, success in 51 s. `initial_load: false`, notices 47,700, awards 35,119, 34,618 distinct contracts, $9,221,427,987.41, added/changed/removed 0/0/0, duplicates 0. Both CSVs byte-identical to run #1 (git diff: only refresh_status.json changed); pandas check: 0 duplicate ids, 0 duplicate contract-supplier pairs, 0 non-India rows |
 | P8 | Power BI after repeat run | PASS | Home → Refresh 07:10 IST: Source status *No change*, last good check 09 Dec 07:08 IST, reconciliation 3/3 Match (screenshot 10) |
+| B18 | Full Home → Refresh with the four CPPP aggregate tables included | PASS | 09 Dec 07:21 IST, no errors; CPPP KPIs unchanged |
+| B19 | HD screenshots | PASS | 1419×802 px canvas captures, 09 Dec |
 | P9 | Scheduled 07:00 IST cron run | PENDING | Not yet started at 07:15 IST (GitHub delays scheduled runs); check the Actions tab for a run with event `schedule` |
 | P10 | Change detection with a real source change | PENDING | needs the World Bank to publish new or corrected records; the diff in `ingest.py` compares each run with the previous successful files; so far it has only been exercised with zero changes |
 | P7 | Failure keeps previous data | PASS (code path) | `ingest.py` writes to temp files and replaces only after both validate; not yet observed live |
