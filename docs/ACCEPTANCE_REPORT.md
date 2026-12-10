@@ -43,3 +43,6 @@ Pushed checkpoint at this time: bdbbf0f. Unpushed: only these status notes.
 - Windows fallback scheduled run 00:04:46: completed ("nothing to do", log 00:04:49), data not overwritten, next run 01:04:46. **PASS**: owner-read Task Scheduler values LastRunTime 00:04:47, LastTaskResult 0, NextRunTime 01:04:46. The 23:04 interruption did not recur.
 - P9: still PENDING. Live API shows 4 runs, all workflow_dispatch; no schedule run.
 - Accessibility (Power BI Desktop, authoring view): keyboard Tab focus, nav buttons, slicer, drill-through and back all PASS; Windows Narrator with mouse hover PASS (human-verified); Narrator with keyboard-only navigation PASS (human-verified); Tab order is not top-to-bottom (noted, not changed). Reading view and Power BI Service accessibility: NOT TESTED / BLOCKED (no Service sign-in). Details: docs/ACCESSIBILITY.md.
+
+## P9 update (2026-12-10 09:50 IST)
+Isolated diagnostic schedule workflow also produced no `schedule` run (API 04:17Z, total_count 4, all workflow_dispatch). IPM YAML is valid and active, so the blocker is GitHub-side (repo/account level). **P9: PENDING, external.** Data intact (47,711 / 35,175, fallback commit dd96c7f). Evidence and next actions: docs/SCHEDULING.md.

@@ -36,3 +36,14 @@ The scheduled (not manually started) run at 00:04:46 IST completed normally: `fa
 
 ## P9 final check (2026-12-10 00:06 IST)
 Live API: total_count 4, all `workflow_dispatch` (old workflow). Workflow "IPM Scheduled Refresh" active since 2026-12-09T16:42Z with no `schedule` run, after about 14 elapsed cron slots. No configuration defect found (default branch main, public, not a fork, one workflow file). P9 stays PENDING (external, GitHub-side); Settings > Actions permissions cannot be read without authentication.
+
+## P9 root-cause investigation (2026-12-10 08:30-09:50 IST)
+Evidence (unauthenticated GitHub API, read-only, no manual runs):
+- `ipm-scheduled-refresh.yml` on main: ASCII, LF, valid YAML; `on.schedule[0].cron = "9,39 * * * *"` parses; `workflow_dispatch` present. Workflow id 447200122 `state: active`.
+- Repo id 1488608773: public, not a fork, not archived, not disabled, default branch main, owner account created 2023-05-03.
+- Isolated diagnostic `zz-schedule-diagnostic.yml` (id 447843382, commit f9c9f69, cron `7,22,37,52 * * * *`, no checkout, `permissions: {}`) registered active 2026-12-10T03:02:39Z.
+- API check at 2026-12-10T04:17Z: `total_count` 4, all old "Daily refresh" `workflow_dispatch`. No run of either workflow and no `schedule` event, after about 5 diagnostic slots (03:07 to 04:07Z) and about 22 IPM slots since 2026-12-09T16:42Z.
+- Local fallback kept data fresh meanwhile (commit dd96c7f, 2026-12-10T03:36Z): 47,711 notices, 35,175 awards, 0 changed. Not overwritten.
+Conclusion: a minimal, known-valid scheduled workflow also does not fire, so the cause is not in the IPM YAML. It sits at repository/account level on GitHub's side. The exact cause is unconfirmed (Settings > Actions is not readable unauthenticated). GitHub documents scheduled runs as best-effort and delayed under load, so a longer wait is still possible.
+**P9 status: PENDING (external blocker). Not PASS.** No manual run was counted.
+Next actions for the owner: (1) Repo Settings > Actions > General: confirm Actions enabled and check for any banner; (2) github.com/settings/billing: check for an Actions or spending-limit block; (3) Actions tab: look for any warning; (4) if still no `schedule` run, open GitHub Support with repo id 1488608773, workflow ids 447200122 and 447843382, and the statement that scheduled workflows have never fired since 2026-12-08. The diagnostic file stays until a `schedule` run appears, then remove it with `git rm`.
