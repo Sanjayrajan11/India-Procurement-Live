@@ -1,5 +1,5 @@
 {
-  "last_check_utc": "2026-12-11T14:55:44Z",
+  "last_check_utc": "2026-12-12T04:54:41Z",
   "source": "World Bank Finances One (CC BY 4.0)",
   "datasets": {
     "notices": "DS00979/RS00909",
@@ -7,7 +7,7 @@
   },
   "status": "success",
   "initial_load": false,
-  "last_successful_check_utc": "2026-12-11T14:55:44Z",
+  "last_successful_check_utc": "2026-12-12T04:54:41Z",
   "source_as_of_date": "2026-12-11",
   "notices": {
     "rows": 47739,
@@ -32,8 +32,8 @@
     }
   },
   "fx": {
-    "usd_inr": 92.78,
-    "date": "2026-12-10",
+    "usd_inr": 92.42,
+    "date": "2026-12-11",
     "source": "api.frankfurter.app"
   },
   "error": null
