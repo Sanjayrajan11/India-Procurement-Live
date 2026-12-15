@@ -1,5 +1,5 @@
 {
-  "last_check_utc": "2026-12-14T17:57:30Z",
+  "last_check_utc": "2026-12-15T13:51:57Z",
   "source": "World Bank Finances One (CC BY 4.0)",
   "datasets": {
     "notices": "DS00979/RS00909",
@@ -7,8 +7,8 @@
   },
   "status": "success",
   "initial_load": false,
-  "last_successful_check_utc": "2026-12-14T17:57:30Z",
-  "source_as_of_date": "2026-12-14",
+  "last_successful_check_utc": "2026-12-15T13:51:57Z",
+  "source_as_of_date": "2026-12-15",
   "notices": {
     "rows": 47762,
     "duplicates_collapsed": 0,
