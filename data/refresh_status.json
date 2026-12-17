@@ -1,5 +1,5 @@
 {
-  "last_check_utc": "2026-12-17T12:52:23Z",
+  "last_check_utc": "2026-12-17T18:20:57Z",
   "source": "World Bank Finances One (CC BY 4.0)",
   "datasets": {
     "notices": "DS00979/RS00909",
@@ -7,14 +7,14 @@
   },
   "status": "success",
   "initial_load": false,
-  "last_successful_check_utc": "2026-12-17T12:52:23Z",
+  "last_successful_check_utc": "2026-12-17T18:20:57Z",
   "source_as_of_date": "2026-12-17",
   "notices": {
     "rows": 47807,
     "duplicates_collapsed": 0,
     "latest_publication_date": "2026-12-15",
     "changes_since_previous_success": {
-      "added": 22,
+      "added": 0,
       "changed": 0,
       "removed": 0
     }
@@ -26,14 +26,14 @@
     "latest_signing_date": "2026-12-08",
     "total_usd": 9377493970.75,
     "changes_since_previous_success": {
-      "added": 2,
+      "added": 0,
       "changed": 0,
-      "removed": 1
+      "removed": 0
     }
   },
   "fx": {
-    "usd_inr": 92.1,
-    "date": "2026-12-16",
+    "usd_inr": 92.3,
+    "date": "2026-12-17",
     "source": "api.frankfurter.app"
   },
   "error": null
