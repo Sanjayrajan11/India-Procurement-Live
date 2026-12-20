@@ -1,5 +1,5 @@
 {
-  "last_check_utc": "2026-12-20T00:51:01Z",
+  "last_check_utc": "2026-12-20T06:09:40Z",
   "source": "World Bank Finances One (CC BY 4.0)",
   "datasets": {
     "notices": "DS00979/RS00909",
@@ -7,8 +7,8 @@
   },
   "status": "success",
   "initial_load": false,
-  "last_successful_check_utc": "2026-12-20T00:51:01Z",
-  "source_as_of_date": "2026-12-19",
+  "last_successful_check_utc": "2026-12-20T06:09:40Z",
+  "source_as_of_date": "2026-12-20",
   "notices": {
     "rows": 47764,
     "duplicates_collapsed": 0,
@@ -24,10 +24,10 @@
     "duplicates_collapsed": 0,
     "distinct_contracts": 34704,
     "latest_signing_date": "2026-12-08",
-    "total_usd": 9390096801.95,
+    "total_usd": 9390352798.49,
     "changes_since_previous_success": {
       "added": 0,
-      "changed": 0,
+      "changed": 2,
       "removed": 0
     }
   },
